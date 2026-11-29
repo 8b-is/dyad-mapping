@@ -201,6 +201,9 @@
     justify-content:space-between;padding:0 16px;font-family:var(--mono);font-size:11px;font-weight:700;
     letter-spacing:.06em;border-bottom:2px solid #00f0ff;background:#ffffff;color:#05060a;gap:10px}
   #glassSyncRibbon.show{display:flex}
+  #glassBorderStrobe{position:fixed;inset:0;pointer-events:none;z-index:34;display:none;border:18px solid #ffffff}
+  #glassBorderStrobe.show{display:block}
+  #glassEyeCheckCanvas{height:52px;border-radius:8px;border:1px solid #1e4258;background:#05060a;margin-bottom:6px;display:block}
   #glassSyncRibbon .grib-acts{display:flex;align-items:center;gap:6px}
   #glassSyncRibbon button{font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:6px;
     border:1px solid currentColor;background:rgba(5,6,10,.12);color:inherit;cursor:pointer;font-weight:700}
@@ -248,7 +251,7 @@
   .glass-ctrl{display:flex;flex-direction:column;gap:7px;margin-top:10px;font-family:var(--mono);font-size:10.5px;color:#b8d4e6}
   .glass-ctrl label{display:flex;flex-direction:column;gap:4px}
   .glass-ctrl select{background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:6px 8px;border-radius:6px;font-family:var(--mono);font-size:11px}
-  #glassCam{width:100%;max-height:110px;border-radius:8px;border:1px solid #1e4258;background:#000;object-fit:cover;margin-top:8px;display:none}
+  #glassCam{width:100%;max-height:110px;border-radius:8px;border:1px solid #1e4258;background:#000;object-fit:cover;margin-top:8px;display:none;transform:scaleX(-1)}
   #glassCam.show{display:block}
   #glassTelemetry{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#05080f;border:1px solid #142a3a;
     font-family:var(--mono);font-size:9.5px;line-height:1.45;color:#8fd9ff;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow-y:auto}
@@ -459,12 +462,14 @@
   <span id="glassRibStatus">DLP-LINK 96-144Hz OPTICAL SYNC STROBE · UNPLUG USB FOR SHUTTER DRIVE</span>
   <div class="grib-acts">
     <span id="glassFpsLabel">0Hz | t+ (+1 Rail)</span>
+    <button id="btnRibBoost" title="Flash full-screen 18px border for arm's-length sync">⚡ Border Boost</button>
     <button id="btnRibFlip" title="Shift T/2 = 4166us (-1 <-> +1)">⇄ Phase T/2</button>
     <button id="btnRibFull" title="Maximize screen strobe brightness">⛶ Fullscreen</button>
     <button id="btnRibClose" title="Hide top sync bar">✕</button>
   </div>
 </div>
 
+<div id="glassBorderStrobe" aria-hidden="true"></div>
 <canvas id="glassStereoOverlay" aria-hidden="true"></canvas>
 
 <div id="glassModal" role="dialog" aria-modal="true" aria-label="Smart-Glass 4-Step Setup and Space-Time Optical LoRA">
@@ -513,9 +518,12 @@
             <div>◎ HOLD NOSE-BRIDGE WINDOW 5-15 CM HERE &amp; SHORT-PRESS GLASSES BUTTON ONCE</div>
             <div id="glassBullseyeHz" style="margin-top:4px;font-size:9.5px">Probing display refresh rate...</div>
           </div>
+          <canvas id="glassEyeCheckCanvas" width="460" height="52"></canvas>
+          <p style="font-size:10.5px;color:#00f0ff;margin-bottom:6px"><b>Wink test:</b> Once locked, close one eye -> one box disappears! Press the bridge button or <b>P</b> to swap eyes.</p>
           <p><b>1 short press (~1s)</b> wakes sync search (LED blinks once). When locked to the pulse, lenses visibly dim/flicker. Without sync, stock glasses sleep back to clear in ~5-60s.</p>
           <div class="gbtn-row" style="margin-bottom:7px">
             <button class="gbtn active" id="syncSrcScreen">▣ Screen 120Hz Strobe</button>
+            <button class="gbtn" id="btnBoostSync">⚡ Arm's-Length Border Strobe</button>
             <button class="gbtn" id="syncSrcEsp32">⚡ ESP32 120Hz LED (WebSerial)</button>
             <button class="gbtn" id="syncSrcExternal">📽️ 3D Projector / Canopy</button>
           </div>
@@ -543,6 +551,7 @@
         <div class="gbtn-row" style="margin-top:9px">
           <button class="gbtn active" id="btnModeLab">Indoor DLP / OLED SLM</button>
           <button class="gbtn" id="btnModeNomad">Forest Canopy Nomad</button>
+          <button class="gbtn active" id="btnFrameSeq">🕶️ 120Hz Time-Division L/R</button>
           <button class="gbtn amber" id="btnGlassFlip">⇄ Phase T/2 Invert</button>
           <button class="gbtn active" id="btnGlassCouple">🌀 Coupled to ENTHEA</button>
         </div>
@@ -574,6 +583,7 @@
           <button class="gbtn primary" id="btnGlassCommit">💾 Commit Optical Step -&gt; .dw64</button>
         </div>
         <video id="glassCam" playsinline muted></video>
+        <div id="glassCamReadout" class="audstat" style="margin-top:4px;color:#00f0ff">Selfie Eye-Band ROI: waiting for camera...</div>
         <canvas id="glassCamSample" width="64" height="32"></canvas>
         <pre id="glassTelemetry">Initializing Optical LoRA telemetry...</pre>
       </div>
@@ -3611,10 +3621,12 @@ const GLASS_STEPS_KEY = 'enthea_smart_glass_steps_v1';
 const SMART_GLASS = {
   open: false,
   syncOn: false,
+  boostSync: false,
   dichopticOn: false,
   nomadMode: false,
   polarMode: false,
   phaseInvert: false,
+  frameSeq: true,
   coupleEnthea: true,
   syncSource: 'screen',
   disparityPx: 6,
@@ -3706,12 +3718,23 @@ function setGlassSync(v) {
   SMART_GLASS.syncOn = !!v;
   document.getElementById('glassSyncRibbon')?.classList.toggle('show', SMART_GLASS.syncOn);
   document.getElementById('tgGlassSync')?.classList.toggle('on', SMART_GLASS.syncOn);
+  if (!SMART_GLASS.syncOn && canvas) canvas.style.transform = '';
+}
+
+function toggleGlassBoostSync() {
+  SMART_GLASS.boostSync = !SMART_GLASS.boostSync;
+  document.getElementById('glassBorderStrobe')?.classList.toggle('show', SMART_GLASS.boostSync);
+  document.getElementById('btnBoostSync')?.classList.toggle('active', SMART_GLASS.boostSync);
+  document.getElementById('btnRibBoost')?.classList.toggle('active', SMART_GLASS.boostSync);
+  if (SMART_GLASS.boostSync && !SMART_GLASS.syncOn) setGlassSync(true);
+  flashHint(SMART_GLASS.boostSync ? '⚡ 18px Border Strobe Booster ON for arm\'s-length sync' : 'Border Strobe Booster OFF');
 }
 
 function setGlassDichoptic(v) {
   SMART_GLASS.dichopticOn = !!v;
   document.getElementById('glassStereoOverlay')?.classList.toggle('show', SMART_GLASS.dichopticOn);
   document.getElementById('tgGlassDichoptic')?.classList.toggle('on', SMART_GLASS.dichopticOn);
+  if (!SMART_GLASS.dichopticOn && canvas) canvas.style.transform = '';
   flashHint(SMART_GLASS.dichopticOn ? '🌗 dichoptic stereo overlay ON (-1 Blue / +1 Amber)' : 'dichoptic stereo overlay OFF');
 }
 
@@ -3830,18 +3853,29 @@ function sampleGlassCamera() {
   const sc = document.getElementById('glassCamSample');
   if (!SMART_GLASS.camStream || !v || !sc || v.readyState < 2) return;
   const sctx = sc.getContext('2d');
-  sctx.drawImage(v, 0, 0, 64, 32);
+  sctx.save();
+  sctx.scale(-1, 1);
+  sctx.drawImage(v, -64, 0, 64, 32);
+  sctx.restore();
   const px = sctx.getImageData(0, 0, 64, 32).data;
   let lBlue = 0, rAmber = 0;
-  for (let y = 0; y < 32; y++) {
-    for (let x = 0; x < 64; x++) {
+  // Centered selfie eye-band ROI ignores clothing and room walls
+  for (let y = 8; y < 22; y++) {
+    for (let x = 16; x < 30; x++) {
       const k = (y * 64 + x) * 4;
-      if (x < 32) lBlue += px[k + 2];
-      else rAmber += px[k] + (px[k + 1] >> 1);
+      lBlue += px[k + 2];
+    }
+    for (let x = 34; x < 48; x++) {
+      const k = (y * 64 + x) * 4;
+      rAmber += px[k] + (px[k + 1] >> 1);
     }
   }
   SMART_GLASS.warmFlux = rAmber;
   SMART_GLASS.coldFlux = lBlue;
+  const denom = Math.max(1, rAmber + lBlue + 1);
+  const netQ16 = Math.trunc(((rAmber - lBlue) * 65536) / denom);
+  const cr = document.getElementById('glassCamReadout');
+  if (cr) cr.textContent = `Eye-Band ROI: Blue L=${lBlue} | Amber R=${rAmber} | Net Q16=${netQ16}`;
 }
 
 async function commitGlassStep() {
@@ -3903,6 +3937,11 @@ function renderGlassLoop(now) {
     }
     if (lbl) lbl.textContent = `${SMART_GLASS.estHz}Hz | ${activePhase ? 't+ (+1 Rail)' : 't- (-1 Rail)'}`;
   }
+  if (SMART_GLASS.boostSync) {
+    const bs = document.getElementById('glassBorderStrobe');
+    if (bs) bs.style.borderColor = activePhase ? '#ffffff' : '#05060a';
+  }
+  if (SMART_GLASS.camStream) sampleGlassCamera();
   if (SMART_GLASS.open) {
     const pad = document.getElementById('glassBullseyePad');
     const padHz = document.getElementById('glassBullseyeHz');
@@ -3915,6 +3954,30 @@ function renderGlassLoop(now) {
       padHz.textContent = ok96
         ? `LIVE ${SMART_GLASS.estHz}Hz LOCK-CAPABLE · DLP-LINK WINDOW ACTIVE (100% BRIGHTNESS RECOMMENDED)`
         : `MEASURED ${SMART_GLASS.estHz}Hz · ENABLE 120Hz PROMOTION OR CLICK ESP32 120Hz LED ABOVE`;
+    }
+    const ec = document.getElementById('glassEyeCheckCanvas');
+    if (ec) {
+      const ectx = ec.getContext('2d');
+      ectx.fillStyle = '#05060a';
+      ectx.fillRect(0, 0, 460, 52);
+      ectx.font = 'bold 12px ui-monospace, Menlo, monospace';
+      ectx.textAlign = 'center';
+      ectx.textBaseline = 'middle';
+      if (activePhase) {
+        ectx.fillStyle = '#ff9f1c';
+        ectx.fillRect(4, 4, 222, 44);
+        ectx.fillStyle = '#05060a';
+        ectx.fillText('LEFT EYE OPEN · t+ (+1)', 115, 26);
+        ectx.strokeStyle = '#1e4258';
+        ectx.strokeRect(234, 4, 222, 44);
+      } else {
+        ectx.strokeStyle = '#1e4258';
+        ectx.strokeRect(4, 4, 222, 44);
+        ectx.fillStyle = '#0066ff';
+        ectx.fillRect(234, 4, 222, 44);
+        ectx.fillStyle = '#ffffff';
+        ectx.fillText('RIGHT EYE OPEN · t- (-1)', 345, 26);
+      }
     }
     const sc = document.getElementById('glassSlmCanvas');
     if (sc) {
@@ -3936,10 +3999,12 @@ function renderGlassLoop(now) {
           sctx.fillStyle = '#ffbf47';
           sctx.fillRect(x + 4, y + 4, cell - 8, cell - 8);
         } else if (val > 0) {
-          sctx.fillStyle = '#ff9f1c';
+          const lit = !SMART_GLASS.frameSeq || activePhase;
+          sctx.fillStyle = lit ? '#ff9f1c' : '#141923';
           sctx.fillRect(x + 3 + Math.trunc(SMART_GLASS.disparityPx * 0.5), y + 3, cell - 6, cell - 6);
         } else if (val < 0) {
-          sctx.fillStyle = '#0066ff';
+          const lit = !SMART_GLASS.frameSeq || !activePhase;
+          sctx.fillStyle = lit ? '#0066ff' : '#141923';
           sctx.fillRect(x + 3 - Math.trunc(SMART_GLASS.disparityPx * 0.5), y + 3, cell - 6, cell - 6);
         } else {
           sctx.strokeStyle = '#00f0ff';
@@ -3950,6 +4015,10 @@ function renderGlassLoop(now) {
     }
   }
   if (SMART_GLASS.dichopticOn) {
+    if (canvas && SMART_GLASS.syncOn) {
+      const sh = activePhase ? 2 : -2;
+      canvas.style.transform = `translate3d(${sh}px,0,0)`;
+    }
     const ov = document.getElementById('glassStereoOverlay');
     if (ov) {
       if (ov.width !== innerWidth || ov.height !== innerHeight) {
@@ -3982,6 +4051,13 @@ function initSmartGlassUI() {
   document.getElementById('btnGlassClose')?.addEventListener('click', closeGlassModal);
   document.getElementById('btnRibClose')?.addEventListener('click', () => setGlassSync(false));
   document.getElementById('btnRibFlip')?.addEventListener('click', toggleGlassPhaseInvert);
+  document.getElementById('btnRibBoost')?.addEventListener('click', toggleGlassBoostSync);
+  document.getElementById('btnBoostSync')?.addEventListener('click', toggleGlassBoostSync);
+  document.getElementById('btnFrameSeq')?.addEventListener('click', function () {
+    SMART_GLASS.frameSeq = !SMART_GLASS.frameSeq;
+    this.classList.toggle('active', SMART_GLASS.frameSeq);
+    flashHint(SMART_GLASS.frameSeq ? '🕶️ 120Hz Time-Division L/R Shutter Gating ON' : 'Static Spatial L/R Mode');
+  });
   document.getElementById('btnRibFull')?.addEventListener('click', toggleFull);
   document.getElementById('glassModal')?.addEventListener('click', (e) => {
     if (e.target.id === 'glassModal') closeGlassModal();
@@ -4086,13 +4162,13 @@ function initSmartGlassUI() {
     const camEl = document.getElementById('glassCam');
     const tele = document.getElementById('glassTelemetry');
     try {
-      SMART_GLASS.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      SMART_GLASS.camStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 360 } } });
       if (camEl) {
         camEl.srcObject = SMART_GLASS.camStream;
         camEl.classList.add('show');
         await camEl.play();
       }
-      flashHint('📷 Camera differential sensor active through L/R lenses');
+      flashHint('📷 Selfie Eye-Band differential ROI sensor active');
     } catch (e) {
       if (tele) tele.textContent = 'Camera synthetic optical bench active: ' + e.message;
     }
