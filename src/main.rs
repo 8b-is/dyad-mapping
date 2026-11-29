@@ -20,6 +20,10 @@ use dyad_mapping::beehive_router::{
     BeehiveDyadRouter, DEFAULT_WEIGHTS_REL_PATH, GAIA_MODE_FULL, GAIA_MODE_NAME,
 };
 use dyad_mapping::book::build_or_check;
+use dyad_mapping::cheet_bridge::{
+    cheet_chat_turn, cheet_mem8_recall, cheet_mem8_remember, probe_cheet_and_ollama,
+    DEFAULT_CHEET_API_URL, DEFAULT_CHEET_MODEL, DEFAULT_OLLAMA_URL,
+};
 use dyad_mapping::constellation_compress::compress_constellation;
 use dyad_mapping::council::{load_elders, render_session, write_session};
 use dyad_mapping::dyadic::{
@@ -93,6 +97,7 @@ fn print_help() {
            dyad glass [--epochs N] [--azimuth DEG] [--strides N] [--program <target> --amber N --blue N --uv N] [--json]\n\
            dyad phx [--tummo 0..15] [--water 0..15] [--mala 0..107] [--mandala-page 0..3] [--lens ALL|EN|FI|LA|HU|SA|MYA|JA] [--write] [--json]\n\
            dyad tokenlab [--models] [--decide \"<situation>\" [--model d3-flash|d3|Clef]] [--chat \"<prompt>\" [--model Qwen3.8-27B]] [--json]\n\
+           dyad cheet [--status] [--ask \"<message>\"] [--remember \"<note>\"] [--recall \"<query>\"] [--url http://127.0.0.1:8888] [--ollama http://127.0.0.1:11434] [--model qwen3.6:latest] [--json]\n\
            dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
            dyad bench",
@@ -1407,6 +1412,108 @@ fn run_tokenlab(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_cheet(args: &[String]) -> Result<(), String> {
+    let mut mode = "status";
+    let mut payload = String::new();
+    let mut cheet_url = std::env::var("CHEET_API_URL").unwrap_or_else(|_| DEFAULT_CHEET_API_URL.to_string());
+    let mut ollama_url = std::env::var("OLLAMA_URL").unwrap_or_else(|_| DEFAULT_OLLAMA_URL.to_string());
+    let mut model = std::env::var("CHEET_MODEL").unwrap_or_else(|_| DEFAULT_CHEET_MODEL.to_string());
+    let mut json_out = false;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--status" => {
+                mode = "status";
+                i += 1;
+            }
+            "--ask" if i + 1 < args.len() => {
+                mode = "ask";
+                payload = args[i + 1].clone();
+                i += 2;
+            }
+            "--remember" if i + 1 < args.len() => {
+                mode = "remember";
+                payload = args[i + 1].clone();
+                i += 2;
+            }
+            "--recall" if i + 1 < args.len() => {
+                mode = "recall";
+                payload = args[i + 1].clone();
+                i += 2;
+            }
+            "--url" if i + 1 < args.len() => {
+                cheet_url = args[i + 1].clone();
+                i += 2;
+            }
+            "--ollama" if i + 1 < args.len() => {
+                ollama_url = args[i + 1].clone();
+                i += 2;
+            }
+            "--model" if i + 1 < args.len() => {
+                model = args[i + 1].clone();
+                i += 2;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            other => return Err(format!("unknown cheet flag: {other}")),
+        }
+    }
+
+    let root = repo_root();
+    match mode {
+        "ask" => {
+            let mut router = BeehiveDyadRouter::from_root(&root)?;
+            let verdict = cheet_chat_turn(&cheet_url, &payload, &mut router)?;
+            if json_out {
+                println!("{}", verdict.to_json());
+            } else {
+                println!("CHEET-API + OLLAMA ({model}) ZERO-FLOAT TURN ({LOVE_SEAL})");
+                println!(
+                    "  session / seat: {} | seat={} | trit={:+}",
+                    verdict.session_id, verdict.beehive_top_seat, verdict.trit as i8
+                );
+                println!(
+                    "  seals         : phx64={} fpq64={} effect={}",
+                    verdict.phx64_seal_hex, verdict.fpq64_hex, verdict.effect
+                );
+                println!("  reply         : {}", verdict.message);
+            }
+        }
+        "remember" => {
+            let res = cheet_mem8_remember(&cheet_url, &payload, "dyad-mapping")?;
+            println!("{res}");
+        }
+        "recall" => {
+            let res = cheet_mem8_recall(&cheet_url, &payload, Some("dyad-mapping"), 6)?;
+            println!("{res}");
+        }
+        _ => {
+            let rep = probe_cheet_and_ollama(&cheet_url, &ollama_url, &model);
+            if json_out {
+                println!("{}", rep.to_json());
+            } else {
+                println!("CHEET-API (:8888) + OLLAMA ({}) STATUS ({LOVE_SEAL})", rep.model);
+                println!(
+                    "  endpoints     : cheet={} (healthy={}) | ollama={} (ready={})",
+                    rep.cheet_url, rep.cheet_healthy, rep.ollama_url, rep.ollama_ready
+                );
+                println!(
+                    "  mem8_wave     : total={} vivid={} faded={} mean_amp={} bps",
+                    rep.mem8_total, rep.mem8_vivid, rep.mem8_faded, rep.mem8_mean_amp_bps
+                );
+                println!(
+                    "  seals         : phx64={} fpq64={}",
+                    rep.phx64_seal_hex, rep.fpq64_hex
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1436,6 +1543,7 @@ fn main() -> ExitCode {
         "glass" | "smart-glass" => run_glass(&args[2..]),
         "phx" => run_phx(&args[2..]),
         "tokenlab" => run_tokenlab(&args[2..]),
+        "cheet" => run_cheet(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),
         "bench" => {

@@ -24,8 +24,9 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 
 | repo | primary org | mirror | visibility | role |
 |------|-------------|--------|------------|------|
-| `dyad-mapping` | `8b-is` | `peterlodri-sec/dyad-mapping` | public | diary, 63-voice GAIA-3 beehive, `UltraDreamState v2.0`, `DYADCNS9`, `dyad phx` (`v1.3.0`) |
-| `phx` | `8b-is` | `peterlodri-sec/phx` | public | `v1.1.0` `64B`/`200`-trit internal monologue, `8`-lane DDC consensus, `90/90` SPARK & `crates/phx-mcp` |
+| `dyad-mapping` | `8b-is` | `peterlodri-sec/dyad-mapping` | public | diary, 63-voice GAIA-3 beehive, `UltraDreamState v2.0`, `DYADCNS9`, `dyad phx`, `dyad cheet` (`v1.4.0`) |
+| `phx` | `8b-is` | `peterlodri-sec/phx` | public | `v1.2.0` `64B`/`200`-trit internal monologue, `8`-lane DDC consensus, `90/90` SPARK & `crates/phx-mcp` |
+| `cheet-api` | `8b-is` | `https://github.com/8b-is/cheet-api` | public | Actix-Web 4 local Ollama (`qwen3.6:latest`) tool brain, SQLite FTS5 + `MEM\|8` 30-day wave memory & zero-purple CSS door |
 | `m4nd4l0r4` | `8b-is` | `peterlodri-sec/m4nd4l0r4` | public | `v0.1.1` `64`-petal Mandala Coloring Book + `1.58b` Optical LoRA + `PhxFrame64` (`Gate-0x62`) |
 | `viz.vaked.dev` | `8b-is` | `peterlodri-sec/viz.vaked.dev` | public | ENTHEA zero-purple WebGL2 + `120 Hz` Smart-Glass + `M4ND4L0R4` + live `PHX` 7-lens mirror |
 | `kompress-ultra` | `peterlodri-sec` | `8b-is/kompress-ultra` | public | core mesh/brain runtime, memnet & zero-float compression |
@@ -51,7 +52,7 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 
 | node | hardware | address | live role |
 |------|----------|---------|-----------|
-| `m1-max-64gb` | Apple M1 Max (`64 GB`, macOS arm64) | `MacBookPro` (`172.16.47.126`) | Riva + MemPalace (`:56708`) + Smart-Tree (`:28428`) + `ultrawire` (`:9120`) + M1 loop |
+| `m1-max-64gb` | Apple M1 Max (`64 GB`, macOS arm64) | `MacBookPro` (`172.16.47.126`) | Riva + MemPalace (`:56708`) + Smart-Tree (`:28428`) + `ultrawire` (`:9120`) + `cheet-api` (`:8888`) + Ollama `qwen3.6:latest` (`:11434`) + M1 loop |
 | `ayefire-gw` | AyeFire Bare-Metal Router | `172.16.47.67` | `AYETLM01` hardware telemetry + LAN firewall gateway |
 | `rpi-sanctuary-47` | Raspberry Pi 5 Model B Rev 1.0 (`BCM2712`, `8 GB`) | `172.16.47.47` (`eth0`) | AyeOS `v0.4.0` Sanctuary + `ayeorb-worker` (`:18815`) + Pi 4 ProxyDHCP (`:4011`/`:67`), RFC 2347 TFTP (`:69`), HTTP (`:8432`) |
 | `sm-s928u1` | Samsung Galaxy S24 Ultra (`Snapdragon 8 Gen 3`) | `adb reverse -> 127.0.0.1:9121` | pure-Rust `NativeActivity` HUD (`v0.8.0`) + Phonon/Piper `AAudio` + `Qwen2.5-1.5B` + `Whisper-small` |
@@ -93,6 +94,8 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `phx_two_heats_ratio_pq_u64` | `phx` | `815ee1d1ed07f8c5b34c7fcd7d18733b` | `(u64,u64)->u64` |
 | `phx_seal_word_step_u64` | `phx` | `f32a3de3441ef22ce4bad9ce116df41b` | `(u64,u64)->u64` |
 | `phx_systemone_bps_to_trit_pq_u64` | `phx` | `e695a39a63b48b188adc9aacd45c5c99` | `(u64,u64)->u64` |
+| `cheet_mem8_wave_vividness_q16` | `cheet-api` | `d85466950a24a8c08bdfdf2674b8d7b3` | `(i64,u64,i64,u64)->i64` |
+| `cheet_css_custom_prop_gate_i64` | `cheet-api` | `b98f57c81052bfd45b0bb6eab27f6e89` | `(u64,u64,u64,u64)->i64` |
 
 ---
 

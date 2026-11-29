@@ -1,8 +1,8 @@
 {
-  "cycles": 18,
+  "cycles": 22,
   "hub_stats": {
-    "capsules": 2218,
-    "eq_classes": 98
+    "capsules": 2225,
+    "eq_classes": 99
   },
   "last_salient_synced": 0,
   "last_wa_at": 1795914618,
@@ -120,6 +120,6 @@
     }
   },
   "total_fkn_minted": 6000,
-  "updated_at": 1795924285,
+  "updated_at": 1795929107,
   "wa_sent_count": 5
 }

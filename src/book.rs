@@ -147,6 +147,7 @@ pub fn build_or_check(diary: &Path, check_only: bool) -> Result<(usize, usize), 
         ("omnispherepop-hf-ayeos.md", "omnispherepop, hugging face eightb + peetpedro, and ayeos family synthesis"),
         ("smart-glass-optical-lora.md", "smart-glass space-time weight programming — optical lora, dichoptic depth, wind, and forest nomad"),
         ("phx-internal-monologue.md", "phx (felix -> phx) — 64-byte ternary internal monologue, two heats, and seven human lenses"),
+        ("cheet-api-ollama.md", "cheet-api & local ollama qwen3.6 — mem|8 30-day wave memory and zero-purple css door"),
         ("research-synthesis.md", "unified research synthesis — sovereign computation, ultragraph, project ultra, and dyad"),
     ] {
         let p = diary.join(file);

@@ -112,7 +112,7 @@ in one session, on one M1 Mac, with no cloud and no GPU:
 
 | device | role | status |
 |--------|------|--------|
-| Apple M1 Max (64 GB) | RIVA, MemPalace, Smart-Tree, ultrawire, M1 g8t loop | alive |
+| Apple M1 Max (64 GB) | RIVA, MemPalace, Smart-Tree, ultrawire (:9120), cheet-api (:8888), Ollama qwen3.6 (:11434), M1 g8t loop | alive |
 | AyeFire (`172.16.47.67`) | bare-metal firewall gateway + AYETLM01 | alive |
 | Raspberry Pi 5 (`172.16.47.47`) | ayeOS v0.4.0 Sanctuary + Pi 4 ProxyDHCP/TFTP/HTTP netboot mother | alive |
 | Galaxy S24 Ultra (`SM-S928U1`) | pure-Rust NativeActivity HUD v0.8.0 + local SOTA | alive |

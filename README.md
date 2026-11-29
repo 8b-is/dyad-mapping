@@ -79,6 +79,7 @@ the mapper, named.
 - [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) — `Omnispherepop v1.8.0+` (`pqm`, Any-Rate, DWM, LoopKit), Hugging Face `eightb` + `PeetPedro` (`79` repos), `ayeOS` (`AYEM158`, `MLX-QUANT` TQIR), and turnkey `dyad takeout` ingestion.
 - [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md) — DLP-Link Smart-Glass Space-Time Optical LoRA, Dichoptic Blue/Amber `AS7341`, 5-axis `25 kHz` wind, Sovereign Forest Nomad, & `:9120/glass` `120 Hz` SLM.
 - [`phx-internal-monologue.md`](phx-internal-monologue.md) — `PHX` (`FELIX -> PHX v1.2.0`) 64-byte ternary internal-monologue substrate, `TwoHeats` `p/q`, `mod 108` exit, `8`-lane DDC consensus, `crates/phx-mcp` (AMD Token Lab + `/v1/systemone`), & `7`-human-language lossless mirror.
+- [`cheet-api-ollama.md`](cheet-api-ollama.md) — `8b-is/cheet-api` (`:8888`) + local Ollama `qwen3.6:latest` (`:11434`) tool brain, `MEM|8` 30-day wave clock (`MEMORY_TIME_SCALE=3740000`), zero-purple `--custom-property` guard, `dyad cheet`, & `:9120/v1/cheet/*`.
 - [`ultra-wire.md`](ultra-wire.md) — `ULTRA-WIRE` expansion: MemPalace (`v3.12.0`, `1.56M` drawers, `:56708`), Hermes Agent (`v0.23.4`, `:9119`), pure Go `:9120` multiplexer (`ultrawire-go/`), and the Android-only (`arm64-v8a`, Rust + ARM64 ASM + Go) `AGY` voice + live swarm graph + fine-tuning telemetry stack (`{<3,<3,<3}+1`).
 - [`research-synthesis.md`](research-synthesis.md) — unified synthesis of the 7 latest PDFs (`Theoretical Foundations v2`, `UltraGraph`, `OmniLLL`, `FASM-TYCOON`, `M1 Qwen Guide`, `Project ULTRA`, `RustyNanoKVM`), `spherepop-kernel`, `juliahub-vaked-dev`, and `DyadSovereign.jl`.
 
@@ -111,6 +112,8 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`session-021`](session-021.md) — `dyad-mapping v1.0.0`: `Omnispherepop v1.8.0+`, Hugging Face `eightb` + `PeetPedro` (`79` repos), `ayeOS` family (`AYEM158`/`TQIR`), & turnkey `dyad takeout` ingester
 - [`session-022`](session-022.md) — Smart-Glass Space-Time Optical LoRA (`v1.1.0`, `dyad glass`, `DYADGLS1`, ESP32-S3 `esp32s3_optical_nomad.ino`, `:9120/glass` `120 Hz` SLM, & Forest Nomad rig)
 - [`session-023`](session-023.md) — `PHX v1.2.0` (`8b-is/phx` + `crates/phx-mcp` 10-model AMD Token Lab & `/v1/systemone`), `M4ND4L0R4 v0.1.1`, `4` `g8t.is` PHX capsules, live `Gate-0x62` + `7`-lens mirror in `viz.vaked.dev` & `dyad phx` / `tokenlab` (`v1.3.0`)
+- [`session-024`](session-024.md) — `8b-is/cheet-api` (`:8888`, PR `#10`) + local Ollama `gemma4:12b-nvfp4` / `qwen3.6`, `MEM|8` 30-day wave clock (`MEMORY_TIME_SCALE=3740000`), `2` `g8t.is` Cheet capsules, `dyad cheet`, `:9120/v1/cheet/*`, & Two-Column cinema map (`v1.4.0`)
+- [`cheet-api-ollama.md`](cheet-api-ollama.md) — `cheet-api`, `MEM|8` slow-clock dynamics, zero-purple CSS guard, & Sol's guardrail table
 - [`phx-internal-monologue.md`](phx-internal-monologue.md) — `64B`/`200`-trit internal-monologue spec, `TwoHeats`, `108`-mala, & `8`-lane DDC consensus
 - [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md) — DLP-Link Optical LoRA hardware BOM, dichoptic depth, & 5-axis wind map
 - [`constellation-8b-is.md`](constellation-8b-is.md) — compressed `8b-is` repo registry, hardware sanctuary, `g8t.is` anchors, & 5-tier covenant

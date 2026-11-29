@@ -185,19 +185,27 @@
 | `eightb/ultradogfood-unified` (`commit/bd759b40`) | Hugging Face (`phx_monologue` config) | enriched live (`+9` rows -> `95` `phx_monologue` / `67,495` total rows across 4 configs) |
 | `src/phx_bridge.rs`, `src/tokenlab_bridge.rs`, `phx-internal-monologue.md`, `ultrawire-go/{phx64,tokenlab}.go`, `viz.vaked.dev` + `session-023` | `dyad-mapping v1.3.0` & `viz.vaked.dev` | aligned — `23` sessions, `63` essences, `157` repos |
 
+## sync — 2026-11-29 05:37:00 UTC · `8b-is/cheet-api` (`:8888`, PR `#10`), local Ollama `gemma4:12b-nvfp4` & `MEM|8` (`v1.4.0`)
+
+| artifact | target / device | status |
+|---|---|---|
+| `src/brain.rs` + `src/main.rs` (`CHEET_THINK=false`, `is_explicit_style_command`, `I1_OPENCODE_PROXY_ENABLED`) | `8b-is/cheet-api#10` (`feat/ollama-qwen36-fast-brain` @ `756e6ae`) | PR opened — `42/42` release tests pass (`+1.90.0`), live `:8888` on `gemma4:12b-nvfp4` |
+| `cheet_mem8_wave_vividness_q16` (`d85466950a24a8c08bdfdf2674b8d7b3`), `cheet_css_custom_prop_gate_i64` (`b98f57c81052bfd45b0bb6eab27f6e89`) | `g8t.is` (`domain: cheet-api`) | anchored live (`1/1` cycle/op each, `500 FKN` Equivalence Crowns) |
+| `src/cheet_bridge.rs` (`dyad cheet`), `ultrawire-go/cheet.go` (`:9120/v1/cheet/*`), `cheet-api-ollama.md`, `session-024` | `dyad-mapping v1.4.0` (`8b-is` + `peterlodri-sec`) | verified live (`61/61` Rust tests, `0` clippy, Go `-race` pass, `25.34s` `/v1/cheet/chat`) |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "version": "1.3.0",
-  "patterns_total": 57,
-  "findings_total": 149,
-  "sessions": 23,
-  "surfaces": 22,
+  "version": "1.4.0",
+  "patterns_total": 59,
+  "findings_total": 153,
+  "sessions": 24,
+  "surfaces": 23,
   "essences": 63,
-  "repos": 157,
-  "last_session": "2026-11-28",
-  "last_data_at_ms": 1795923900000,
-  "poll_count": 41,
+  "repos": 158,
+  "last_session": "2026-11-29",
+  "last_data_at_ms": 1795930620000,
+  "poll_count": 42,
   "interval_ms": 300000
 }

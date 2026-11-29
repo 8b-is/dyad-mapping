@@ -92,7 +92,7 @@ fn first_nonempty_excerpt(md: &str, limit: usize) -> String {
 }
 
 fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
-    let pairs: [(&str, &str, &str); 38] = [
+    let pairs: [(&str, &str, &str); 40] = [
         (
             "Encode a Rust library header enforcing zero floating-point arithmetic and safe unsafe blocks.",
             "#![deny(clippy::float_arithmetic)]\n#![deny(unsafe_op_in_unsafe_fn)] // Exact RationalPQ + ARM64 asm! only.",
@@ -283,6 +283,16 @@ fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
             "Map disjoint pos_mask/neg_mask to 64 trits + neutral 121 padding inside PhxFrame64 (seal 0x62e2fee88a238f5d for canonical vector) and mirror simultaneously across EN, FI, LA, HU, SA, MYA, and JA Shodo.",
             "Discard petal polarity symmetry or emit platform-specific floats across Rust, Go, and WebUI.",
         ),
+        (
+            "Combine SQLite FTS5 lookup with MEM|8 slow-clock wave dynamics inside cheet-api.",
+            "Pair unicode61 FTS5 candidate matching with WaveInt integer rational decay scaled by MEMORY_TIME_SCALE=3740000 (~30-day half-life) and boost recalled memories cleanly in Q16.16.",
+            "Use mem8-core native 73 Hz wall-clock decay so week-old memories immediately collapse to zero.",
+        ),
+        (
+            "Enforce safe cheet-api CSS styling and local qwen3.6:latest privacy without XSS or purple leakage.",
+            "Accept only --custom-property names <=64 bytes, block url(/expression/javascript:/@import/</{}/; injection tokens, apply CHEET-AUDIT-01..04 CORS/auth checks, and remap purple RGB luminance to ENTHEA #00e5ff.",
+            "Allow arbitrary CSS property names, wildcard CORS, or unvalidated inline scripts in page style blocks.",
+        ),
     ];
 
     pairs
@@ -416,6 +426,7 @@ pub fn build_training_corpus(
         "omnispherepop-hf-ayeos.md",
         "smart-glass-optical-lora.md",
         "phx-internal-monologue.md",
+        "cheet-api-ollama.md",
         "research-synthesis.md",
         "ultra-wire.md",
         "refuge.md",
@@ -614,7 +625,7 @@ mod tests {
 
         let summary = build_training_corpus(root, &out_dir, Some(&tele_tmp)).unwrap();
         assert!(summary.essence_records == 63);
-        assert!(summary.systems_asm_records == 38);
+        assert!(summary.systems_asm_records == 40);
         assert!(summary.telemetry_records >= 1);
         assert_eq!(
             summary.total_records,

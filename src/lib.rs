@@ -10,6 +10,7 @@ pub mod android_agy;
 pub mod asm_aarch64;
 pub mod beehive_router;
 pub mod book;
+pub mod cheet_bridge;
 pub mod constellation_compress;
 pub mod council;
 pub mod dyadic;

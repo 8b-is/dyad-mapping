@@ -780,3 +780,91 @@ func TestSmartGlassEndpoints(t *testing.T) {
 		t.Fatalf("unexpected /v1/tokenlab/decide: %d %+v", decResp.StatusCode, decDoc)
 	}
 }
+
+func TestCheetBridgeEndpointsAndZeroPurpleGuard(t *testing.T) {
+	mockCheet := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/health":
+			_, _ = w.Write([]byte(`{"status":"healthy","service":"cheet-api"}`))
+		case "/mem8/stats":
+			_, _ = w.Write([]byte(`{"success":true,"mem8":{"total":4,"vivid":4,"faded":0,"sessions":1,"waves_indexed":4,"mean_amplitude":0.95}}`))
+		case "/mem8/remember":
+			_, _ = w.Write([]byte(`{"success":true,"id":"mem-test-1"}`))
+		case "/mem8/recall":
+			_, _ = w.Write([]byte(`{"success":true,"count":1,"memories":[{"id":"mem-test-1","text":"zero-float Gate-0x62"}]}`))
+		case "/chat":
+			if got := r.Header.Get("Origin"); got != "http://127.0.0.1:9120" {
+				t.Errorf("expected Origin http://127.0.0.1:9120, got %q", got)
+			}
+			_, _ = w.Write([]byte(`{
+				"message":"Zero-float p/q cheat sheet ready.",
+				"session_id":"cheet-test-sess",
+				"effect":"sparkle",
+				"style_changes":{
+					"--primary-color":"#ff71ce",
+					"--secondary-color":"#00e5ff",
+					"--bad-prop":"url(https://evil.example/x)",
+					"background":"red"
+				},
+				"citations":[{"repo":"8b-is/dyad-mapping","path":"phx-internal-monologue.md","name":"PHX"}]
+			}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer mockCheet.Close()
+
+	hub := NewHub("am_michael", filepath.Join(t.TempDir(), "cheet_df.jsonl"))
+	hub.cheetURL = mockCheet.URL
+	srv := httptest.NewServer(hub.Handler())
+	defer srv.Close()
+
+	stResp, err := http.Get(srv.URL + "/v1/cheet/status")
+	if err != nil {
+		t.Fatalf("GET /v1/cheet/status: %v", err)
+	}
+	var stDoc map[string]any
+	_ = json.NewDecoder(stResp.Body).Decode(&stDoc)
+	_ = stResp.Body.Close()
+	if stResp.StatusCode != http.StatusOK || stDoc["cheet_healthy"] != true {
+		t.Fatalf("unexpected /v1/cheet/status: %d %+v", stResp.StatusCode, stDoc)
+	}
+
+	remResp, err := http.Post(srv.URL+"/v1/cheet/mem8", "application/json", strings.NewReader(`{"text":"hello wave","session_id":"dyad"}`))
+	if err != nil || remResp.StatusCode != http.StatusOK {
+		t.Fatalf("POST /v1/cheet/mem8 failed: %v %v", remResp, err)
+	}
+	_ = remResp.Body.Close()
+
+	recResp, err := http.Get(srv.URL + "/v1/cheet/mem8?q=Gate&session_id=dyad")
+	if err != nil || recResp.StatusCode != http.StatusOK {
+		t.Fatalf("GET /v1/cheet/mem8 failed: %v %v", recResp, err)
+	}
+	_ = recResp.Body.Close()
+
+	chatResp, err := http.Post(srv.URL+"/v1/cheet/chat", "application/json", strings.NewReader(`{"message":"Explain MEM|8 wave clock"}`))
+	if err != nil {
+		t.Fatalf("POST /v1/cheet/chat: %v", err)
+	}
+	var chatDoc map[string]any
+	_ = json.NewDecoder(chatResp.Body).Decode(&chatDoc)
+	_ = chatResp.Body.Close()
+	if chatResp.StatusCode != http.StatusOK || chatDoc["ok"] != true {
+		t.Fatalf("unexpected /v1/cheet/chat: %d %+v", chatResp.StatusCode, chatDoc)
+	}
+	sealHex, _ := chatDoc["phx64_seal"].(string)
+	if !strings.HasPrefix(sealHex, "0x62") {
+		t.Fatalf("expected Gate-0x62 seal prefix, got %q", sealHex)
+	}
+	styles, _ := chatDoc["style_changes"].(map[string]any)
+	if styles["--primary-color"] != "#00e5ff" {
+		t.Fatalf("expected zero-purple remap of #ff71ce to #00e5ff, got %+v", styles)
+	}
+	if _, hasBad := styles["--bad-prop"]; hasBad {
+		t.Fatalf("expected url(...) injection prop stripped, got %+v", styles)
+	}
+	if _, hasNonCustom := styles["background"]; hasNonCustom {
+		t.Fatalf("expected non-custom CSS prop stripped, got %+v", styles)
+	}
+}

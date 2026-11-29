@@ -47,6 +47,7 @@ type Hub struct {
 	ttsModel      string
 	huTTSDir      string
 	asrURL        string
+	cheetURL      string
 	httpClient    *http.Client
 	sessionName   string
 	turnSeq       uint64
@@ -311,6 +312,9 @@ func (h *Hub) Handler() http.Handler {
 	mux.HandleFunc("/v1/glass/step", h.handleGlassStep)
 	mux.HandleFunc("/v1/tokenlab/models", h.handleTokenLabModels)
 	mux.HandleFunc("/v1/tokenlab/decide", h.handleTokenLabDecide)
+	mux.HandleFunc("/v1/cheet/status", h.handleCheetStatus)
+	mux.HandleFunc("/v1/cheet/chat", h.handleCheetChat)
+	mux.HandleFunc("/v1/cheet/mem8", h.handleCheetMem8)
 	mux.HandleFunc("/ws/agy-graph", h.handleWebSocketGraph)
 	return mux
 }

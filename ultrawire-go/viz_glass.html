@@ -607,6 +607,11 @@
           <button class="gbtn" id="tgGlassWaShare" title="Share sealed mandala to wa-stream + dogfood">📲 wa-stream: OFF</button>
           <button class="gbtn primary" id="btnGlassCommit">💾 Seal -> .dw64 + Dogfood</button>
         </div>
+        <div class="gbtn-row" style="margin-top:7px">
+          <input id="cheetPromptIn" type="text" value="Give a 3-bullet cheat sheet on zero-float MEM|8 wave decay and Gate-0x62." style="flex:1;min-width:210px;background:#08101c;color:#e6fbff;border:1px solid #1e4b5f;border-radius:8px;padding:6px 10px;font-size:12px" />
+          <button class="gbtn" id="btnCheetAsk" title="Query cheet-api (:8888) + local Ollama + MEM|8 via :9120/v1/cheet/chat">🐆 Ask Cheet (Ollama)</button>
+          <button class="gbtn" id="btnCheetStatus" title="Check cheet-api (:8888), MEM|8 wave stats, and qwen3.6:latest">🩺 Cheet Status</button>
+        </div>
         <video id="glassCam" playsinline muted></video>
         <div id="glassCamReadout" class="audstat" style="margin-top:4px;color:#00f0ff">Selfie Eye-Band ROI: waiting for camera...</div>
         <canvas id="glassCamSample" width="64" height="32"></canvas>
@@ -4311,6 +4316,41 @@ async function runGlassSystemOne() {
   }
 }
 
+async function runCheetBridgeQuery(statusOnly) {
+  const box = document.getElementById('glassPhxBox');
+  const tele = document.getElementById('glassTelemetry');
+  if (statusOnly) {
+    const j = await fetchGlassAPI('/v1/cheet/status');
+    if (j) {
+      if (box) {
+        box.textContent = `Cheet-API (${j.cheet_url}) healthy=${!!j.cheet_healthy} · qwen3.6:latest ready=${!!j.qwen36_ready} · MEM|8 total=${j.mem8?.total ?? 0} vivid=${j.mem8?.vivid ?? 0}`;
+      }
+      if (tele) tele.textContent = JSON.stringify(j, null, 2);
+      flashHint(`🐆 Cheet healthy=${!!j.cheet_healthy} · qwen3.6=${!!j.qwen36_ready}`);
+    } else {
+      flashHint('🐆 Cheet status unreachable on :9120/v1/cheet/status');
+    }
+    return;
+  }
+  const msg = (document.getElementById('cheetPromptIn')?.value || '').trim();
+  if (!msg) return;
+  flashHint('🐆 Querying cheet-api + qwen3.6:latest...');
+  const j = await fetchGlassAPI('/v1/cheet/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: msg }),
+  });
+  if (j && j.ok) {
+    if (box) {
+      box.textContent = `Cheet (qwen3.6 · ${j.phx64_seal}): ${j.message}\n` + (j.phx_mirror_7 || []).join('\n');
+    }
+    if (tele) tele.textContent = JSON.stringify(j, null, 2);
+    flashHint(`🐆 Cheet sealed ${j.phx64_seal} (df=${j.telemetry_count})`);
+  } else {
+    flashHint('🐆 Cheet chat unavailable — start cheet-api :8888');
+  }
+}
+
 async function connectGlassEsp32Serial() {
   if (!('serial' in navigator)) {
     flashHint('⚡ WebSerial requires Chrome/Edge — keep Screen 120Hz Strobe active');
@@ -4599,6 +4639,8 @@ function initSmartGlassUI() {
   });
   document.getElementById('btnMandalaSvg')?.addEventListener('click', exportMandalaPrintableSvg);
   document.getElementById('btnGlassSystemOne')?.addEventListener('click', runGlassSystemOne);
+  document.getElementById('btnCheetAsk')?.addEventListener('click', () => runCheetBridgeQuery(false));
+  document.getElementById('btnCheetStatus')?.addEventListener('click', () => runCheetBridgeQuery(true));
   document.getElementById('tgGlassWaShare')?.addEventListener('click', function () {
     SMART_GLASS.shareWA = !SMART_GLASS.shareWA;
     this.classList.toggle('active', SMART_GLASS.shareWA);

@@ -1,8 +1,8 @@
 [package]
 name = "dyad-mapping"
-version = "1.3.0"
+version = "1.4.0"
 edition = "2021"
-description = "Sovereign dyad-mapping engine: zero-float Rust, ARM64 ASM/NEON, built-in 1.58-bit ternary models, exact dyadic/triadic shift math, Omnispherepop pqm/Any-Rate, Hugging Face eightb+PeetPedro ledger, ayeOS AYEM158/TQIR, DYADCNS9 compressor, Split-Sanctuary Takeout capsule ingester, DLP-Link Smart-Glass Space-Time Optical LoRA, PHX 64B/200-trit internal-monologue Gate-0x62 bridge, and Android aarch64 native AGY core."
+description = "Sovereign dyad-mapping engine: zero-float Rust, ARM64 ASM/NEON, built-in 1.58-bit ternary models, exact dyadic/triadic shift math, Omnispherepop pqm/Any-Rate, Hugging Face eightb+PeetPedro ledger, ayeOS AYEM158/TQIR, DYADCNS9 compressor, Split-Sanctuary Takeout capsule ingester, DLP-Link Smart-Glass Space-Time Optical LoRA, PHX 64B/200-trit internal-monologue Gate-0x62 bridge, cheet-api MEM|8+Ollama qwen3.6 bridge, and Android aarch64 native AGY core."
 
 [lib]
 name = "dyad_mapping"
