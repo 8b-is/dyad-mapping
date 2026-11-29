@@ -99,6 +99,12 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `pqtrn_phoenix_buddy_gate_q15` | `pqtrn` | `8f451217ef7a8be7eb137861cb6ef69e` | `(i64,i64,u64)->i64` |
 | `triad_clock_diff2_allan_i64` | `dyad-clock` | `19293bd6bd30ade5afd603e4cdc1de75` | `(i64,i64,i64)->i64` |
 | `sky_doppler_shift_hz_q16` | `dyad-clock` | `8d7c2a9183c74e54752f0a18fcf35056` | `(u64,i64,u64)->u64` |
+| `ayeos_mt6358_sgen_crest_step_v2` | `ayeos` | `a3475c04a630744f76fc70e301afd605` | `(u64)->u64` |
+| `ayeos_off17_safety_seal` | `ayeos` | `fb89ccec6a5473ab95eefd6ab7bfab03` | `(u64)->u64` |
+| `smol_wsd_lr_schedule_q16` | `smol-playbook` | `ee354c9a37da2e8f2710a7e98269a2f1` | `(u64,u64,u64,u64,u64)->u64` |
+| `smol_apo_grpo_reward_q16` | `smol-playbook` | `edbf29b4e6e52c4faa1d1261f79f17c4` | `(i64,i64,u64,u64,u64)->i64` |
+| `foken_zeno_net_utility_ujpy` | `foken` | `b1c4bc4f2e3c54f3db0f1413e4962fc9` | `(i64,i64,i64,u64)->i64` |
+| `mem8_palace_salience_foken_mint` | `mem8` | `0d2ac6647f0ea4294c7a2108c51448dd` | `(u64,u64,u64)->u64` |
 
 ---
 

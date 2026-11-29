@@ -30,6 +30,9 @@ use dyad_mapping::dyadic::{
     analyze_orbit, ising_rg_step, parse_rational, takagi_partial,
     verify_frobenius_perron_bernoulli, RationalPQ,
 };
+use dyad_mapping::foken_smol_unifier::{
+    render_sovereign_agents_md, run_foken_unity_suite, run_smol_playbook_suite,
+};
 use dyad_mapping::ospop_hf_ayeos::{
     ayeos_ayem158_branchless_dot16, ayeos_q4_g64_unpack_block, eightb_seal_litany_64b,
     ingest_takeout_split_sanctuary, mlxquant_tqir_base243_dot5_i64, ospop_anyrate2_dot_q16,
@@ -103,6 +106,8 @@ fn print_help() {
            dyad cheet [--status] [--ask \"<message>\"] [--remember \"<note>\"] [--recall \"<query>\"] [--url http://127.0.0.1:8888] [--ollama http://127.0.0.1:11434] [--model qwen3.6:latest] [--json]\n\
            dyad pqtrn [--preset hue|peter|bob|warm_comfort] [--audit-capsules] [--check-xid \"<text>\"] [--json]\n\
            dyad clock [--lat <mdeg>] [--lon <mdeg>] [--human-ms <ms>] [--mala 0..107] [--preset hue|peter|bob|warm_comfort] [--live-sky] [--json]\n\
+           dyad smol [--json]\n\
+           dyad foken [--agents-md] [--json]\n\
            dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
            dyad bench",
@@ -1702,6 +1707,86 @@ fn run_clock(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_smol(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let rep = run_smol_playbook_suite()?;
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("SMOL TRAINING PLAYBOOK SOVEREIGN ENGINE ({LOVE_SEAL})");
+        println!("  compass       : {}", rep.compass.as_str());
+        println!(
+            "  smollm3_arch  : tie_emb={} wd_emb={} rnope={}:{} doc_mask={} gqa_kv={} tp_seeds_ok={}",
+            rep.tie_word_embeddings,
+            rep.wd_embeddings,
+            rep.rnope_ratio.0,
+            rep.rnope_ratio.1,
+            rep.intra_doc_masking,
+            rep.gqa_kv_ratio,
+            rep.tp_seeds_distinct
+        );
+        println!(
+            "  wsd_apo_grpo  : warmup_q16={} stable_q16={} decay_q16={} lr_10x_ok={} sweet_q16={} overlong_q16={}",
+            rep.wsd_warmup_q16,
+            rep.wsd_stable_q16,
+            rep.wsd_decay_q16,
+            rep.pref_lr_ten_x_ok,
+            rep.apo_grpo_sweetspot_q16,
+            rep.apo_grpo_overlong_q16
+        );
+        println!(
+            "  agents_md     : illusion(http={}, trit={:+}) | gated(http={}, trit={:+}) | mandala_csum=0x{:016x}",
+            rep.illusion_manifest.http_status,
+            rep.illusion_manifest.status_trit,
+            rep.gated_manifest.http_status,
+            rep.gated_manifest.status_trit,
+            rep.mandala_illusion_checksum
+        );
+        println!(
+            "  seals         : phx64={} fpq64={}",
+            rep.phx64_seal_hex, rep.fpq64_hex
+        );
+    }
+    Ok(())
+}
+
+fn run_foken(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let agents_md = args.iter().any(|a| a == "--agents-md");
+    let root = repo_root();
+    let rep = run_foken_unity_suite(&root, true)?;
+    if agents_md {
+        println!("{}", render_sovereign_agents_md("http://127.0.0.1:9120", &rep.id1p_hex));
+        return Ok(());
+    }
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("FOKEN x 8b-is EVOLVE-UNITY-UNIFY ({LOVE_SEAL})");
+        println!(
+            "  constellation : {} repos | {} g8t.is capsules",
+            rep.constellation_repos, rep.g8t_anchored_capsules
+        );
+        println!(
+            "  compression   : {} -> {} tokens (fokens_saved={}, ratio={}, mem8_palace_mint={})",
+            rep.orig_tokens, rep.kept_tokens, rep.fokens_saved, rep.savings_pq, rep.mem8_palace_mint_fkn
+        );
+        println!(
+            "  zeno_vaked    : net_utility={} | {} uJPY | kintsugi={} | vaked_epoch0={} (utility_only={})",
+            rep.zeno_net_utility_pq,
+            rep.zeno_ujpy,
+            rep.kintsugi_balanced,
+            rep.vaked_epoch0_reward,
+            rep.vaked_utility_only
+        );
+        println!(
+            "  seals         : id1p={} phx64={} fpq64={} b3={}",
+            rep.id1p_hex, rep.phx64_seal_hex, rep.fpq64_hex, rep.b3_seal
+        );
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1734,6 +1819,8 @@ fn main() -> ExitCode {
         "cheet" => run_cheet(&args[2..]),
         "pqtrn" => run_pqtrn(&args[2..]),
         "clock" | "sky-clock" => run_clock(&args[2..]),
+        "smol" | "playbook" => run_smol(&args[2..]),
+        "foken" | "unify" => run_foken(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),
         "bench" => {

@@ -914,4 +914,26 @@ func TestTriadSkyClockAndPqtrnAuditEndpoints(t *testing.T) {
 	if quarantineAudit.StatusCode != http.StatusUnprocessableEntity || qDoc["quarantined"] != true || qDoc["xid_trit"] != float64(-1) {
 		t.Fatalf("expected 422 quarantined xid_trit=-1, got %d %+v", quarantineAudit.StatusCode, qDoc)
 	}
+
+	agResp, err := http.Get(srv.URL + "/agents.md")
+	if err != nil {
+		t.Fatalf("GET /agents.md: %v", err)
+	}
+	agBody, _ := io.ReadAll(agResp.Body)
+	_ = agResp.Body.Close()
+	if agResp.StatusCode != http.StatusOK || !strings.Contains(string(agBody), "/v1/clock/triad") {
+		t.Fatalf("unexpected /agents.md: %d %s", agResp.StatusCode, string(agBody))
+	}
+
+	fkResp, err := http.Get(srv.URL + "/v1/foken/status")
+	if err != nil || fkResp.StatusCode != http.StatusOK {
+		t.Fatalf("GET /v1/foken/status failed: %v %v", fkResp, err)
+	}
+	_ = fkResp.Body.Close()
+
+	smResp, err := http.Get(srv.URL + "/v1/smol/compass")
+	if err != nil || smResp.StatusCode != http.StatusOK {
+		t.Fatalf("GET /v1/smol/compass failed: %v %v", smResp, err)
+	}
+	_ = smResp.Body.Close()
 }

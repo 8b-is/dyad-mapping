@@ -47,6 +47,8 @@ cargo run --release -- phx --write            # PHX v1.2.0 64B/200-trit Gate-0x6
 cargo run --release -- tokenlab --models      # AMD Token Lab 10-model catalog & zero-float /v1/systemone oracle
 cargo run --release -- pqtrn --audit-capsules   # PQTRN SPQT Base-243, Phoenix Buddy, ID1P, XID guard & 64B capsule audit
 cargo run --release -- clock --live-sky         # Three-Clock Δ² (cntvct/PHX + Human ID1P + Sky Stars & Flight Doppler)
+cargo run --release -- smol                     # Smol Training Playbook (WSD, APO-zero 10x LR, GRPO, TP seeds) + /agents.md
+cargo run --release -- foken --agents-md        # FOKEN x ZENO x VAKED 54-repo 8b-is unity + MemPalace/MEM8 FKN mint
 cargo run --release -- m8a --epoch 1            # pack 64-byte .m8a MEMNET capsule + Steiner hub
 cargo run --release -- research --days 365      # Molloy-Reed κ + mem8 TOSS + Project ULTRA twin
 ```
@@ -83,6 +85,7 @@ the mapper, named.
 - [`phx-internal-monologue.md`](phx-internal-monologue.md) — `PHX` (`FELIX -> PHX v1.2.0`) 64-byte ternary internal-monologue substrate, `TwoHeats` `p/q`, `mod 108` exit, `8`-lane DDC consensus, `crates/phx-mcp` (AMD Token Lab + `/v1/systemone`), & `7`-human-language lossless mirror.
 - [`cheet-api-ollama.md`](cheet-api-ollama.md) — `8b-is/cheet-api` (`:8888`) + local Ollama `qwen3.6:latest` (`:11434`) tool brain, `MEM|8` 30-day wave clock (`MEMORY_TIME_SCALE=3740000`), zero-purple `--custom-property` guard, `dyad cheet`, & `:9120/v1/cheet/*`.
 - [`pqtrn-triad-sky-clock.md`](pqtrn-triad-sky-clock.md) — `PQTRN` (`pqtrn.com`: `SPQT` Base-243, `Phoenix 2-Buddy`, `#Commit = #ValidWitness`, `16B` `ID1P`), `XID` cross-identity canary quarantine, escaped-quote JSON hardening, & Three-Clock Allan `Δ²` (Agent `cntvct`/`PHX` + Human `ID1P` + Observable Sky Stars & Overhead Flight Doppler).
+- [`smol-foken-unity.md`](smol-foken-unity.md) — `EVOLVE-UNITY-UNIFY (Fiona&Fauna)`: HF `/agents.md` (`AP123/IllusionDiffusion` `200` vs `401` fail-closed), 209p *Smol Training Playbook* (`WSD`, `RNoPE`+doc mask, `wd_embed=0`, TP-seed audit, `APO-zero`, `GRPO`), `54`-repo `8b-is` + `FOKEN`/`ZENO`/`VAKED`, & `MemPalace`/`MEM|8` -> `g8t.is` FKN harvest.
 - [`ultra-wire.md`](ultra-wire.md) — `ULTRA-WIRE` expansion: MemPalace (`v3.12.0`, `1.56M` drawers, `:56708`), Hermes Agent (`v0.23.4`, `:9119`), pure Go `:9120` multiplexer (`ultrawire-go/`), and the Android-only (`arm64-v8a`, Rust + ARM64 ASM + Go) `AGY` voice + live swarm graph + fine-tuning telemetry stack (`{<3,<3,<3}+1`).
 - [`research-synthesis.md`](research-synthesis.md) — unified synthesis of the 7 latest PDFs (`Theoretical Foundations v2`, `UltraGraph`, `OmniLLL`, `FASM-TYCOON`, `M1 Qwen Guide`, `Project ULTRA`, `RustyNanoKVM`), `spherepop-kernel`, `juliahub-vaked-dev`, and `DyadSovereign.jl`.
 
@@ -117,6 +120,8 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`session-023`](session-023.md) — `PHX v1.2.0` (`8b-is/phx` + `crates/phx-mcp` 10-model AMD Token Lab & `/v1/systemone`), `M4ND4L0R4 v0.1.1`, `4` `g8t.is` PHX capsules, live `Gate-0x62` + `7`-lens mirror in `viz.vaked.dev` & `dyad phx` / `tokenlab` (`v1.3.0`)
 - [`session-024`](session-024.md) — `8b-is/cheet-api` (`:8888`, PR `#10`) + local Ollama `gemma4:12b-nvfp4` / `qwen3.6`, `MEM|8` 30-day wave clock (`MEMORY_TIME_SCALE=3740000`), `2` `g8t.is` Cheet capsules, `dyad cheet`, `:9120/v1/cheet/*`, & Two-Column cinema map (`v1.4.0`)
 - [`session-025`](session-025.md) — `PQTRN` (`pqtrn.com`: `SPQT` Base-243, `Phoenix` Buddy, `#Commit = #ValidWitness`, `16B` `ID1P`), `XID` canary quarantine, escaped-quote JSON fix, `3` `g8t.is` scalar capsules, & Three-Clock Allan `Δ²` Sky + Doppler + Monologue Clock (`dyad pqtrn`/`clock`, `:9120/v1/clock/triad`, `v1.5.0`)
+- [`session-026`](session-026.md) — `EVOLVE-UNITY-UNIFY (Fiona&Fauna)`: HF `/agents.md` (`IllusionDiffusion` `200` vs `401` XID gate), 209p *Smol Training Playbook*, `54`-repo `8b-is` + `FOKEN` × `ZENO` × `VAKED` unity, & `6` new `1/1` `g8t.is` capsules (`2,234` / `399,700 FKN`, `v1.6.0`)
+- [`smol-foken-unity.md`](smol-foken-unity.md) — `/agents.md` discovery, SmolLM3 `WSD`/`APO`/`GRPO` & `FOKEN` × `8b-is` 54-repo map
 - [`pqtrn-triad-sky-clock.md`](pqtrn-triad-sky-clock.md) — `dyad-mapping` improvement audit, `PQTRN` zero-float codec, `XID` boundary, & Three-Clock `Δ²` metrology
 - [`cheet-api-ollama.md`](cheet-api-ollama.md) — `cheet-api`, `MEM|8` slow-clock dynamics, zero-purple CSS guard, & Sol's guardrail table
 - [`phx-internal-monologue.md`](phx-internal-monologue.md) — `64B`/`200`-trit internal-monologue spec, `TwoHeats`, `108`-mala, & `8`-lane DDC consensus

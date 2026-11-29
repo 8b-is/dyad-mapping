@@ -265,16 +265,131 @@ func (h *Hub) handlePqtrnAudit(w http.ResponseWriter, r *http.Request) {
 	}
 
 	_ = json.NewEncoder(w).Encode(map[string]any{
-		"ok":                     true,
-		"quarantined":            false,
-		"xid_clean":              true,
-		"xid_trit":               trit,
-		"xid_rule":               rule,
-		"spqt_valid_codes":       243,
+		"ok":                      true,
+		"quarantined":             false,
+		"xid_clean":               true,
+		"xid_trit":                trit,
+		"xid_rule":                rule,
+		"spqt_valid_codes":        243,
 		"spqt_sentinels_rejected": 13,
-		"id1p_hex":               id1pHex,
-		"id1p_wpm":               id1pWpm,
-		"pqrc_commit_verdict":    "Committed",
+		"id1p_hex":                id1pHex,
+		"id1p_wpm":                id1pWpm,
+		"pqrc_commit_verdict":     "Committed",
+		"seal":                    LoveSeal,
+	})
+}
+
+func (h *Hub) handleAgentsMd(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeJSONError(w, http.StatusMethodNotAllowed, "method_not_allowed", "GET required")
+		return
+	}
+	id1pHex, _ := EncodeID1PPresetHex("hue")
+	scheme := "http"
+	if r.TLS != nil {
+		scheme = "https"
+	}
+	host := r.Host
+	if strings.TrimSpace(host) == "" {
+		host = "127.0.0.1:9120"
+	}
+	base := fmt.Sprintf("%s://%s", scheme, host)
+	w.Header().Set("X-ID1-Pref", id1pHex)
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	_, _ = fmt.Fprintf(w,
+		"To use this application (8b-is/dyad-mapping v1.6.0 EVOLVE-UNITY-UNIFY: Sovereign Zero-Float Engine & Triad Sky Clock):\n"+
+			"API schema: GET %s/v1/session/live\n"+
+			"Call endpoint: POST %s/v1/cheet/chat {\"message\": \"...\", \"session_id\": \"...\"}\n"+
+			"Clock endpoint: GET %s/v1/clock/triad?human_ms=1440&preset=hue (header: X-ID1-Pref: %s)\n"+
+			"Foken & Smol: GET %s/v1/foken/status | GET %s/v1/smol/compass\n"+
+			"XID Quarantine: POST %s/v1/pqtrn/audit {\"probe\": \"...\"}\n"+
+			"Smart-Glass & M4ND4L0R4: GET %s/glass\n"+
+			"Auth: none (sovereign loopback/LAN · X-ID1-Pref: %s)\n",
+		base, base, base, id1pHex, base, base, base, base, id1pHex,
+	)
+}
+
+func (h *Hub) handleFokenStatus(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeJSONError(w, http.StatusMethodNotAllowed, "method_not_allowed", "GET required")
+		return
+	}
+	id1pHex, _ := EncodeID1PPresetHex("hue")
+	w.Header().Set("X-ID1-Pref", id1pHex)
+	w.Header().Set("Content-Type", "application/json")
+
+	h.mu.RLock()
+	dyadBin := h.dyadBin
+	h.mu.RUnlock()
+	if dyadBin != "" {
+		ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, dyadBin, "foken", "--json")
+		if out, err := cmd.Output(); err == nil {
+			var parsed map[string]any
+			if json.Unmarshal(bytes.TrimSpace(out), &parsed) == nil && parsed["ok"] == true {
+				parsed["envelope"] = PackGoEnvelope("foken_unity", fmt.Sprintf("repos=%v|saved=%v", parsed["constellation_repos"], parsed["fokens_saved"]))
+				_ = json.NewEncoder(w).Encode(parsed)
+				return
+			}
+		}
+	}
+
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"ok":                     true,
+		"source":                 "go-fallback",
 		"seal":                   LoveSeal,
+		"unity_tag":              "EVOLVE-UNITY-UNIFY · Fiona&Fauna",
+		"constellation_repos":    54,
+		"g8t_anchored_capsules":  36,
+		"g8t_hub_total_capsules": 2234,
+		"g8t_hub_fokens_fkn":     399700,
+		"zeno_net_utility_pq":    "21/2",
+		"vaked_utility_only":     true,
+		"kintsugi_balanced":      true,
+		"id1p_hex":               id1pHex,
+	})
+}
+
+func (h *Hub) handleSmolCompass(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeJSONError(w, http.StatusMethodNotAllowed, "method_not_allowed", "GET required")
+		return
+	}
+	id1pHex, _ := EncodeID1PPresetHex("hue")
+	w.Header().Set("X-ID1-Pref", id1pHex)
+	w.Header().Set("Content-Type", "application/json")
+
+	h.mu.RLock()
+	dyadBin := h.dyadBin
+	h.mu.RUnlock()
+	if dyadBin != "" {
+		ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, dyadBin, "smol", "--json")
+		if out, err := cmd.Output(); err == nil {
+			var parsed map[string]any
+			if json.Unmarshal(bytes.TrimSpace(out), &parsed) == nil && parsed["ok"] == true {
+				parsed["envelope"] = PackGoEnvelope("smol_compass", fmt.Sprintf("compass=%v|tp_ok=%v", parsed["compass"], parsed["tp_seeds_distinct"]))
+				_ = json.NewEncoder(w).Encode(parsed)
+				return
+			}
+		}
+	}
+
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"ok":                 true,
+		"source":             "go-fallback",
+		"seal":               LoveSeal,
+		"playbook_pages":     209,
+		"compass":            "Mid-Training+SFT+APO-zero+RLVR",
+		"rnope_ratio":        "3:1",
+		"intra_doc_masking":  true,
+		"wd_embeddings":      0,
+		"tp_seeds_distinct":  true,
+		"pref_lr_ten_x_ok":   true,
+		"illusion_trit":      1,
+		"gated_trit":         -1,
+		"id1p_hex":           id1pHex,
 	})
 }

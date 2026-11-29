@@ -709,17 +709,14 @@ pub struct CapsuleAuditEntry {
 
 /// Inspect active 64-byte binary capsules inside `repo_root` under one unified check.
 pub fn audit_repo_capsules64(repo_root: &Path) -> Vec<CapsuleAuditEntry> {
-    let targets = [
-        ("training-corpus/dyad_constellation_8bis.dc64", *b"DYADCNS9"),
-        ("training-corpus/dyad_baremetal_fpq64.bin", *b"DYADBM64"),
-        (
-            "training-corpus/dyad_beehive_63_weights.dw64",
-            *b"DYADWT64",
-        ),
-        ("training-corpus/dyad_ultra_dream_v2.ud64", *b"DYADDRM2"),
+    let targets: [(&str, [u8; 8], u64); 4] = [
+        ("training-corpus/dyad_constellation_8bis.dc64", *b"DYADCNS9", 64),
+        ("training-corpus/dyad_baremetal_fpq64.bin", *b"DYADBM64", 64),
+        ("training-corpus/dyad_beehive_63_weights.dw64", *b"DYADWT64", 2232),
+        ("training-corpus/dyad_phx_monologue.dp64", *b"DYADPHX1", 64),
     ];
     let mut out = Vec::with_capacity(targets.len());
-    for (rel, expected_magic) in targets {
+    for (rel, expected_magic, record_stride) in targets {
         let p = repo_root.join(rel);
         if !p.exists() {
             out.push(CapsuleAuditEntry {
@@ -735,7 +732,11 @@ pub fn audit_repo_capsules64(repo_root: &Path) -> Vec<CapsuleAuditEntry> {
         }
         let raw = fs::read(&p).unwrap_or_default();
         let bytes = raw.len() as u64;
-        let aligned_64 = bytes > 0 && bytes.is_multiple_of(64);
+        let aligned_64 = if record_stride == 64 {
+            bytes > 0 && bytes.is_multiple_of(64)
+        } else {
+            bytes >= 64 && (bytes - 64).is_multiple_of(record_stride)
+        };
         let magic_ok = raw.len() >= 8 && raw[0..8] == expected_magic;
         let magic_found = if raw.len() >= 8 {
             String::from_utf8_lossy(&raw[0..8]).into_owned()

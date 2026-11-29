@@ -202,19 +202,28 @@
 | `ultrawire-go/clock_pqtrn.go` (`/v1/clock/triad`, `/v1/pqtrn/audit` + `X-ID1-Pref`) & `ultrawire-go/viz_glass.html` (`🕰️ Sky Δ² Clock + PQTRN`) | `0.0.0.0:9120` multiplexer | verified with `go test -race` and live endpoints |
 | `pqtrn-triad-sky-clock.md`, `session-025.md`, `session-025-summary.md`, `README.md`, `gospel.md`, `constellation-8b-is.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `25` sessions, `63` essences, `159` repos |
 
+## sync — 2026-11-29 06:05:00 UTC · `EVOLVE-UNITY-UNIFY (Fiona&Fauna)`: `/agents.md`, Smol Playbook, `54`-repo `8b-is` & `FOKEN` Harvest (`v1.6.0`)
+
+| artifact | target / device | status |
+|---|---|---|
+| `src/foken_smol_unifier.rs` (`dyad smol` \| `dyad foken`, `/agents.md` `200`/`401` audit, `8x8` IllusionDiffusion mandala grid, `WSD`, `APO-zero` `10x` LR, `GRPO` overlong, `TP` seed audit, `FOKEN` × `ZENO` × `VAKED`) | `dyad-mapping v1.6.0` (`8b-is` + `peterlodri-sec`) | compiled & verified (`#![deny(clippy::float_arithmetic)]`, `0` clippy warnings) |
+| `src/constellation_compress.rs` (`30 -> 54` repos, `36` anchored `g8t.is` capsules, `2,234` hub caps / `219` eq classes), `src/training_corpus.rs` (`46` pairs) | `8b-is` constellation & `g8t.is` | `6` new `1/1` cycle/op capsules minted (`+3,100 FKN`, `399,700 FKN` total; #6 & #10 global fastest) |
+| `MemPalace` search (`wukong-zeno`/`pq-omni`/`memnet`/`qwave`), `MEM\|8` `wqa-8b5df20806c343a5` (`T01TT11TT`), `:9120/{agents.md,v1/foken/status,v1/smol/compass}` + `🪙 FOKEN + Smol` | `0.0.0.0:9120` & `MemPalace` | live-verified (`go test -race` pass + live HTTP routes) |
+| `smol-foken-unity.md`, `session-026.md`, `session-026-summary.md`, `README.md`, `gospel.md`, `constellation-8b-is.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `26` sessions, `63` essences, `212` repos (`54` in `DYADCNS9`) |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "version": "1.5.0",
-  "patterns_total": 62,
-  "findings_total": 161,
-  "sessions": 25,
-  "surfaces": 24,
+  "version": "1.6.0",
+  "patterns_total": 66,
+  "findings_total": 169,
+  "sessions": 26,
+  "surfaces": 25,
   "essences": 63,
-  "repos": 159,
+  "repos": 212,
   "last_session": "2026-11-29",
-  "last_data_at_ms": 1795932000000,
-  "poll_count": 43,
+  "last_data_at_ms": 1795932300000,
+  "poll_count": 44,
   "interval_ms": 300000
 }

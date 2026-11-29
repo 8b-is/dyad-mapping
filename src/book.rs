@@ -149,6 +149,7 @@ pub fn build_or_check(diary: &Path, check_only: bool) -> Result<(usize, usize), 
         ("phx-internal-monologue.md", "phx (felix -> phx) — 64-byte ternary internal monologue, two heats, and seven human lenses"),
         ("cheet-api-ollama.md", "cheet-api & local ollama qwen3.6 — mem|8 30-day wave memory and zero-purple css door"),
         ("pqtrn-triad-sky-clock.md", "pqtrn & triad sky clock — spqt buddy, xid quarantine, sidereal stars, doppler, and diff-of-diff"),
+        ("smol-foken-unity.md", "evolve-unity-unify — /agents.md, smol training playbook, 54-repo 8b-is unity, and foken x zeno x vaked"),
         ("research-synthesis.md", "unified research synthesis — sovereign computation, ultragraph, project ultra, and dyad"),
     ] {
         let p = diary.join(file);

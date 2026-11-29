@@ -14,6 +14,7 @@ pub mod cheet_bridge;
 pub mod constellation_compress;
 pub mod council;
 pub mod dyadic;
+pub mod foken_smol_unifier;
 pub mod ospop_hf_ayeos;
 pub mod phx_bridge;
 pub mod pqtrn_sky_clock;

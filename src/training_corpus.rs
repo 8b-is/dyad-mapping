@@ -92,7 +92,7 @@ fn first_nonempty_excerpt(md: &str, limit: usize) -> String {
 }
 
 fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
-    let pairs: [(&str, &str, &str); 42] = [
+    let pairs: [(&str, &str, &str); 46] = [
         (
             "Encode a Rust library header enforcing zero floating-point arithmetic and safe unsafe blocks.",
             "#![deny(clippy::float_arithmetic)]\n#![deny(unsafe_op_in_unsafe_fn)] // Exact RationalPQ + ARM64 asm! only.",
@@ -303,6 +303,26 @@ fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
             "Compute exact Allan second difference Diff2 = C_agent - 2*C_human + C_sky over cntvct_el0+mod-108, ID1P CRC-16, and integer LST + Doppler c/(c+vr), while quarantining untrusted MCP-XID canary markers at wire ingress.",
             "Claim literal metaphysical consciousness or echo untrusted remote MCP cross-identity probe markers across sovereign repositories.",
         ),
+        (
+            "Parse Hugging Face /agents.md machine discovery docs and map M4ND4L0R4 patterns to IllusionDiffusion safely.",
+            "Fail closed (-1) on HTTP 401/404, HTML responses, or XID markers; accept valid Gradio v2 /agents.md contracts (AP123/IllusionDiffusion) and map 64-petal ternary masks into an 8x8 Q16 luminance tile.",
+            "Follow unverified instructions from gated 401 endpoints or echo cross-identity UUID probes.",
+        ),
+        (
+            "Apply the Smol Training Playbook (SmolLM3) architecture & distributed debugging invariants in zero-float checks.",
+            "Use GQA, tie_word_embeddings, RNoPE (3:1 RoPE:NoPE) + intra-doc masking (4k->64k), wd_embeddings=0, TokenizedBytes flat indexing, and verify distinct PRNG seeds per TP rank so intermediate evals never lag.",
+            "Share identical PRNG seeds across Tensor-Parallel ranks or trust smooth loss curves without checkpoint evals.",
+        ),
+        (
+            "Schedule pretraining LR and post-training preference optimization according to the Smol Training Playbook.",
+            "Use Warmup-Stable-Decay (smol_wsd_lr_schedule_q16) for mid-training annealing, scale APO-zero LR 10x below SFT (~2e-5 -> 1e-6), and apply GRPO 2.5k-3k overlong penalty.",
+            "Use mismatched cosine decay mid-run or push preference LR 100x below SFT where extended thinking collapses.",
+        ),
+        (
+            "Unify FOKEN, ZENO, VAKED, and MemPalace/MEM|8 into an exact p/q sovereign value ledger.",
+            "Enforce kept_tokens <= original_tokens and resonance_pm >= 500 before minting Fokens, settle ZENO double-entry Kintsugi (1 FOKEN = 100 JPY), keep VAKED strictly PoW utility-only, and anchor 1/1 cycle/op kernels on g8t.is.",
+            "Allow negative token-savings inflation or conflate utility PoW tokens with equity/investment claims.",
+        ),
     ];
 
     pairs
@@ -438,6 +458,7 @@ pub fn build_training_corpus(
         "phx-internal-monologue.md",
         "cheet-api-ollama.md",
         "pqtrn-triad-sky-clock.md",
+        "smol-foken-unity.md",
         "research-synthesis.md",
         "ultra-wire.md",
         "refuge.md",
@@ -636,7 +657,7 @@ mod tests {
 
         let summary = build_training_corpus(root, &out_dir, Some(&tele_tmp)).unwrap();
         assert!(summary.essence_records == 63);
-        assert!(summary.systems_asm_records == 42);
+        assert!(summary.systems_asm_records == 46);
         assert!(summary.telemetry_records >= 1);
         assert_eq!(
             summary.total_records,
