@@ -19,3 +19,4 @@ ondevice-sota/target/
 .ultramesh-mem/grouploop-ledger.jsonl
 .ultramesh-mem/sota-steering-state.json
 .ultramesh-mem/takeout-private/
+.ultramesh-mem/hf-eightb-unified/

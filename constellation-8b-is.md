@@ -83,6 +83,9 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `glass_tn_optical_lora_mac_q16` | `smart-glass` | `6b8ce3f0cab54abe1cf8e0f7b2ba64e8` | `(i64,i64,i64,i64)->i64` |
 | `glass_dichoptic_as7341_diff_q16` | `smart-glass` | `308dfb770f44d730a7a1efae93c5a44a` | `(u64,u64,u64)->i64` |
 | `glass_nomad_embodied_step_q16` | `smart-glass` | `21f0fe11d10fa04dc8fae380ccb6bb1d` | `(i64,i64,i64,i64,u64)->i64` |
+| `m4nd4l0r4_petal_index_64` | `m4nd4l0r4` | `2b59ef1e219040c2f7b20524a325bce8` | `(u64,u64)->u64` |
+| `m4nd4l0r4_dihedral_brush_mask64` | `m4nd4l0r4` | `650d23843ca7925167b81df1cef04573` | `(u64,u64)->u64` |
+| `m4nd4l0r4_trit_pack_fpq64` | `m4nd4l0r4` | `56336a75ae58ae81f9dfaa9ddbff776c` | `(u64,u64)->u64` |
 
 ---
 

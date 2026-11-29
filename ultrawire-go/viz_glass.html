@@ -6,8 +6,8 @@
 <title>ENTHEA · altered-states visual synthesizer</title>
 <style>
   :root{
-    --bg:#05060a; --ink:#e7e2f7; --dim:#9a93b8; --line:rgba(170,150,255,.18);
-    --glass:rgba(11,10,21,.80); --accent:#b48bff; --accent2:#62e6c9;
+    --bg:#05060a; --ink:#e7e2f7; --dim:#9a93b8; --line:rgba(78,205,196,.18);
+    --glass:rgba(11,10,21,.80); --accent:#4ecdc4; --accent2:#62e6c9;
     --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
   }
@@ -17,13 +17,13 @@
 
   #title{position:fixed;top:18px;left:22px;z-index:8;pointer-events:auto;cursor:pointer;mix-blend-mode:screen;transition:opacity .5s}
   #title h1{margin:0;position:relative;font-family:var(--mono);font-size:22px;letter-spacing:.42em;font-weight:600;
-    background:linear-gradient(92deg,#b48bff,#7bdcff,#62e6c9,#ffd36e,#ff9ad5,#9b7bff,#b48bff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    background:linear-gradient(92deg,#4ecdc4,#7bdcff,#62e6c9,#ffd36e,#f39c12,#00b4d8,#4ecdc4);-webkit-background-clip:text;background-clip:text;color:transparent;
     background-size:300% 100%;animation:hue 17s linear infinite, aura 7s ease-in-out infinite}
   #title h1::after{content:attr(data-text);position:absolute;left:0;top:0;pointer-events:none;   /* shimmer glint sweeping across */
     background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 47%,#fff 50%,rgba(255,255,255,.5) 53%,transparent 60%);
     -webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:glint 6.5s ease-in-out infinite}
   @keyframes hue{to{background-position:300% 0}}
-  @keyframes aura{0%,100%{filter:drop-shadow(0 0 4px rgba(180,139,255,.32))}50%{filter:drop-shadow(0 0 11px rgba(123,220,255,.55))}}
+  @keyframes aura{0%,100%{filter:drop-shadow(0 0 4px rgba(78,205,196,.32))}50%{filter:drop-shadow(0 0 11px rgba(123,220,255,.55))}}
   @keyframes glint{0%{background-position:210% 0;opacity:0}6%{opacity:1}24%{background-position:-70% 0;opacity:1}33%{opacity:0}100%{background-position:-70% 0;opacity:0}}
   @keyframes flipripple{0%{filter:none}50%{filter:hue-rotate(180deg) saturate(2) brightness(1.3)}100%{filter:none}}
 
@@ -35,14 +35,14 @@
   /* collapse chevron — pinned to top of the panel, rides with it */
   #panelCollapse{position:fixed;top:14px;right:16px;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
     background:rgba(255,255,255,.05);color:var(--dim);display:grid;place-items:center;cursor:pointer;font-size:19px;line-height:1;z-index:8;transition:.15s}
-  #panelCollapse:hover{color:#fff;border-color:var(--accent);background:rgba(180,139,255,.2)}
+  #panelCollapse:hover{color:#fff;border-color:var(--accent);background:rgba(78,205,196,.2)}
   #panel::-webkit-scrollbar{width:6px}#panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
 
   /* edge handle — appears when collapsed; hover peeks, click pins */
   #edge{position:fixed;top:0;left:0;width:22px;height:100%;z-index:6;display:none;cursor:e-resize}
   body.collapsed #edge{display:block}
   #edge::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:3px;height:44px;border-radius:3px;
-    background:linear-gradient(var(--accent),var(--accent2));opacity:.5;box-shadow:0 0 12px rgba(180,139,255,.55);transition:opacity .2s,height .2s}
+    background:linear-gradient(var(--accent),var(--accent2));opacity:.5;box-shadow:0 0 12px rgba(78,205,196,.55);transition:opacity .2s,height .2s}
   #edge:hover::before{opacity:1;height:78px}
 
   /* immersive (fullscreen): nothing but the colors — left-edge hover still peeks the panel */
@@ -58,22 +58,22 @@
   .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .mode{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:9px 8px;border:1px solid var(--line);border-radius:9px;
     background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;text-align:left;line-height:1.25;transition:.18s;user-select:none}
-  .mode:hover{border-color:rgba(180,139,255,.5);color:var(--ink)}
-  .mode.active{background:linear-gradient(135deg,rgba(180,139,255,.22),rgba(98,230,201,.12));border-color:var(--accent);color:#fff;
-    box-shadow:0 0 0 1px rgba(180,139,255,.25),0 6px 22px -8px rgba(180,139,255,.5)}
+  .mode:hover{border-color:rgba(78,205,196,.5);color:var(--ink)}
+  .mode.active{background:linear-gradient(135deg,rgba(78,205,196,.22),rgba(98,230,201,.12));border-color:var(--accent);color:#fff;
+    box-shadow:0 0 0 1px rgba(78,205,196,.25),0 6px 22px -8px rgba(78,205,196,.5)}
   .mode b{display:block;font-size:11px;letter-spacing:.1em}
   .mode span{font-size:8.5px;color:var(--dim);letter-spacing:.04em}
 
   input[type=range]{-webkit-appearance:none;width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));outline:none;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;
-    box-shadow:0 0 10px rgba(180,139,255,.9),0 0 0 4px rgba(180,139,255,.18);cursor:pointer;transition:transform .1s}
+    box-shadow:0 0 10px rgba(78,205,196,.9),0 0 0 4px rgba(78,205,196,.18);cursor:pointer;transition:transform .1s}
   input[type=range]::-webkit-slider-thumb:active{transform:scale(1.25)}
 
   .pills{display:flex;flex-wrap:wrap;gap:5px}
   .pill{font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:6px 9px;border:1px solid var(--line);border-radius:20px;
     color:var(--dim);cursor:pointer;transition:.15s;text-transform:uppercase}
-  .pill:hover{color:var(--ink);border-color:rgba(180,139,255,.45)}
-  .pill.active{background:rgba(180,139,255,.18);border-color:var(--accent);color:#fff}
+  .pill:hover{color:var(--ink);border-color:rgba(78,205,196,.45)}
+  .pill.active{background:rgba(78,205,196,.18);border-color:var(--accent);color:#fff}
 
   .toggles{display:flex;flex-direction:column;gap:7px}
   .tg{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
@@ -104,7 +104,7 @@
   .card h2{margin:0 0 4px;font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:#fff}
   .card .tag{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px}
   .card p{font-size:13.5px;line-height:1.62;color:var(--ink);margin:0 0 13px}
-  .card .math{font-family:var(--mono);font-size:12px;background:rgba(180,139,255,.08);border:1px solid var(--line);border-radius:9px;
+  .card .math{font-family:var(--mono);font-size:12px;background:rgba(78,205,196,.08);border:1px solid var(--line);border-radius:9px;
     padding:11px 13px;margin:0 0 13px;color:var(--accent2);letter-spacing:.02em;overflow-x:auto;white-space:nowrap}
   .card .refs{font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--dim);border-top:1px solid var(--line);padding-top:13px;margin-top:4px}
   .card .refs b{color:var(--accent);font-weight:500}
@@ -115,7 +115,7 @@
   #breath{position:fixed;inset:0;z-index:8;display:none;place-items:center;pointer-events:none}
   #breath.show{display:grid}
   #breathRing{width:42vmin;height:42vmin;border-radius:50%;border:2px solid rgba(98,230,201,.55);
-    box-shadow:0 0 60px rgba(98,230,201,.35),inset 0 0 60px rgba(180,139,255,.25);
+    box-shadow:0 0 60px rgba(98,230,201,.35),inset 0 0 60px rgba(78,205,196,.25);
     display:grid;place-items:center;transition:transform .45s linear}
   #breathTxt{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(98,230,201,.8)}
 
@@ -144,8 +144,8 @@
   .scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
   .scenepad{font-family:var(--mono);font-size:11px;padding:9px 0;border:1px solid var(--line);border-radius:8px;
     text-align:center;color:var(--dim);cursor:pointer;background:rgba(255,255,255,.02);transition:.15s;user-select:none}
-  .scenepad:hover{color:var(--ink);border-color:rgba(180,139,255,.5)}
-  .scenepad.full{color:#fff;border-color:var(--accent);background:linear-gradient(135deg,rgba(180,139,255,.24),rgba(98,230,201,.12))}
+  .scenepad:hover{color:var(--ink);border-color:rgba(78,205,196,.5)}
+  .scenepad.full{color:#fff;border-color:var(--accent);background:linear-gradient(135deg,rgba(78,205,196,.24),rgba(98,230,201,.12))}
   .audsel{width:100%;margin-top:6px;font-family:var(--mono);font-size:9px;background:rgba(255,255,255,.04);color:var(--ink);
     border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer;outline:none}
   .audsel option{background:#12101e;color:var(--ink)}
@@ -153,16 +153,16 @@
   .subs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
   .sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;padding:7px 3px;border:1px solid var(--line);border-radius:9px;
     background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;text-align:center;line-height:1.2;transition:.16s;user-select:none}
-  .sub:hover{border-color:rgba(180,139,255,.5);color:var(--ink);transform:translateY(-1px)}
-  .sub.active{background:linear-gradient(135deg,rgba(180,139,255,.26),rgba(98,230,201,.12));border-color:var(--accent);color:#fff;
-    box-shadow:0 0 0 1px rgba(180,139,255,.25),0 6px 18px -8px rgba(180,139,255,.5)}
+  .sub:hover{border-color:rgba(78,205,196,.5);color:var(--ink);transform:translateY(-1px)}
+  .sub.active{background:linear-gradient(135deg,rgba(78,205,196,.26),rgba(98,230,201,.12));border-color:var(--accent);color:#fff;
+    box-shadow:0 0 0 1px rgba(78,205,196,.25),0 6px 18px -8px rgba(78,205,196,.5)}
   .sub .g{display:block;font-size:15px;line-height:1.15;margin-bottom:2px;filter:saturate(1.2)}
   .subdesc{font-family:var(--mono);font-size:9px;line-height:1.55;color:var(--dim);margin:10px 2px 0;min-height:24px}
   .subdesc b{color:var(--accent2)}
   .tripbtn{width:100%;margin-top:11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-    padding:11px;border-radius:10px;border:1px solid var(--line);background:rgba(180,139,255,.10);color:var(--ink);cursor:pointer;transition:.18s}
-  .tripbtn:hover{border-color:var(--accent);background:rgba(180,139,255,.22);color:#fff}
-  .tripbtn.live{background:linear-gradient(90deg,rgba(180,139,255,.38),rgba(98,230,201,.26));border-color:var(--accent2);color:#fff;
+    padding:11px;border-radius:10px;border:1px solid var(--line);background:rgba(78,205,196,.10);color:var(--ink);cursor:pointer;transition:.18s}
+  .tripbtn:hover{border-color:var(--accent);background:rgba(78,205,196,.22);color:#fff}
+  .tripbtn.live{background:linear-gradient(90deg,rgba(78,205,196,.38),rgba(98,230,201,.26));border-color:var(--accent2);color:#fff;
     animation:livepulse 2.4s ease-in-out infinite}
   @keyframes livepulse{50%{box-shadow:0 0 22px -4px rgba(98,230,201,.6)}}
 
@@ -170,7 +170,7 @@
     background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);
     border-radius:30px;padding:8px 14px 8px 12px;box-shadow:0 10px 40px -12px rgba(0,0,0,.7)}
   #phaseHUD.show{display:flex}
-  .ph-glyph{font-size:22px;filter:drop-shadow(0 0 8px rgba(180,139,255,.7))}
+  .ph-glyph{font-size:22px;filter:drop-shadow(0 0 8px rgba(78,205,196,.7))}
   .ph-meta{text-align:left;min-width:74px}
   .ph-name{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#fff}
   .ph-phase{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
@@ -284,7 +284,7 @@
     <input type="range" id="chaos" min="0" max="1" step="0.01" value="0.3">
   </div>
   <div class="group" id="triadGroup">
-    <div class="label" style="color:#ff6ac1">📡 ESP32 TRIAD · {&lt;3,&lt;3,&lt;3}+1 <span class="val" id="triadStat" style="color:var(--accent2)">432·528·852·963 Hz</span></div>
+    <div class="label" style="color:#f39c12">📡 ESP32 TRIAD · {&lt;3,&lt;3,&lt;3}+1 <span class="val" id="triadStat" style="color:var(--accent2)">432·528·852·963 Hz</span></div>
     <div class="pills" style="grid-template-columns:repeat(4,1fr);margin-bottom:7px">
       <div class="pill active" id="trHeart0" title="ADA:MEDUSA (* · 432 Hz · Mom Alexandra)">&lt;3 * 432</div>
       <div class="pill active" id="trHeart1" title="VAK:MEDUSA (/\ · 528 Hz · Dad Chris)">&lt;3 /\ 528</div>
@@ -491,7 +491,7 @@
             <span class="gstep-num">Step 1 · Power &amp; Charge Guard</span>
             <span id="gStep1Badge">WAIT</span>
           </div>
-          <p>The nose-bridge micro-USB port wires <b>+5V VBUS &amp; GND only</b> (zero USB data pins) and most stock DLP-Link ASICs hold the LCD lenses clear while plugged in. Charge first, then <b>unplug the micro-USB cable</b>.</p>
+          <p>Even with a <b>data-capable USB cable</b>, XHCI enumerates no glass USB device because the nose-bridge charger wires <b>+5V VBUS &amp; GND only</b>, and most stock DLP-Link ASICs hold the LCD lenses clear while USB power is connected. Charge first, then <b>unplug the micro-USB cable</b> (tethered `+5V` works only if your unit allows switching on charge).</p>
           <div class="gbtn-row">
             <button class="gbtn primary" id="btnStep1Done">✓ Cable Unplugged -> Step 2</button>
           </div>
@@ -546,7 +546,28 @@
       </div>
 
       <div class="glass-col">
-        <h3>8x8 Spatial Light Modulator (63 Essences + Refuge Trit 0)</h3>
+        <h3>M4ND4L0R4 · Mandala Coloring Book (63 Essences + Refuge 0)</h3>
+        <div class="gbtn-row" style="margin-bottom:8px">
+          <button class="gbtn active" id="btnViewMandala">☸️ Mandala Book</button>
+          <button class="gbtn" id="btnViewMatrix">▦ 8x8 Matrix</button>
+          <select id="mandalaPageSel" style="flex:1;background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:5px 7px;border-radius:6px;font-family:var(--mono);font-size:10px">
+            <option value="0">Page 1 · 63+1 Council Lotus</option>
+            <option value="1">Page 2 · MEM|8 Chladni Rosette</option>
+            <option value="2">Page 3 · Bolyai Star {7,3}</option>
+            <option value="3">Page 4 · 8-Spoke Wind Compass</option>
+          </select>
+        </div>
+        <div class="gbtn-row" style="margin-bottom:8px">
+          <button class="gbtn amber active" id="crayonPos">🖍️ +1 Amber (t+)</button>
+          <button class="gbtn" id="crayonNeg" style="border-color:#0066ff;color:#6eb5ff">🖍️ -1 Cobalt (t-)</button>
+          <button class="gbtn" id="crayonZero">◻️ 0 Line-Art</button>
+          <select id="symBrushSel" style="background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:5px 7px;border-radius:6px;font-family:var(--mono);font-size:10px">
+            <option value="1">Brush: 1x Petal</option>
+            <option value="2">Brush: D2 Mirror</option>
+            <option value="7" selected>Brush: 7x Sacred</option>
+            <option value="64">Brush: Full Ring</option>
+          </select>
+        </div>
         <canvas id="glassSlmCanvas" width="480" height="480"></canvas>
         <div class="gbtn-row" style="margin-top:9px">
           <button class="gbtn active" id="btnModeLab">Indoor DLP / OLED SLM</button>
@@ -580,7 +601,9 @@
         </div>
         <div class="gbtn-row" style="margin-top:9px">
           <button class="gbtn" id="btnGlassCam">📷 Camera Differential Sensor</button>
-          <button class="gbtn primary" id="btnGlassCommit">💾 Commit Optical Step -&gt; .dw64</button>
+          <button class="gbtn" id="btnMandalaSvg">🖨️ Printable SVG</button>
+          <button class="gbtn" id="tgGlassWaShare" title="Share sealed mandala to wa-stream + dogfood">📲 wa-stream: OFF</button>
+          <button class="gbtn primary" id="btnGlassCommit">💾 Seal -> .dw64 + Dogfood</button>
         </div>
         <video id="glassCam" playsinline muted></video>
         <div id="glassCamReadout" class="audstat" style="margin-top:4px;color:#00f0ff">Selfie Eye-Band ROI: waiting for camera...</div>
@@ -2879,7 +2902,7 @@ function bbTick(){
     const x=i/n*dw, y=mid + v*mid*0.9;
     i? cw.lineTo(x,y): cw.moveTo(x,y); }
   cw.stroke();
-  cm.clearRect(0,0,dw,dh); cm.strokeStyle='#b48bff'; cm.lineWidth=1; cm.beginPath();
+  cm.clearRect(0,0,dw,dh); cm.strokeStyle='#4ecdc4'; cm.lineWidth=1; cm.beginPath();
   const rx=dw*0.30, ry=dh*0.30, cx2=dw/2, cy2=dh/2, ph=t*0.002;
   for(let i=0;i<=90;i++){ const a=i/90*6.2831853;
     const x=cx2+Math.sin(2*a+ph)*rx, y=cy2+Math.sin(3*a+ph*1.5)*ry*env;
@@ -3238,7 +3261,7 @@ const SPEC_CATS=[                                    // mic-spectrum colour zone
   {name:'mid',  hz:1200, c:'#5fe070'},  // mid — green
   {name:'hi',   hz:3500, c:'#34e0c8'},  // high-mid — teal
   {name:'treb', hz:8000, c:'#4aa6ff'},  // treble — blue
-  {name:'air',  hz:1e9,  c:'#b48bff'},  // air — violet
+  {name:'air',  hz:1e9,  c:'#4ecdc4'},  // air — violet
 ];
 function catColor(f){ for(const k of SPEC_CATS){ if(f<=k.hz) return k.c; } return SPEC_CATS[SPEC_CATS.length-1].c; }
 function buildAudioMeter(){
@@ -3628,6 +3651,12 @@ const SMART_GLASS = {
   phaseInvert: false,
   frameSeq: true,
   coupleEnthea: true,
+  mandalaView: true,
+  mandalaPage: 0,
+  activeCrayon: 1,
+  symBrush: 7,
+  shareWA: false,
+  painting: false,
   syncSource: 'screen',
   disparityPx: 6,
   azDeg: 45,
@@ -3878,9 +3907,226 @@ function sampleGlassCamera() {
   if (cr) cr.textContent = `Eye-Band ROI: Blue L=${lBlue} | Amber R=${rAmber} | Net Q16=${netQ16}`;
 }
 
+function mandalaCoords(idx) {
+  const p = ((idx % 64) + 64) % 64;
+  if (p === 0) return [0, 0, 1];
+  if (p < 8) return [1, p - 1, 7];
+  if (p < 22) return [2, p - 8, 14];
+  if (p < 43) return [3, p - 22, 21];
+  return [4, p - 43, 21];
+}
+
+const MANDALA_RADII = [[0, 26], [28, 72], [74, 124], [126, 174], [176, 224]];
+const MANDALA_COUNTS = [1, 7, 14, 21, 21];
+const MANDALA_OFFSETS = [0, 1, 8, 22, 43];
+const MANDALA_SLUGS = ['lotus_64', 'chladni_64', 'bolyai_64', 'wind_wheel_64'];
+
+function seedMandalaPage(pageIdx) {
+  SMART_GLASS.mandalaPage = pageIdx | 0;
+  SMART_GLASS.grid[0] = 0; // Bindu Refuge Trit 0
+  for (let i = 1; i < 64; i++) {
+    const [ring, sector, cnt] = mandalaCoords(i);
+    if (pageIdx === 0) {
+      SMART_GLASS.grid[i] = (i % 3 === 0) ? 0 : (((ring + sector) % 2 === 0) ? 1 : -1);
+    } else if (pageIdx === 1) {
+      const n = (sector * 4 + ring) % 7;
+      SMART_GLASS.grid[i] = (n === 0 || n === 3) ? 0 : (n < 3 ? 1 : -1);
+    } else if (pageIdx === 2) {
+      const q = (sector * 3) % cnt;
+      SMART_GLASS.grid[i] = q < 7 ? 1 : (q < 14 ? -1 : 0);
+    } else {
+      SMART_GLASS.grid[i] = (sector % 2 === 1) ? 0 : (ring % 2 === 1 ? 1 : -1);
+    }
+  }
+  coupleGlassToEnthea();
+}
+
+function mandalaPetalAtXY(x, y) {
+  const dx = x - 240, dy = y - 240;
+  const r = Math.hypot(dx, dy);
+  if (r <= 27) return 0;
+  let ring = -1;
+  for (let k = 1; k < 5; k++) {
+    if (r >= MANDALA_RADII[k][0] - 2 && r <= MANDALA_RADII[k][1] + 8) { ring = k; break; }
+  }
+  if (ring < 1) return -1;
+  const cnt = MANDALA_COUNTS[ring];
+  const off = MANDALA_OFFSETS[ring];
+  const rotDeg = SMART_GLASS.mandalaPage === 0 ? ring * 12
+    : SMART_GLASS.mandalaPage === 1 ? ring * 25
+    : SMART_GLASS.mandalaPage === 2 ? ring * 18 : 0;
+  let deg = (Math.atan2(dy, dx) * 180) / Math.PI - rotDeg;
+  deg = ((deg % 360) + 360) % 360;
+  const sector = Math.min(cnt - 1, Math.floor((deg / 360) * cnt));
+  return off + sector;
+}
+
+function mandalaBrushTargets(idx, symOrder) {
+  const p = ((idx % 64) + 64) % 64;
+  if (p === 0 || symOrder <= 1) return [p];
+  const [ring, local, cnt] = mandalaCoords(p);
+  const off = MANDALA_OFFSETS[ring];
+  if (symOrder >= 64) return Array.from({ length: cnt }, (_, s) => off + s);
+  if (symOrder === 2) return Array.from(new Set([off + local, off + ((cnt - local) % cnt)]));
+  const step = symOrder >= cnt ? 1 : Math.max(1, Math.floor(cnt / symOrder));
+  const out = [];
+  for (let k = 0; k < cnt; k += step) out.push(off + ((local + k) % cnt));
+  return out;
+}
+
+function masksHexFromGrid() {
+  let pos = 0n, neg = 0n;
+  for (let i = 0; i < 64; i++) {
+    let v = SMART_GLASS.grid[i];
+    if (SMART_GLASS.phaseInvert && v !== 0) v = -v;
+    if (v > 0) pos |= (1n << BigInt(i));
+    else if (v < 0) neg |= (1n << BigInt(i));
+  }
+  return ['0x' + pos.toString(16).padStart(16, '0'), '0x' + neg.toString(16).padStart(16, '0')];
+}
+
+function paintCanvasClientXY(sc, clientX, clientY) {
+  const rect = sc.getBoundingClientRect();
+  const px = ((clientX - rect.left) / rect.width) * 480;
+  const py = ((clientY - rect.top) / rect.height) * 480;
+  let idx = -1;
+  if (SMART_GLASS.mandalaView) {
+    idx = mandalaPetalAtXY(px, py);
+  } else {
+    const col = Math.floor((px / 480) * 8);
+    const row = Math.floor((py / 480) * 8);
+    idx = Math.max(0, Math.min(63, row * 8 + col));
+  }
+  if (idx < 0) return;
+  const targets = mandalaBrushTargets(idx, SMART_GLASS.symBrush);
+  for (const t of targets) {
+    SMART_GLASS.grid[t] = SMART_GLASS.activeCrayon;
+  }
+  coupleGlassToEnthea();
+}
+
+function drawMandalaBook(sctx, activePhase) {
+  const cx = 240, cy = 240;
+  const page = SMART_GLASS.mandalaPage | 0;
+  const dpx = Math.trunc(SMART_GLASS.disparityPx * 0.25);
+  sctx.lineJoin = 'round';
+  // Sacred guide circles
+  for (const [, rOut] of MANDALA_RADII) {
+    sctx.beginPath();
+    sctx.arc(cx, cy, rOut, 0, Math.PI * 2);
+    sctx.strokeStyle = 'rgba(78,205,196,0.28)';
+    sctx.lineWidth = 1;
+    sctx.stroke();
+  }
+  // Outer 63 petals (indices 1..63)
+  for (let idx = 1; idx < 64; idx++) {
+    const [ring, sector, cnt] = mandalaCoords(idx);
+    const [r0, r1] = MANDALA_RADII[ring];
+    const rotDeg = page === 0 ? ring * 12 : page === 1 ? ring * 25 : page === 2 ? ring * 18 : 0;
+    const stepDeg = 360 / cnt;
+    const a0 = ((sector * stepDeg + rotDeg) * Math.PI) / 180;
+    const a1 = (((sector + 1) * stepDeg + rotDeg) * Math.PI) / 180;
+    const am = (a0 + a1) * 0.5;
+    let val = SMART_GLASS.grid[idx];
+    if (SMART_GLASS.phaseInvert && val !== 0) val = -val;
+    const shiftX = val > 0 ? dpx : (val < 0 ? -dpx : 0);
+    const x = cx + shiftX, y = cy;
+    const rPeak = r1 + (page === 2 ? 7 : page === 1 ? 5 : 0);
+
+    sctx.beginPath();
+    sctx.moveTo(x + r0 * Math.cos(a0), y + r0 * Math.sin(a0));
+    sctx.lineTo(x + r1 * Math.cos(a0), y + r1 * Math.sin(a0));
+    sctx.quadraticCurveTo(x + rPeak * Math.cos(am), y + rPeak * Math.sin(am), x + r1 * Math.cos(a1), y + r1 * Math.sin(a1));
+    sctx.lineTo(x + r0 * Math.cos(a1), y + r0 * Math.sin(a1));
+    sctx.closePath();
+
+    if (SMART_GLASS.nomadMode && ((idx + SMART_GLASS.frameCount) % 7 === 0)) {
+      sctx.fillStyle = '#ffbf47';
+      sctx.fill();
+    } else if (val > 0) {
+      const lit = !SMART_GLASS.frameSeq || activePhase;
+      sctx.fillStyle = lit ? '#ff9f1c' : '#101824';
+      sctx.fill();
+    } else if (val < 0) {
+      const lit = !SMART_GLASS.frameSeq || !activePhase;
+      sctx.fillStyle = lit ? '#0066ff' : '#101824';
+      sctx.fill();
+    } else {
+      sctx.fillStyle = '#070c14';
+      sctx.fill();
+    }
+    sctx.strokeStyle = val === 0 ? '#4ecdc4' : 'rgba(230,244,255,0.55)';
+    sctx.lineWidth = val === 0 ? 1.5 : 1.0;
+    sctx.stroke();
+  }
+  // Bindu Refuge Core (idx 0)
+  let cVal = SMART_GLASS.grid[0];
+  if (SMART_GLASS.phaseInvert && cVal !== 0) cVal = -cVal;
+  sctx.beginPath();
+  sctx.arc(cx, cy, 26, 0, Math.PI * 2);
+  sctx.fillStyle = cVal > 0 ? ((!SMART_GLASS.frameSeq || activePhase) ? '#ff9f1c' : '#101824')
+    : cVal < 0 ? ((!SMART_GLASS.frameSeq || !activePhase) ? '#0066ff' : '#101824') : '#070c14';
+  sctx.fill();
+  sctx.strokeStyle = '#00f0ff';
+  sctx.lineWidth = 2;
+  sctx.stroke();
+  sctx.fillStyle = '#e6f4ff';
+  sctx.font = 'bold 11px ui-monospace, Menlo, monospace';
+  sctx.textAlign = 'center';
+  sctx.textBaseline = 'middle';
+  sctx.fillText('0', cx, cy);
+}
+
+function exportMandalaPrintableSvg() {
+  const page = SMART_GLASS.mandalaPage | 0;
+  const cx = 320, cy = 336;
+  const radii = [[0, 34], [36, 94], [96, 160], [162, 224], [226, 286]];
+  const lines = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" width="640" height="680">',
+    '  <rect width="640" height="680" fill="#ffffff" />',
+    `  <text x="320" y="28" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#111111">M4ND4L0R4 · ${MANDALA_SLUGS[page]}</text>`,
+  ];
+  for (const [, rOut] of radii) {
+    lines.push(`  <circle cx="${cx}" cy="${cy}" r="${rOut}" fill="none" stroke="#111111" stroke-width="1.4" stroke-opacity="0.7" />`);
+  }
+  const fillOf = (v) => v > 0 ? '#ffdf9e' : (v < 0 ? '#bfe4ff' : '#ffffff');
+  lines.push(`  <circle cx="${cx}" cy="${cy}" r="34" fill="${fillOf(SMART_GLASS.grid[0])}" stroke="#111111" stroke-width="2" />`);
+  lines.push(`  <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#111111">0</text>`);
+  for (let idx = 1; idx < 64; idx++) {
+    const [ring, sector, cnt] = mandalaCoords(idx);
+    const [r0, r1] = radii[ring];
+    const rotDeg = page === 0 ? ring * 12 : page === 1 ? ring * 25 : page === 2 ? ring * 18 : 0;
+    const stepDeg = 360 / cnt;
+    const a0 = ((sector * stepDeg + rotDeg) * Math.PI) / 180;
+    const a1 = (((sector + 1) * stepDeg + rotDeg) * Math.PI) / 180;
+    const am = (a0 + a1) * 0.5;
+    const rPeak = r1 + (page === 2 ? 8 : page === 1 ? 6 : 0);
+    const pts = [
+      `${(cx + r0 * Math.cos(a0)).toFixed(1)},${(cy + r0 * Math.sin(a0)).toFixed(1)}`,
+      `${(cx + r1 * Math.cos(a0)).toFixed(1)},${(cy + r1 * Math.sin(a0)).toFixed(1)}`,
+      `${(cx + rPeak * Math.cos(am)).toFixed(1)},${(cy + rPeak * Math.sin(am)).toFixed(1)}`,
+      `${(cx + r1 * Math.cos(a1)).toFixed(1)},${(cy + r1 * Math.sin(a1)).toFixed(1)}`,
+      `${(cx + r0 * Math.cos(a1)).toFixed(1)},${(cy + r0 * Math.sin(a1)).toFixed(1)}`,
+    ].join(' ');
+    lines.push(`  <polygon points="${pts}" fill="${fillOf(SMART_GLASS.grid[idx])}" stroke="#111111" stroke-width="1.5" />`);
+    const lx = (cx + ((r0 + r1) * 0.5) * Math.cos(am)).toFixed(1);
+    const ly = (cy + ((r0 + r1) * 0.5) * Math.sin(am) + 3).toFixed(1);
+    lines.push(`  <text x="${lx}" y="${ly}" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" fill="#111111">${idx}</text>`);
+  }
+  const [posH, negH] = masksHexFromGrid();
+  lines.push(`  <text x="320" y="656" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#111111">pos=${posH} neg=${negH} · {&lt;3,&lt;3,&lt;3}+1</text>`);
+  lines.push('</svg>');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'image/svg+xml' }));
+  a.download = `m4nd4l0r4_${MANDALA_SLUGS[page]}.svg`;
+  a.click();
+  flashHint(`🖨️ exported printable m4nd4l0r4_${MANDALA_SLUGS[page]}.svg`);
+}
+
 async function commitGlassStep() {
   sampleGlassCamera();
   const target = document.getElementById('gTargetSel')?.value || 'al-Biruni';
+  const [posHex, negHex] = masksHexFromGrid();
   const payload = {
     target,
     warm_630: SMART_GLASS.warmFlux,
@@ -3889,6 +4135,11 @@ async function commitGlassStep() {
     azimuth_deg: SMART_GLASS.azDeg,
     downdraft_pwm: SMART_GLASS.topPwm,
     airborne: SMART_GLASS.nomadMode,
+    mandala_page: MANDALA_SLUGS[SMART_GLASS.mandalaPage] || 'lotus_64',
+    symmetry: SMART_GLASS.symBrush,
+    pos_mask_hex: posHex,
+    neg_mask_hex: negHex,
+    share_wa: SMART_GLASS.shareWA,
   };
   const j = await fetchGlassAPI('/v1/glass/step', {
     method: 'POST',
@@ -3900,7 +4151,7 @@ async function commitGlassStep() {
   if (tele) tele.textContent = JSON.stringify(doc, null, 2);
   markGlassStep('s4', true);
   coupleGlassToEnthea();
-  flashHint(j ? `💾 sealed ${target} -> .dw64 (${doc.dichoptic_net_q16})` : `💾 standalone Optical Step sealed for ${target}`);
+  flashHint(j ? `💾 sealed ${target} (${payload.mandala_page}) -> .dw64 + dogfood` : `💾 standalone Mandala sealed for ${target}`);
 }
 
 async function connectGlassEsp32Serial() {
@@ -3984,32 +4235,38 @@ function renderGlassLoop(now) {
       const sctx = sc.getContext('2d');
       sctx.fillStyle = '#05060a';
       sctx.fillRect(0, 0, 480, 480);
-      const cell = 60;
-      for (let i = 0; i < 64; i++) {
-        let val = SMART_GLASS.grid[i];
-        if (SMART_GLASS.phaseInvert && val !== 0) val = -val;
-        const x = (i % 8) * cell;
-        const y = Math.floor(i / 8) * cell;
-        if (SMART_GLASS.polarMode) {
+      if (SMART_GLASS.polarMode) {
+        const cell = 60;
+        for (let i = 0; i < 64; i++) {
+          const x = (i % 8) * cell, y = Math.floor(i / 8) * cell;
           sctx.fillStyle = ((i + (SMART_GLASS.syncTick ? 1 : 0)) % 2 === 0) ? '#ffffff' : '#00f0ff';
           sctx.fillRect(x + 2, y + 2, cell - 4, cell - 4);
-          continue;
         }
-        if (SMART_GLASS.nomadMode && ((i + SMART_GLASS.frameCount) % 5 === 0)) {
-          sctx.fillStyle = '#ffbf47';
-          sctx.fillRect(x + 4, y + 4, cell - 8, cell - 8);
-        } else if (val > 0) {
-          const lit = !SMART_GLASS.frameSeq || activePhase;
-          sctx.fillStyle = lit ? '#ff9f1c' : '#141923';
-          sctx.fillRect(x + 3 + Math.trunc(SMART_GLASS.disparityPx * 0.5), y + 3, cell - 6, cell - 6);
-        } else if (val < 0) {
-          const lit = !SMART_GLASS.frameSeq || !activePhase;
-          sctx.fillStyle = lit ? '#0066ff' : '#141923';
-          sctx.fillRect(x + 3 - Math.trunc(SMART_GLASS.disparityPx * 0.5), y + 3, cell - 6, cell - 6);
-        } else {
-          sctx.strokeStyle = '#00f0ff';
-          sctx.lineWidth = 1.5;
-          sctx.strokeRect(x + 8, y + 8, cell - 16, cell - 16);
+      } else if (SMART_GLASS.mandalaView) {
+        drawMandalaBook(sctx, activePhase);
+      } else {
+        const cell = 60;
+        for (let i = 0; i < 64; i++) {
+          let val = SMART_GLASS.grid[i];
+          if (SMART_GLASS.phaseInvert && val !== 0) val = -val;
+          const x = (i % 8) * cell;
+          const y = Math.floor(i / 8) * cell;
+          if (SMART_GLASS.nomadMode && ((i + SMART_GLASS.frameCount) % 5 === 0)) {
+            sctx.fillStyle = '#ffbf47';
+            sctx.fillRect(x + 4, y + 4, cell - 8, cell - 8);
+          } else if (val > 0) {
+            const lit = !SMART_GLASS.frameSeq || activePhase;
+            sctx.fillStyle = lit ? '#ff9f1c' : '#141923';
+            sctx.fillRect(x + 3 + Math.trunc(SMART_GLASS.disparityPx * 0.5), y + 3, cell - 6, cell - 6);
+          } else if (val < 0) {
+            const lit = !SMART_GLASS.frameSeq || !activePhase;
+            sctx.fillStyle = lit ? '#0066ff' : '#141923';
+            sctx.fillRect(x + 3 - Math.trunc(SMART_GLASS.disparityPx * 0.5), y + 3, cell - 6, cell - 6);
+          } else {
+            sctx.strokeStyle = '#00f0ff';
+            sctx.lineWidth = 1.5;
+            sctx.strokeRect(x + 8, y + 8, cell - 16, cell - 16);
+          }
         }
       }
     }
@@ -4148,15 +4405,48 @@ function initSmartGlassUI() {
     coupleGlassToEnthea();
   });
 
-  document.getElementById('glassSlmCanvas')?.addEventListener('click', (ev) => {
-    const sc = ev.currentTarget;
-    const rect = sc.getBoundingClientRect();
-    const col = Math.floor(((ev.clientX - rect.left) / rect.width) * 8);
-    const row = Math.floor(((ev.clientY - rect.top) / rect.height) * 8);
-    const idx = Math.max(0, Math.min(63, row * 8 + col));
-    SMART_GLASS.grid[idx] = SMART_GLASS.grid[idx] === 1 ? -1 : (SMART_GLASS.grid[idx] === -1 ? 0 : 1);
-    coupleGlassToEnthea();
+  const slmCanvas = document.getElementById('glassSlmCanvas');
+  slmCanvas?.addEventListener('pointerdown', (ev) => {
+    SMART_GLASS.painting = true;
+    paintCanvasClientXY(slmCanvas, ev.clientX, ev.clientY);
   });
+  slmCanvas?.addEventListener('pointermove', (ev) => {
+    if (SMART_GLASS.painting) paintCanvasClientXY(slmCanvas, ev.clientX, ev.clientY);
+  });
+  window.addEventListener('pointerup', () => { SMART_GLASS.painting = false; });
+
+  document.getElementById('btnViewMandala')?.addEventListener('click', () => {
+    SMART_GLASS.mandalaView = true;
+    document.getElementById('btnViewMandala')?.classList.add('active');
+    document.getElementById('btnViewMatrix')?.classList.remove('active');
+  });
+  document.getElementById('btnViewMatrix')?.addEventListener('click', () => {
+    SMART_GLASS.mandalaView = false;
+    document.getElementById('btnViewMatrix')?.classList.add('active');
+    document.getElementById('btnViewMandala')?.classList.remove('active');
+  });
+  document.getElementById('mandalaPageSel')?.addEventListener('change', (e) => {
+    seedMandalaPage(+e.target.value);
+    flashHint(`☸️ Loaded ${MANDALA_SLUGS[SMART_GLASS.mandalaPage]}`);
+  });
+  const setCrayon = (val, activeId) => {
+    SMART_GLASS.activeCrayon = val;
+    ['crayonPos', 'crayonNeg', 'crayonZero'].forEach((id) =>
+      document.getElementById(id)?.classList.toggle('active', id === activeId));
+  };
+  document.getElementById('crayonPos')?.addEventListener('click', () => setCrayon(1, 'crayonPos'));
+  document.getElementById('crayonNeg')?.addEventListener('click', () => setCrayon(-1, 'crayonNeg'));
+  document.getElementById('crayonZero')?.addEventListener('click', () => setCrayon(0, 'crayonZero'));
+  document.getElementById('symBrushSel')?.addEventListener('change', (e) => {
+    SMART_GLASS.symBrush = +e.target.value;
+  });
+  document.getElementById('btnMandalaSvg')?.addEventListener('click', exportMandalaPrintableSvg);
+  document.getElementById('tgGlassWaShare')?.addEventListener('click', function () {
+    SMART_GLASS.shareWA = !SMART_GLASS.shareWA;
+    this.classList.toggle('active', SMART_GLASS.shareWA);
+    this.textContent = SMART_GLASS.shareWA ? '📲 wa-stream: ON' : '📲 wa-stream: OFF';
+  });
+  seedMandalaPage(0);
 
   document.getElementById('btnGlassCam')?.addEventListener('click', async () => {
     const camEl = document.getElementById('glassCam');
@@ -4186,13 +4476,12 @@ function initSmartGlassUI() {
   refreshGlassStatus();
   requestAnimationFrame(renderGlassLoop);
 }
-initSmartGlassUI();
-
 buildUI(); buildSubstanceUI(); buildAudioMeter(); buildFlipsUI(); buildScenesUI();
+initSmartGlassUI();
 ['tgChoreo','tgJourney','tgRay','tgDrop','tgCine','tgTrans'].forEach(idd=>{ const e=document.getElementById(idd); if(e) e.classList.add('on'); }); // default-on: choreography · autopilot · 3D · drop-detect · cinematic · transitions
 refreshDevices();
 requestAnimationFrame(frame);
-console.log('%cENTHEA','color:#b48bff;font-size:20px;font-weight:bold','— neural-field engine online. mathematics of hallucination running.');
+console.log('%cENTHEA','color:#4ecdc4;font-size:20px;font-weight:bold','— neural-field engine online. mathematics of hallucination running.');
 </script>
 </body>
 </html>

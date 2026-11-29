@@ -677,13 +677,15 @@ func TestSmartGlassEndpoints(t *testing.T) {
 		if pageResp.StatusCode != http.StatusOK || !strings.Contains(page, "ENTHEA") || !strings.Contains(page, "DLP-Link") {
 			t.Fatalf("unexpected %s status=%d len=%d", path, pageResp.StatusCode, len(page))
 		}
-		for _, needle := range []string{"Step 1", "Step 2", "Step 3", "Step 4"} {
+		for _, needle := range []string{"Step 1", "Step 2", "Step 3", "Step 4", "M4ND4L0R4", "Mandala Book"} {
 			if !strings.Contains(page, needle) {
 				t.Fatalf("%s missing setup %q", path, needle)
 			}
 		}
-		if strings.Contains(strings.ToLower(page), "#9558b2") {
-			t.Fatalf("%s page must never contain #9558b2", path)
+		for _, purple := range []string{"#9558b2", "#b48bff"} {
+			if strings.Contains(strings.ToLower(page), purple) {
+				t.Fatalf("%s page must never contain purple %s", path, purple)
+			}
 		}
 	}
 	headResp, err := http.Head(srv.URL + "/glass")
@@ -733,7 +735,7 @@ func TestSmartGlassEndpoints(t *testing.T) {
 	stepResp, err := http.Post(
 		srv.URL+"/v1/glass/step",
 		"application/json",
-		strings.NewReader(`{"target":"al-Biruni","warm_630":4200,"cold_445":1200,"uv_515":960,"azimuth_deg":45,"downdraft_pwm":48}`),
+		strings.NewReader(`{"target":"al-Biruni","warm_630":4200,"cold_445":1200,"uv_515":960,"azimuth_deg":45,"downdraft_pwm":48,"mandala_page":"lotus_64","symmetry":7,"pos_mask_hex":"0x00ff","neg_mask_hex":"0xff00","share_wa":false}`),
 	)
 	if err != nil {
 		t.Fatalf("POST /v1/glass/step: %v", err)
@@ -743,8 +745,11 @@ func TestSmartGlassEndpoints(t *testing.T) {
 		t.Fatalf("decode glass step: %v", err)
 	}
 	_ = stepResp.Body.Close()
-	if stepResp.StatusCode != http.StatusOK || stepDoc["ok"] != true {
+	if stepResp.StatusCode != http.StatusOK || stepDoc["ok"] != true || stepDoc["mandala_page"] != "lotus_64" {
 		t.Fatalf("unexpected /v1/glass/step: %d %+v", stepResp.StatusCode, stepDoc)
+	}
+	if dfCnt, _ := stepDoc["dogfood_count"].(float64); dfCnt < 1 {
+		t.Fatalf("expected dogfood_count >= 1, got %v", stepDoc["dogfood_count"])
 	}
 	env, _ := stepDoc["envelope"].(string)
 	if k, _, err := VerifyGoEnvelope(env); err != nil || k != "smart_glass" {

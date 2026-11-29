@@ -263,6 +263,22 @@ pub const CONSTELLATION_REPOS: &[ConstellationRepoSpec] = &[
         role: "sovereign library hosting THE DYAD DIARY manuscript & constellation books",
         weight_bps: 830,
     },
+    ConstellationRepoSpec {
+        name: "m4nd4l0r4",
+        org: "8b-is",
+        mirror: "peterlodri-sec/m4nd4l0r4",
+        is_private: false,
+        role: "M4ND4L0R4 zero-float 64-petal sacred-geometry Mandala Coloring Book + 1.58b Optical LoRA",
+        weight_bps: 880,
+    },
+    ConstellationRepoSpec {
+        name: "viz.vaked.dev",
+        org: "8b-is",
+        mirror: "peterlodri-sec/viz.vaked.dev",
+        is_private: false,
+        role: "ENTHEA zero-purple WebGL2 + 120Hz DLP-Link Smart-Glass & M4ND4L0R4 cockpit",
+        weight_bps: 870,
+    },
 ];
 
 pub const SANCTUARY_HARDWARE: &[SanctuaryNodeSpec] = &[
@@ -479,6 +495,30 @@ pub const G8T_CAPSULE_ANCHORS: &[G8tCapsuleAnchor] = &[
         id: "21f0fe11d10fa04dc8fae380ccb6bb1d",
         signature: "(i64,i64,i64,i64,u64)->i64",
         cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "m4nd4l0r4_petal_index_64",
+        domain: "m4nd4l0r4",
+        id: "2b59ef1e219040c2f7b20524a325bce8",
+        signature: "(u64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "m4nd4l0r4_dihedral_brush_mask64",
+        domain: "m4nd4l0r4",
+        id: "650d23843ca7925167b81df1cef04573",
+        signature: "(u64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "m4nd4l0r4_trit_pack_fpq64",
+        domain: "m4nd4l0r4",
+        id: "56336a75ae58ae81f9dfaa9ddbff776c",
+        signature: "(u64,u64)->u64",
+        cycles_pq: "1/1",
         fkn: 500,
     },
 ];

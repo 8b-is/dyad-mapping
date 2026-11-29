@@ -1,6 +1,6 @@
 [package]
 name = "dyad-mapping"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2021"
 description = "Sovereign dyad-mapping engine: zero-float Rust, ARM64 ASM/NEON, built-in 1.58-bit ternary models, exact dyadic/triadic shift math, Omnispherepop pqm/Any-Rate, Hugging Face eightb+PeetPedro ledger, ayeOS AYEM158/TQIR, DYADCNS9 compressor, Split-Sanctuary Takeout capsule ingester, DLP-Link Smart-Glass Space-Time Optical LoRA & Sovereign Forest Nomad engine, and Android aarch64 native AGY core."
 

@@ -72,6 +72,7 @@ type Hub struct {
 	lastDreamPruned  uint64
 	lastDreamAt      string
 	lastDreamTurnSeq uint64
+	lastGlassWaAt    time.Time
 	lastActivityUnix atomic.Int64
 	dreamRunning     atomic.Bool
 	subscribers      map[chan string]struct{}
