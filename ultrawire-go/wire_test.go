@@ -665,19 +665,54 @@ func TestSmartGlassEndpoints(t *testing.T) {
 	srv := httptest.NewServer(hub.Handler())
 	defer srv.Close()
 
-	// 1. GET /glass serves zero-purple 120Hz DLP-Link cockpit.
-	pageResp, err := http.Get(srv.URL + "/glass")
+	// 1. GET /glass, HEAD /glass, GET /viz, GET / serve unified ENTHEA + 4-step DLP-Link cockpit without purple/legacy strings.
+	for _, path := range []string{"/glass", "/viz", "/"} {
+		pageResp, err := http.Get(srv.URL + path)
+		if err != nil {
+			t.Fatalf("GET %s: %v", path, err)
+		}
+		pageBytes, _ := io.ReadAll(pageResp.Body)
+		_ = pageResp.Body.Close()
+		page := string(pageBytes)
+		if pageResp.StatusCode != http.StatusOK || !strings.Contains(page, "ENTHEA") || !strings.Contains(page, "DLP-Link") {
+			t.Fatalf("unexpected %s status=%d len=%d", path, pageResp.StatusCode, len(page))
+		}
+		for _, needle := range []string{"Step 1", "Step 2", "Step 3", "Step 4"} {
+			if !strings.Contains(page, needle) {
+				t.Fatalf("%s missing setup %q", path, needle)
+			}
+		}
+		if strings.Contains(strings.ToLower(page), "#9558b2") {
+			t.Fatalf("%s page must never contain #9558b2", path)
+		}
+	}
+	headResp, err := http.Head(srv.URL + "/glass")
+	if err != nil || headResp.StatusCode != http.StatusOK {
+		t.Fatalf("HEAD /glass failed: resp=%v err=%v", headResp, err)
+	}
+	_ = headResp.Body.Close()
+
+	missResp, err := http.Get(srv.URL + "/unknown-404-path")
 	if err != nil {
-		t.Fatalf("GET /glass: %v", err)
+		t.Fatalf("GET unknown path failed: %v", err)
 	}
-	pageBytes, _ := io.ReadAll(pageResp.Body)
-	_ = pageResp.Body.Close()
-	page := string(pageBytes)
-	if pageResp.StatusCode != http.StatusOK || !strings.Contains(page, "DLP-LINK") {
-		t.Fatalf("unexpected /glass page status=%d len=%d", pageResp.StatusCode, len(page))
+	_ = missResp.Body.Close()
+	if missResp.StatusCode != http.StatusNotFound {
+		t.Fatalf("expected 404 on unknown path, got %d", missResp.StatusCode)
 	}
-	if strings.Contains(strings.ToLower(page), "#9558b2") {
-		t.Fatal("/glass page must never contain purple #9558b2")
+
+	optReq, _ := http.NewRequest(http.MethodOptions, srv.URL+"/v1/glass/step", nil)
+	optReq.Header.Set("Access-Control-Request-Private-Network", "true")
+	optResp, err := http.DefaultClient.Do(optReq)
+	if err != nil {
+		t.Fatalf("OPTIONS /v1/glass/step failed: %v", err)
+	}
+	_ = optResp.Body.Close()
+	if optResp.StatusCode != http.StatusNoContent ||
+		optResp.Header.Get("Access-Control-Allow-Origin") != "*" ||
+		optResp.Header.Get("Access-Control-Allow-Private-Network") != "true" ||
+		optResp.Header.Get("Cross-Origin-Resource-Policy") != "cross-origin" {
+		t.Fatalf("unexpected CORS/CORP headers on OPTIONS /v1/glass/step: status=%d headers=%v", optResp.StatusCode, optResp.Header)
 	}
 
 	// 2. GET /v1/glass/status returns DYADGLS1 status JSON.

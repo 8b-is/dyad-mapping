@@ -1,6 +1,6 @@
 # smart-glass space-time weight programming — optical LoRA, dichoptic depth, wind, and forest nomad
 
-implemented in zero-float Rust inside [`src/smart_glass.rs`](src/smart_glass.rs) (`dyad glass`), bare-metal integer ESP32-S3 firmware in [`smart-glass-firmware/esp32s3_optical_nomad.ino`](smart-glass-firmware/esp32s3_optical_nomad.ino), and live `120 Hz` WebGL/Canvas SLM + camera differential cockpit inside [`ultrawire-go/glass.go`](ultrawire-go/glass.go) (`http://127.0.0.1:9120/glass`).
+implemented in zero-float Rust inside [`src/smart_glass.rs`](src/smart_glass.rs) (`dyad glass`), bare-metal integer ESP32-S3 firmware in [`smart-glass-firmware/esp32s3_optical_nomad.ino`](smart-glass-firmware/esp32s3_optical_nomad.ino), and the unified `ENTHEA` (`viz.vaked.dev`) + 4-step DLP-Link Optical LoRA cockpit inside [`ultrawire-go/viz_glass.html`](ultrawire-go/viz_glass.html) + [`ultrawire-go/glass.go`](ultrawire-go/glass.go) (`http://127.0.0.1:9120/{,viz,glass}` and `https://viz.vaked.dev/#glass`).
 
 ---
 
