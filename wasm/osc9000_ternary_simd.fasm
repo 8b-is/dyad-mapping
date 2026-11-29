@@ -1,0 +1,465 @@
+; OSC-9000 Ternary SIMD + Mod-108 CSS Loop Kernel (W3C WebAssembly 1.0 + SIMD128)
+; Zero floating-point opcodes (FP_OPS = 0). Pure integer + i8x16 SIMD.
+; Strong Kleene NAND(L, R) = -min(L, R) on signed i8 trits {-1, 0, +1}.
+; Assembled directly with flat assembler (`fasm`).
+
+format binary as 'wasm'
+
+; Fixed 2-byte ULEB128 for section & function body lengths (< 16384 bytes)
+; so Pass-1 and Pass-2 offsets remain identical with zero relocation drift.
+macro uleb2 v {
+  local x
+  x = v
+  db (x and 0x7F) or 0x80
+  db (x shr 7) and 0x7F
+}
+
+; Standard minimal ULEB128 for opcodes/offsets <= 16383
+macro uleb1 v {
+  db (v) and 0x7F
+}
+
+macro i32const v {
+  db 0x41
+  if (v) >= 0 & (v) < 64
+    db (v)
+  else if (v) < 0 & (v) >= -64
+    db (v) and 0x7F
+  else
+    local n
+    n = v
+    while n > 63 | n < -64
+      db (n and 0x7F) or 0x80
+      n = n shr 7
+    end while
+    db n and 0x7F
+  end if
+}
+
+macro i64const v {
+  db 0x42
+  local n, more
+  n = v
+  more = 1
+  while more
+    local b
+    b = n and 0x7F
+    n = n shr 7
+    if (n = 0 & (b and 0x40) = 0) | (n = -1 & (b and 0x40) <> 0)
+      db b
+      more = 0
+    else
+      db b or 0x80
+    end if
+  end while
+}
+
+macro local_get idx { db 0x20, idx }
+macro local_set idx { db 0x21, idx }
+macro local_tee idx { db 0x22, idx }
+
+; ============================================================================
+; WASM Header
+; ============================================================================
+db 0x00, 0x61, 0x73, 0x6D ; "\0asm"
+db 0x01, 0x00, 0x00, 0x00 ; version 1
+
+; ============================================================================
+; Section 1: Type
+; ============================================================================
+db 0x01
+uleb2 (type_sec_end - type_sec_start)
+type_sec_start:
+  db 0x03 ; 3 function types
+  ; Type 0: (i32, i32, i32) -> ()  [osc9000_simd_nand64]
+  db 0x60, 0x03, 0x7F, 0x7F, 0x7F, 0x00
+  ; Type 1: (i32, i32, i32, i32) -> (i64)  [osc9000_css_loop_step]
+  db 0x60, 0x04, 0x7F, 0x7F, 0x7F, 0x7F, 0x01, 0x7E
+  ; Type 2: (i32, i32) -> (i32)  [osc9000_freq_zc64]
+  db 0x60, 0x02, 0x7F, 0x7F, 0x01, 0x7F
+type_sec_end:
+
+; ============================================================================
+; Section 3: Function
+; ============================================================================
+db 0x03
+uleb2 (func_sec_end - func_sec_start)
+func_sec_start:
+  db 0x03 ; 3 functions
+  db 0x00 ; func 0 -> type 0
+  db 0x01 ; func 1 -> type 1
+  db 0x02 ; func 2 -> type 2
+func_sec_end:
+
+; ============================================================================
+; Section 5: Memory
+; ============================================================================
+db 0x05
+uleb2 (mem_sec_end - mem_sec_start)
+mem_sec_start:
+  db 0x01 ; 1 memory
+  db 0x00, 0x01 ; min 1 page (64 KiB), no max
+mem_sec_end:
+
+; ============================================================================
+; Section 7: Export
+; ============================================================================
+db 0x07
+uleb2 (exp_sec_end - exp_sec_start)
+exp_sec_start:
+  db 0x04 ; 4 exports
+
+  db 6, 'memory'
+  db 0x02, 0x00
+
+  db 19, 'osc9000_simd_nand64'
+  db 0x00, 0x00
+
+  db 21, 'osc9000_css_loop_step'
+  db 0x00, 0x01
+
+  db 17, 'osc9000_freq_zc64'
+  db 0x00, 0x02
+exp_sec_end:
+
+; ============================================================================
+; Section 10: Code
+; ============================================================================
+db 0x0A
+uleb2 (code_sec_end - code_sec_start)
+code_sec_start:
+  db 0x03 ; 3 function bodies
+
+  ; --------------------------------------------------------------------------
+  ; Func 0: osc9000_simd_nand64(left_ptr: i32, right_ptr: i32, out_ptr: i32)
+  ; Computes Strong Kleene NAND(L, R) = -min(L, R) across 64 trits (4x v128)
+  ; --------------------------------------------------------------------------
+  uleb2 (f0_end - f0_start)
+  f0_start:
+    db 0x00 ; 0 extra locals
+    rept 4 chunk:0 {
+      ; v128.store(out_ptr + chunk*16, i8x16.neg(i8x16.min_s(v128.load(left_ptr + chunk*16), v128.load(right_ptr + chunk*16))))
+      local_get 2 ; out_ptr
+      local_get 0 ; left_ptr
+      db 0xFD, 0x00, 0x00, (chunk * 16) ; v128.load align=0, offset=chunk*16
+      local_get 1 ; right_ptr
+      db 0xFD, 0x00, 0x00, (chunk * 16) ; v128.load align=0, offset=chunk*16
+      db 0xFD, 0x76 ; i8x16.min_s
+      db 0xFD, 0x61 ; i8x16.neg
+      db 0xFD, 0x0B, 0x00, (chunk * 16) ; v128.store align=0, offset=chunk*16
+    }
+    db 0x0B ; end func 0
+  f0_end:
+
+  ; --------------------------------------------------------------------------
+  ; Func 1: osc9000_css_loop_step(mala_idx, gain_q8, trig_q8, base_ptr) -> i64
+  ; Locals:
+  ;   0: mala_idx (i32)
+  ;   1: gain_q8  (i32)
+  ;   2: trig_q8  (i32)
+  ;   3: base_ptr (i32)
+  ;   4: i        (i32)
+  ;   5: mala_norm(i32)
+  ;   6: nand_i   (i32)
+  ;   7: raw      (i32)
+  ;   8: edge_b   (i32)
+  ;   9: trig     (i32)
+  ;  10: h        (i64)
+  ;  11: mix      (i64)
+  ; --------------------------------------------------------------------------
+  uleb2 (f1_end - f1_start)
+  f1_start:
+    db 0x02 ; 2 local groups
+    db 0x06, 0x7F ; 6x i32 (locals 4..9)
+    db 0x02, 0x7E ; 2x i64 (locals 10..11)
+
+    ; mala_norm = ((mala_idx rem_s 108) + 108) rem_s 108
+    local_get 0
+    i32const 108
+    db 0x6F ; i32.rem_s
+    i32const 108
+    db 0x6A ; i32.add
+    i32const 108
+    db 0x6F ; i32.rem_s
+    local_set 5 ; mala_norm
+
+    ; Loop 1: seed left[0..63] and right[0..63] in {-1, 0, +1}
+    i32const 0
+    local_set 4 ; i = 0
+    db 0x03, 0x40 ; loop
+      ; left[i] = (((i * 5 + mala_norm * 7 + (i >> 2)) rem_u 3) - 1)
+      local_get 3 ; base_ptr
+      local_get 4 ; i
+      db 0x6A ; i32.add
+      local_get 4
+      i32const 5
+      db 0x6C ; i32.mul
+      local_get 5
+      i32const 7
+      db 0x6C ; i32.mul
+      db 0x6A ; i32.add
+      local_get 4
+      i32const 2
+      db 0x76 ; i32.shr_u
+      db 0x6A ; i32.add
+      i32const 3
+      db 0x70 ; i32.rem_u
+      i32const 1
+      db 0x6B ; i32.sub
+      db 0x3A, 0x00, 0x00 ; i32.store8 offset=0
+
+      ; right[i] = ((((i + 3) * 11 + mala_norm * 4 + (i >> 1)) rem_u 3) - 1)
+      local_get 3 ; base_ptr
+      local_get 4 ; i
+      db 0x6A ; i32.add
+      local_get 4
+      i32const 3
+      db 0x6A ; i32.add
+      i32const 11
+      db 0x6C ; i32.mul
+      local_get 5
+      i32const 4
+      db 0x6C ; i32.mul
+      db 0x6A ; i32.add
+      local_get 4
+      i32const 1
+      db 0x76 ; i32.shr_u
+      db 0x6A ; i32.add
+      i32const 3
+      db 0x70 ; i32.rem_u
+      i32const 1
+      db 0x6B ; i32.sub
+      db 0x3A, 0x00, 64 ; i32.store8 offset=64
+
+      local_get 4
+      i32const 1
+      db 0x6A ; i32.add
+      local_tee 4
+      i32const 64
+      db 0x49 ; i32.lt_u
+      db 0x0D, 0x00 ; br_if 0
+    db 0x0B ; end loop
+
+    ; Call func 0: osc9000_simd_nand64(base_ptr, base_ptr + 64, base_ptr + 128)
+    local_get 3
+    local_get 3
+    i32const 64
+    db 0x6A
+    local_get 3
+    i32const 128
+    db 0x6A
+    db 0x10, 0x00 ; call 0
+
+    ; Initialize FNV-1a offset basis: 0xCBF29CE484222325
+    i64const -3750763034362895579
+    local_set 10 ; h
+
+    ; Loop 2: osc_wave[64], graph_edges[64], Gate-0x62 FNV-1a hash
+    i32const 0
+    local_set 4 ; i = 0
+    db 0x03, 0x40 ; loop
+      ; nand_i = i32.load8_s(base_ptr + i, offset=128) [128 in ULEB128 = 0x80, 0x01]
+      local_get 3
+      local_get 4
+      db 0x6A
+      db 0x2C, 0x00, 0x80, 0x01
+      local_set 6 ; nand_i
+
+      ; left_i = i32.load8_s(base_ptr + i, offset=0)
+      ; raw = ((nand_i * 64 + left_i * 32) * gain_q8) >> 8
+      local_get 6
+      i32const 64
+      db 0x6C ; i32.mul
+      local_get 3
+      local_get 4
+      db 0x6A
+      db 0x2C, 0x00, 0x00 ; i32.load8_s align=0, offset=0
+      i32const 32
+      db 0x6C ; i32.mul
+      db 0x6A ; i32.add
+      local_get 1 ; gain_q8
+      db 0x6C ; i32.mul
+      i32const 8
+      db 0x75 ; i32.shr_s
+      local_tee 7 ; raw
+
+      ; clamp raw to [-127, 127]
+      i32const 127
+      db 0x4A ; i32.gt_s
+      db 0x04, 0x40 ; if
+        i32const 127
+        local_set 7
+      db 0x0B ; end if
+      local_get 7
+      i32const -127
+      db 0x48 ; i32.lt_s
+      db 0x04, 0x40 ; if
+        i32const -127
+        local_set 7
+      db 0x0B ; end if
+
+      ; store osc_wave[i] at offset 192 (ULEB128: 0xC0, 0x01)
+      local_get 3
+      local_get 4
+      db 0x6A
+      local_get 7
+      db 0x3A, 0x00, 0xC0, 0x01
+
+      ; trig = (raw >= trig_q8) ? 1 : 0
+      local_get 7
+      local_get 2 ; trig_q8
+      db 0x4E ; i32.ge_s
+      local_set 9 ; trig
+
+      ; next_node = (i + 1 + (nand_i + 1) * 7 + (mala_norm & 3)) & 63
+      local_get 4
+      i32const 1
+      db 0x6A
+      local_get 6
+      i32const 1
+      db 0x6A
+      i32const 7
+      db 0x6C
+      db 0x6A
+      local_get 5
+      i32const 3
+      db 0x71 ; i32.and
+      db 0x6A
+      i32const 63
+      db 0x71 ; i32.and
+      local_get 9
+      i32const 6
+      db 0x74 ; i32.shl
+      db 0x72 ; i32.or
+      local_set 8 ; edge_b
+
+      ; store graph_edges[i] at offset 256 (ULEB128: 0x80, 0x02)
+      local_get 3
+      local_get 4
+      db 0x6A
+      local_get 8
+      db 0x3A, 0x00, 0x80, 0x02
+
+      ; mix = i64.extend_i32_u((nand_i & 0xFF) ^ ((raw & 0xFF) << 8) ^ ((edge_b & 0xFF) << 16))
+      local_get 6
+      i32const 255
+      db 0x71
+      local_get 7
+      i32const 255
+      db 0x71
+      i32const 8
+      db 0x74
+      db 0x73 ; i32.xor
+      local_get 8
+      i32const 255
+      db 0x71
+      i32const 16
+      db 0x74
+      db 0x73 ; i32.xor
+      db 0xAD ; i64.extend_i32_u
+      local_set 11
+
+      ; h = (h ^ mix) * 0x00000100000001B3
+      local_get 10
+      local_get 11
+      db 0x85 ; i64.xor
+      i64const 0x00000100000001B3
+      db 0x7E ; i64.mul
+      local_set 10
+
+      local_get 4
+      i32const 1
+      db 0x6A
+      local_tee 4
+      i32const 64
+      db 0x49 ; i32.lt_u
+      db 0x0D, 0x00 ; br_if 0
+    db 0x0B ; end loop
+
+    ; seal = (h & 0x00FFFFFFFFFFFFFF) | 0x6200000000000000
+    local_get 10
+    i64const 0x00FFFFFFFFFFFFFF
+    db 0x83 ; i64.and
+    i64const 0x6200000000000000
+    db 0x84 ; i64.or
+    local_set 10
+
+    ; store seal at base_ptr + 320 (ULEB128: 0xC0, 0x02)
+    local_get 3
+    local_get 10
+    db 0x37, 0x00, 0xC0, 0x02 ; i64.store align=0, offset=320
+
+    local_get 10 ; return seal
+    db 0x0B ; end func 1
+  f1_end:
+
+  ; --------------------------------------------------------------------------
+  ; Func 2: osc9000_freq_zc64(wave_ptr: i32, sample_rate_hz: i32) -> i32
+  ; Counts rising zero-crossings in 64-sample i8 waveform & returns integer Hz.
+  ; Locals:
+  ;   0: wave_ptr       (i32)
+  ;   1: sample_rate_hz (i32)
+  ;   2: i              (i32)
+  ;   3: prev           (i32)
+  ;   4: cur            (i32)
+  ;   5: zc             (i32)
+  ; --------------------------------------------------------------------------
+  uleb2 (f2_end - f2_start)
+  f2_start:
+    db 0x01 ; 1 local group
+    db 0x04, 0x7F ; 4x i32 (locals 2..5)
+
+    ; prev = i32.load8_s(wave_ptr)
+    local_get 0
+    db 0x2C, 0x00, 0x00
+    local_set 3 ; prev
+
+    i32const 0
+    local_set 5 ; zc = 0
+    i32const 1
+    local_set 2 ; i = 1
+
+    db 0x03, 0x40 ; loop
+      ; cur = i32.load8_s(wave_ptr + i)
+      local_get 0
+      local_get 2
+      db 0x6A
+      db 0x2C, 0x00, 0x00
+      local_tee 4 ; cur
+
+      ; if (prev < 0 && cur >= 0) zc += 1
+      i32const 0
+      db 0x4E ; cur >= 0 (i32.ge_s)
+      local_get 3
+      i32const 0
+      db 0x48 ; prev < 0
+      db 0x71 ; i32.and
+      db 0x04, 0x40 ; if
+        local_get 5
+        i32const 1
+        db 0x6A
+        local_set 5
+      db 0x0B ; end if
+
+      local_get 4
+      local_set 3 ; prev = cur
+
+      local_get 2
+      i32const 1
+      db 0x6A
+      local_tee 2
+      i32const 64
+      db 0x49 ; i32.lt_u
+      db 0x0D, 0x00 ; br_if 0
+    db 0x0B ; end loop
+
+    ; return (zc * sample_rate_hz) / 63
+    local_get 5
+    local_get 1
+    db 0x6C ; i32.mul
+    i32const 63
+    db 0x6E ; i32.div_u
+    db 0x0B ; end func 2
+  f2_end:
+
+code_sec_end:

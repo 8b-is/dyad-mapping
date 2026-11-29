@@ -1,0 +1,74 @@
+/* Sovereign Lens Content Stylesheet — Strict Zero-Purple, Hardware-Isolated */
+html[data-sovereign-lens="on"] {
+  --id1-font-px: 16px;
+  --id1-line-h: 1.55;
+  --id1-col-ch: 68ch;
+  color-scheme: dark !important;
+  background: #05080f !important;
+  color: #e6f4ff !important;
+}
+
+html[data-sovereign-lens="on"] body {
+  background: #05080f !important;
+  color: #e6f4ff !important;
+  font-size: var(--id1-font-px) !important;
+  line-height: var(--id1-line-h) !important;
+  margin-inline: auto !important;
+  max-width: min(100vw, var(--id1-col-ch)) !important;
+  padding: 24px 20px 84px !important;
+}
+
+html[data-sovereign-lens="on"] main,
+html[data-sovereign-lens="on"] article {
+  background: #08101a !important;
+  border: 1px solid rgba(78, 205, 196, 0.22) !important;
+  border-radius: 14px !important;
+  padding: 20px 24px !important;
+  contain: layout style;
+}
+
+html[data-sovereign-lens="on"] h1,
+html[data-sovereign-lens="on"] h2,
+html[data-sovereign-lens="on"] h3 {
+  color: #62e6c9 !important;
+  letter-spacing: 0.01em;
+}
+
+html[data-sovereign-lens="on"] a {
+  color: #00e5ff !important;
+  text-decoration-color: rgba(0, 229, 255, 0.45) !important;
+}
+
+html[data-sovereign-lens="on"] pre,
+html[data-sovereign-lens="on"] code {
+  background: #0a1622 !important;
+  color: #aef8f2 !important;
+  border-color: rgba(78, 205, 196, 0.28) !important;
+}
+
+html[data-sovereign-lens="on"] blockquote {
+  border-left: 3px solid #f39c12 !important;
+  background: rgba(243, 156, 18, 0.08) !important;
+  color: #fff6e5 !important;
+  padding: 10px 14px !important;
+  border-radius: 6px !important;
+}
+
+html[data-sovereign-veto-purple="1"] [data-sl-purified="text"] {
+  color: #4ecdc4 !important;
+}
+
+html[data-sovereign-veto-purple="1"] [data-sl-purified="bg"] {
+  background-color: #0d2230 !important;
+  border-color: #00e5ff !important;
+  color: #e6f4ff !important;
+}
+
+#sovereign-lens-root {
+  all: initial;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  contain: layout style;
+}

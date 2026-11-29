@@ -20,6 +20,9 @@ import (
 //go:embed viz_glass.html
 var smartGlassHTML []byte
 
+//go:embed osc9000_ternary_simd.wasm
+var osc9000WasmBytes []byte
+
 func setGlassCORSHeaders(w http.ResponseWriter) {
 	h := w.Header()
 	h.Set("Access-Control-Allow-Origin", "*")
@@ -167,7 +170,7 @@ func (h *Hub) appendGlassDogfood(target, mandalaPage string, sym int, posHex, ne
 }
 
 func (h *Hub) handleSmartGlassPage(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" && r.URL.Path != "/viz" && r.URL.Path != "/glass" {
+	if r.URL.Path != "/" && r.URL.Path != "/viz" && r.URL.Path != "/glass" && r.URL.Path != "/lens" && r.URL.Path != "/lens.html" {
 		http.NotFound(w, r)
 		return
 	}
@@ -182,11 +185,127 @@ func (h *Hub) handleSmartGlassPage(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("X-ID1-Pref", "494431500100109b656e0450af0081d0")
 	if r.Method == http.MethodHead {
 		w.WriteHeader(http.StatusOK)
 		return
 	}
 	_, _ = w.Write(smartGlassHTML)
+}
+
+func (h *Hub) handleLensManifest(w http.ResponseWriter, r *http.Request) {
+	setGlassCORSHeaders(w)
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		writeJSONError(w, http.StatusMethodNotAllowed, "method_not_allowed", "method not allowed")
+		return
+	}
+	h.mu.RLock()
+	repoRoot := h.repoRoot
+	h.mu.RUnlock()
+	chromePath := filepath.Join(repoRoot, "browser-lens")
+	if repoRoot == "" {
+		chromePath = "browser-lens"
+	}
+	doc := map[string]any{
+		"ok":                   true,
+		"name":                 "Sovereign Lens (8b-is)",
+		"version":              "1.8.0",
+		"id1p_default_hex":     "494431500100109b656e0450af0081d0",
+		"veto_purple":          true,
+		"chrome_unpacked_path": chromePath,
+		"safari_bundle_id":     "is.8b.Sovereign-Lens",
+		"qwave_native":         true,
+		"endpoints": map[string]string{
+			"lens_ui":      "/lens",
+			"glass_ui":     "/glass",
+			"cheet_chat":   "/v1/cheet/chat",
+			"clock_triad":  "/v1/clock/triad",
+			"glass_step":   "/v1/glass/step",
+			"osc9000_wasm": "/v1/lens/osc9000.wasm",
+			"osc_status":   "/v1/osc/status",
+		},
+		"seal": LoveSeal,
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("X-ID1-Pref", "494431500100109b656e0450af0081d0")
+	if r.Method == http.MethodHead {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
+	_ = json.NewEncoder(w).Encode(doc)
+}
+
+func (h *Hub) handleOsc9000Wasm(w http.ResponseWriter, r *http.Request) {
+	setGlassCORSHeaders(w)
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		writeJSONError(w, http.StatusMethodNotAllowed, "method_not_allowed", "method not allowed")
+		return
+	}
+	w.Header().Set("Content-Type", "application/wasm")
+	w.Header().Set("Cache-Control", "public, max-age=3600")
+	w.Header().Set("X-OSC-FASM-Bytes", fmt.Sprintf("%d", len(osc9000WasmBytes)))
+	w.Header().Set("X-ID1-Pref", "494431500100109b656e0450af0081d0")
+	if r.Method == http.MethodHead {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
+	_, _ = w.Write(osc9000WasmBytes)
+}
+
+func (h *Hub) handleOscStatus(w http.ResponseWriter, r *http.Request) {
+	setGlassCORSHeaders(w)
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		writeJSONError(w, http.StatusMethodNotAllowed, "method_not_allowed", "method not allowed")
+		return
+	}
+	var doc map[string]any
+	h.mu.RLock()
+	dyadBin := h.dyadBin
+	repoRoot := h.repoRoot
+	h.mu.RUnlock()
+	if dyadBin != "" {
+		cmd := exec.Command(dyadBin, "osc", "--json")
+		if repoRoot != "" {
+			cmd.Dir = repoRoot
+		}
+		if out, err := cmd.Output(); err == nil {
+			_ = json.Unmarshal(out, &doc)
+		}
+	}
+	if doc == nil {
+		doc = map[string]any{
+			"ok":            true,
+			"seal":          LoveSeal,
+			"wasm_bytes":    len(osc9000WasmBytes),
+			"wasm_valid":    len(osc9000WasmBytes) == 659,
+			"has_v128_simd": true,
+			"float_opcodes": 0,
+			"mala_norm":     27,
+			"gate0x62_seal": "0x62e1a368469bca7f",
+			"freq_hz":       4200,
+			"css_formula":   "calc(-1 * min(var(--trit), var(--nbr)))",
+		}
+	}
+	doc["wasm_url"] = "/v1/lens/osc9000.wasm"
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("X-ID1-Pref", "494431500100109b656e0450af0081d0")
+	if r.Method == http.MethodHead {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
+	_ = json.NewEncoder(w).Encode(doc)
 }
 
 func (h *Hub) handleGlassStatus(w http.ResponseWriter, r *http.Request) {

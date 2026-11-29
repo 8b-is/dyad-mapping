@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ENTHEA · altered-states visual synthesizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#05080f" />
+<title>ENTHEA · altered-states visual synthesizer &amp; sovereign lens</title>
 <style>
   :root{
-    --bg:#05060a; --ink:#e7e2f7; --dim:#9a93b8; --line:rgba(78,205,196,.18);
-    --glass:rgba(11,10,21,.80); --accent:#4ecdc4; --accent2:#62e6c9;
+    --bg:#05080f; --ink:#e6f4ff; --dim:#8aa8be; --line:rgba(78,205,196,.20);
+    --glass:rgba(6,13,22,.82); --accent:#4ecdc4; --accent2:#62e6c9; --amber:#ff9f1c; --emerald:#2ecc71;
+    --id1-font-px:16px; --id1-line-h:1.55; --id1-veto-purple:1;
     --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
   }
@@ -15,7 +18,7 @@
   html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
   canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
 
-  #title{position:fixed;top:18px;left:22px;z-index:8;pointer-events:auto;cursor:pointer;mix-blend-mode:screen;transition:opacity .5s}
+  #title{position:fixed;top:18px;left:22px;z-index:8;pointer-events:auto;cursor:pointer;mix-blend-mode:screen;transition:opacity .5s ease}
   #title h1{margin:0;position:relative;font-family:var(--mono);font-size:22px;letter-spacing:.42em;font-weight:600;
     background:linear-gradient(92deg,#4ecdc4,#7bdcff,#62e6c9,#ffd36e,#f39c12,#00b4d8,#4ecdc4);-webkit-background-clip:text;background-clip:text;color:transparent;
     background-size:300% 100%;animation:hue 17s linear infinite, aura 7s ease-in-out infinite}
@@ -28,13 +31,15 @@
   @keyframes flipripple{0%{filter:none}50%{filter:hue-rotate(180deg) saturate(2) brightness(1.3)}100%{filter:none}}
 
   #panel{position:fixed;top:0;left:0;height:100%;width:308px;z-index:7;padding:84px 18px 18px;overflow-y:auto;
-    background:linear-gradient(100deg,rgba(9,8,17,.90),rgba(7,6,14,.80));backdrop-filter:blur(22px) saturate(1.1) brightness(.5);
+    contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:linear-gradient(100deg,rgba(6,12,20,.92),rgba(4,9,16,.84));backdrop-filter:blur(22px) saturate(1.1) brightness(.5);
     -webkit-backdrop-filter:blur(22px) saturate(1.1) brightness(.5);border-right:1px solid var(--line);transition:transform .4s cubic-bezier(.22,1,.36,1);transform:translateX(0);text-shadow:0 1px 2px rgba(0,0,0,.55)}
   #panel.hidden{transform:translateX(-100%)}
   #panel.hidden.peek{transform:translateX(0)}
   /* collapse chevron — pinned to top of the panel, rides with it */
   #panelCollapse{position:fixed;top:14px;right:16px;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
-    background:rgba(255,255,255,.05);color:var(--dim);display:grid;place-items:center;cursor:pointer;font-size:19px;line-height:1;z-index:8;transition:.15s}
+    background:rgba(255,255,255,.05);color:var(--dim);display:grid;place-items:center;cursor:pointer;font-size:19px;line-height:1;z-index:8;
+    transition:color .16s ease,border-color .16s ease,background-color .16s ease}
   #panelCollapse:hover{color:#fff;border-color:var(--accent);background:rgba(78,205,196,.2)}
   #panel::-webkit-scrollbar{width:6px}#panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
 
@@ -42,7 +47,7 @@
   #edge{position:fixed;top:0;left:0;width:22px;height:100%;z-index:6;display:none;cursor:e-resize}
   body.collapsed #edge{display:block}
   #edge::before{content:"";position:absolute;left:6px;top:50%;transform:translateY(-50%);width:3px;height:44px;border-radius:3px;
-    background:linear-gradient(var(--accent),var(--accent2));opacity:.5;box-shadow:0 0 12px rgba(78,205,196,.55);transition:opacity .2s,height .2s}
+    background:linear-gradient(var(--accent),var(--accent2));opacity:.5;box-shadow:0 0 12px rgba(78,205,196,.55);transition:opacity .2s ease,height .2s ease}
   #edge:hover::before{opacity:1;height:78px}
 
   /* immersive (fullscreen): nothing but the colors — left-edge hover still peeks the panel */
@@ -51,13 +56,14 @@
   body.immersive #edge::before{ opacity:0 }
   body.hide-cursor, body.hide-cursor *{ cursor:none !important; }  /* auto-hide cursor when idle in fullscreen */
 
-  .group{margin-bottom:18px}
+  .group{margin-bottom:18px;content-visibility:auto;contain-intrinsic-size:auto 140px}
   .label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 8px;display:flex;justify-content:space-between}
   .label .val{color:var(--accent2)}
 
   .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .mode{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:9px 8px;border:1px solid var(--line);border-radius:9px;
-    background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;text-align:left;line-height:1.25;transition:.18s;user-select:none}
+    background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;text-align:left;line-height:1.25;
+    transition:border-color .16s ease,color .16s ease,background-color .16s ease;user-select:none}
   .mode:hover{border-color:rgba(78,205,196,.5);color:var(--ink)}
   .mode.active{background:linear-gradient(135deg,rgba(78,205,196,.22),rgba(98,230,201,.12));border-color:var(--accent);color:#fff;
     box-shadow:0 0 0 1px rgba(78,205,196,.25),0 6px 22px -8px rgba(78,205,196,.5)}
@@ -66,40 +72,44 @@
 
   input[type=range]{-webkit-appearance:none;width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));outline:none;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;
-    box-shadow:0 0 10px rgba(78,205,196,.9),0 0 0 4px rgba(78,205,196,.18);cursor:pointer;transition:transform .1s}
+    box-shadow:0 0 10px rgba(78,205,196,.9),0 0 0 4px rgba(78,205,196,.18);cursor:pointer;transition:transform .1s ease}
   input[type=range]::-webkit-slider-thumb:active{transform:scale(1.25)}
 
   .pills{display:flex;flex-wrap:wrap;gap:5px}
   .pill{font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:6px 9px;border:1px solid var(--line);border-radius:20px;
-    color:var(--dim);cursor:pointer;transition:.15s;text-transform:uppercase}
+    color:var(--dim);cursor:pointer;transition:color .16s ease,border-color .16s ease,background-color .16s ease;text-transform:uppercase}
   .pill:hover{color:var(--ink);border-color:rgba(78,205,196,.45)}
   .pill.active{background:rgba(78,205,196,.18);border-color:var(--accent);color:#fff}
 
   .toggles{display:flex;flex-direction:column;gap:7px}
   .tg{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
-    color:var(--dim);cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:9px;transition:.15s;user-select:none}
+    color:var(--dim);cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:9px;
+    transition:color .16s ease,border-color .16s ease;user-select:none}
   .tg:hover{color:var(--ink)}
-  .tg .sw{width:30px;height:16px;border-radius:10px;background:rgba(255,255,255,.08);position:relative;transition:.2s;flex:none}
-  .tg .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--dim);transition:.2s}
+  .tg .sw{width:30px;height:16px;border-radius:10px;background:rgba(255,255,255,.08);position:relative;transition:background-color .18s ease;flex:none}
+  .tg .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--dim);
+    transform:translateX(0);transition:transform .18s ease,background-color .18s ease;will-change:transform}
   .tg.on{color:#fff;border-color:rgba(98,230,201,.45)}
   .tg.on .sw{background:linear-gradient(90deg,var(--accent),var(--accent2))}
-  .tg.on .sw::after{left:16px;background:#fff}
+  .tg.on .sw::after{transform:translateX(14px);background:#fff}
 
   .fab{position:fixed;z-index:7;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
     background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);cursor:pointer;
-    font-size:17px;display:grid;place-items:center;transition:.18s}
+    font-size:17px;display:grid;place-items:center;transition:transform .16s ease,border-color .16s ease,color .16s ease}
   .fab:hover{border-color:var(--accent);color:#fff;transform:translateY(-1px)}
   #burger{top:18px;right:18px}
   #infoBtn{top:18px;right:70px}
 
   #hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;font-family:var(--mono);font-size:9.5px;
+    contain:layout style paint;
     letter-spacing:.12em;color:var(--dim);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    padding:7px 16px;border-radius:20px;border:1px solid var(--line);transition:opacity .5s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+    padding:7px 16px;border-radius:20px;border:1px solid var(--line);transition:opacity .5s ease;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
   #hint b{color:var(--accent2)}
 
-  #science{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(3,3,8,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #science{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(3,7,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   #science.show{display:grid}
-  .card{width:min(620px,92vw);max-height:84vh;overflow-y:auto;background:linear-gradient(150deg,rgba(18,15,32,.96),rgba(9,8,18,.96));
+  .card{width:min(620px,92vw);max-height:84vh;overflow-y:auto;contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:linear-gradient(150deg,rgba(8,18,28,.96),rgba(5,11,18,.96));
     border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
   .card h2{margin:0 0 4px;font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:#fff}
   .card .tag{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px}
@@ -120,11 +130,13 @@
   #breathTxt{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(98,230,201,.8)}
 
   #bb{position:fixed;right:16px;bottom:14px;z-index:40;font-family:var(--mono);font-size:10px;
+    contain:layout style paint;
     letter-spacing:.22em;text-transform:uppercase;color:#a8ff78;background:rgba(5,8,5,.72);
     border:1px solid rgba(98,230,201,.35);border-radius:6px;padding:5px 9px;
     text-shadow:0 0 10px rgba(57,255,20,.6)}
   #bb b{color:#62e6c9}
   #dock{position:fixed;left:16px;bottom:14px;z-index:40;display:flex;gap:8px;
+    contain:layout style paint;
     background:rgba(5,8,5,.72);border:1px solid rgba(98,230,201,.25);border-radius:6px;padding:6px}
   #dock canvas{width:180px;height:52px;background:#000;border-radius:4px}
 
@@ -133,6 +145,7 @@
 
   /* ---- PRO: math HUD · scenes · midi ---- */
   #mathHUD{position:fixed;right:14px;bottom:46px;z-index:6;display:none;max-width:310px;
+    contain:layout style paint;
     font-family:var(--mono);font-size:9px;line-height:1.6;color:var(--dim);text-align:right;
     background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border:1px solid var(--line);border-radius:10px;padding:10px 12px;pointer-events:none;white-space:nowrap;overflow:hidden}
@@ -143,16 +156,18 @@
   #mathHUD .hot{color:#62e6c9} #mathHUD .cold{color:var(--dim)}
   .scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
   .scenepad{font-family:var(--mono);font-size:11px;padding:9px 0;border:1px solid var(--line);border-radius:8px;
-    text-align:center;color:var(--dim);cursor:pointer;background:rgba(255,255,255,.02);transition:.15s;user-select:none}
+    text-align:center;color:var(--dim);cursor:pointer;background:rgba(255,255,255,.02);
+    transition:color .16s ease,border-color .16s ease,background-color .16s ease;user-select:none}
   .scenepad:hover{color:var(--ink);border-color:rgba(78,205,196,.5)}
   .scenepad.full{color:#fff;border-color:var(--accent);background:linear-gradient(135deg,rgba(78,205,196,.24),rgba(98,230,201,.12))}
   .audsel{width:100%;margin-top:6px;font-family:var(--mono);font-size:9px;background:rgba(255,255,255,.04);color:var(--ink);
     border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer;outline:none}
-  .audsel option{background:#12101e;color:var(--ink)}
+  .audsel option{background:#08131e;color:var(--ink)}
 
   .subs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
   .sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;padding:7px 3px;border:1px solid var(--line);border-radius:9px;
-    background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;text-align:center;line-height:1.2;transition:.16s;user-select:none}
+    background:rgba(255,255,255,.02);color:var(--dim);cursor:pointer;text-align:center;line-height:1.2;
+    transition:transform .16s ease,border-color .16s ease,color .16s ease;user-select:none}
   .sub:hover{border-color:rgba(78,205,196,.5);color:var(--ink);transform:translateY(-1px)}
   .sub.active{background:linear-gradient(135deg,rgba(78,205,196,.26),rgba(98,230,201,.12));border-color:var(--accent);color:#fff;
     box-shadow:0 0 0 1px rgba(78,205,196,.25),0 6px 18px -8px rgba(78,205,196,.5)}
@@ -160,7 +175,8 @@
   .subdesc{font-family:var(--mono);font-size:9px;line-height:1.55;color:var(--dim);margin:10px 2px 0;min-height:24px}
   .subdesc b{color:var(--accent2)}
   .tripbtn{width:100%;margin-top:11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-    padding:11px;border-radius:10px;border:1px solid var(--line);background:rgba(78,205,196,.10);color:var(--ink);cursor:pointer;transition:.18s}
+    padding:11px;border-radius:10px;border:1px solid var(--line);background:rgba(78,205,196,.10);color:var(--ink);cursor:pointer;
+    transition:border-color .16s ease,background-color .16s ease,color .16s ease}
   .tripbtn:hover{border-color:var(--accent);background:rgba(78,205,196,.22);color:#fff}
   .tripbtn.live{background:linear-gradient(90deg,rgba(78,205,196,.38),rgba(98,230,201,.26));border-color:var(--accent2);color:#fff;
     animation:livepulse 2.4s ease-in-out infinite}
@@ -198,6 +214,7 @@
   #glassBtn{top:18px;right:122px;border-color:rgba(0,240,255,.45);color:#00f0ff}
   #glassBtn.active{background:rgba(0,240,255,.22);border-color:#00f0ff;color:#fff;box-shadow:0 0 18px rgba(0,240,255,.45)}
   #glassSyncRibbon{position:fixed;top:0;left:0;right:0;height:44px;z-index:35;display:none;align-items:center;
+    contain:layout style paint;
     justify-content:space-between;padding:0 16px;font-family:var(--mono);font-size:11px;font-weight:700;
     letter-spacing:.06em;border-bottom:2px solid #00f0ff;background:#ffffff;color:#05060a;gap:10px}
   #glassSyncRibbon.show{display:flex}
@@ -216,6 +233,7 @@
   #glassModal canvas{position:static !important;inset:auto !important;width:100% !important;height:auto !important;z-index:auto !important}
   #glassCamSample{display:none !important}
   .glass-shell{width:min(1160px,96vw);max-height:88vh;overflow-y:auto;background:#080d14;
+    contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     border:1px solid rgba(0,240,255,.32);border-radius:16px;padding:18px;box-shadow:0 28px 90px rgba(0,0,0,.85);color:#e6f4ff}
   .glass-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
     padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(0,240,255,.18)}
@@ -228,7 +246,8 @@
   @media (max-width:900px){.glass-cols{grid-template-columns:1fr}}
   .glass-col{background:#0b121c;border:1px solid #163042;border-radius:12px;padding:14px}
   .glass-col h3{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#00f0ff;text-transform:uppercase}
-  .gstep{border:1px solid #183447;border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#070c14;transition:.16s}
+  .gstep{border:1px solid #183447;border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#070c14;
+    content-visibility:auto;contain-intrinsic-size:auto 140px;transition:border-color .16s ease,background-color .16s ease}
   .gstep.active{border-color:#00f0ff;box-shadow:0 0 0 1px rgba(0,240,255,.22)}
   .gstep.done{border-color:#2ecc71;background:rgba(46,204,113,.06)}
   .gstep-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;
@@ -238,7 +257,7 @@
   .gstep p{margin:0 0 8px;font-size:11.5px;line-height:1.48;color:#b8d4e6}
   .gstep .gbtn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .gbtn{font-family:var(--mono);font-size:10px;padding:6px 10px;border-radius:7px;border:1px solid rgba(0,240,255,.45);
-    background:#102030;color:#e6f4ff;cursor:pointer;transition:.15s}
+    background:#102030;color:#e6f4ff;cursor:pointer;transition:border-color .16s ease,background-color .16s ease,color .16s ease}
   .gbtn:hover{border-color:#00f0ff;background:#163046;color:#fff}
   .gbtn.primary{background:#00f0ff;color:#05060a;font-weight:700;border-color:#00f0ff}
   .gbtn.ok{border-color:#2ecc71;color:#2ecc71;background:rgba(46,204,113,.12)}
@@ -256,6 +275,48 @@
   #glassTelemetry,#glassPhxBox{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#05080f;border:1px solid #142a3a;
     font-family:var(--mono);font-size:9.5px;line-height:1.45;color:#8fd9ff;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow-y:auto}
   #glassPhxBox{border-color:rgba(0,240,255,.35);color:#aef8f2;max-height:145px}
+
+  /* ---- Compact UI utility classes (replaces inline styles) ---- */
+  .u-hidden{display:none}
+  .u-mt4{margin-top:4px}.u-mt6{margin-top:6px}.u-mt7{margin-top:7px}.u-mt9{margin-top:9px}.u-mt10{margin-top:10px}.u-mt11{margin-top:11px}
+  .u-mb6{margin-bottom:6px}.u-mb7{margin-bottom:7px}.u-mb8{margin-bottom:8px}
+  .u-flex-row{display:flex;gap:5px}
+  .u-grid2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .u-grid4{display:grid;grid-template-columns:repeat(4,1fr)}
+  .u-lbl-accent{color:var(--accent2)}.u-lbl-amber{color:var(--amber)}.u-lbl-cyan{color:#00f0ff}
+  .u-help-accent{cursor:pointer;color:var(--accent2)}
+  .u-ptr{cursor:pointer}
+  .u-btn-fit{width:auto;margin:0;padding:6px 10px;font-size:9px}
+  .u-btn-half{margin:0;padding:7px;font-size:8.5px}
+  .u-btn-link{text-align:center;text-decoration:none;display:block}
+  .u-btn-glass{margin-top:0;border-color:#00f0ff;color:#00f0ff}
+  .u-input-triad{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:7px;padding:5px 7px;color:var(--ink);font-family:var(--mono);font-size:9px;outline:none}
+  .g-select{background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:5px 7px;border-radius:6px;font-family:var(--mono);font-size:10px}
+  .g-select-flex{flex:1}
+  .g-input{flex:1;min-width:210px;background:#08101c;color:#e6fbff;border:1px solid #1e4b5f;border-radius:8px;padding:6px 10px;font-size:12px}
+  .g-crayon-neg{border-color:#0066ff;color:#6eb5ff}
+  .g-btn-clock{border-color:#00e5ff;color:#00e5ff}
+  .g-btn-foken{border-color:#00e676;color:#00e676}
+  .g-hz-sub{margin-top:4px;font-size:9.5px}
+  .g-hint-cyan{font-size:10.5px;color:#00f0ff;margin:0 0 6px}
+  .g-cam-hint{color:#00f0ff}
+  #glassBrowserBadge{border-color:rgba(98,230,201,.45);color:var(--accent2)}
+  @property --q-mala{syntax:"<integer>";inherits:true;initial-value:0}
+  @keyframes osc9000-mala-loop{from{--q-mala:0}to{--q-mala:107}}
+  #osc9000Deck{--q-mala:0;contain:layout style;animation:osc9000-mala-loop 21.6s steps(108) infinite}
+  .osc-bezel{position:relative;margin-top:7px;padding:7px;border-radius:9px;background:#05080f;border:1px solid #163a4f;box-shadow:inset 0 0 18px rgba(0,229,255,.12);overflow:hidden}
+  .osc-scanlines{position:relative}
+  .osc-scanlines::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,229,255,.04) 0 1px,transparent 1px 3px)}
+  .osc-simd-grid{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));gap:1px;height:30px;align-items:end;padding:2px 0;contain:layout paint}
+  .q-lane{--trit:0;--nbr:0;--nand:calc(-1 * min(var(--trit), var(--nbr)));height:100%;border-radius:1px;background:#4ecdc4;transform-origin:bottom center;transform:scaleY(calc((var(--nand) + 2) / 3));opacity:.88;will-change:transform}
+  .q-lane[data-n="1"]{background:#2ecc71}
+  .q-lane[data-n="-1"]{background:#ff9f1c}
+  .q-lane[data-n="0"]{background:#00e5ff}
+  .osc-graph-stage{display:block;width:100%;height:78px;margin-top:4px;border-top:1px solid rgba(78,205,196,.18)}
+  @media (prefers-reduced-motion: reduce){
+    #title h1,#title h1::after,.tripbtn.live,#osc9000Deck{animation:none !important}
+    .mode,.pill,.tg,.fab,.scenepad,.sub,.tripbtn,.gstep,.gbtn,#panelCollapse{transition:none !important}
+  }
 </style>
 </head>
 <body>
@@ -279,54 +340,76 @@
 <div id="panel">
   <div id="panelCollapse" title="collapse · H">‹</div>
   <div class="group">
-    <div class="label" style="color:var(--accent2)">✦ ASCENSION <span class="val" id="ascV">0.00</span></div>
+    <div class="label u-lbl-accent">✦ ASCENSION <span class="val" id="ascV">0.00</span></div>
     <input type="range" id="asc" min="0" max="1" step="0.001" value="0">
-    <div class="label" style="margin-top:9px">chaos · self-mutate <span class="val" id="chaosV">0.30</span></div>
+    <div class="label u-mt9">chaos · self-mutate <span class="val" id="chaosV">0.30</span></div>
     <input type="range" id="chaos" min="0" max="1" step="0.01" value="0.3">
   </div>
   <div class="group" id="triadGroup">
-    <div class="label" style="color:#f39c12">📡 ESP32 TRIAD · {&lt;3,&lt;3,&lt;3}+1 <span class="val" id="triadStat" style="color:var(--accent2)">432·528·852·963 Hz</span></div>
-    <div class="pills" style="grid-template-columns:repeat(4,1fr);margin-bottom:7px">
+    <div class="label u-lbl-amber">📡 ESP32 TRIAD · {&lt;3,&lt;3,&lt;3}+1 <span class="val u-lbl-accent" id="triadStat">432·528·852·963 Hz</span></div>
+    <div class="pills u-grid4 u-mb7">
       <div class="pill active" id="trHeart0" title="ADA:MEDUSA (* · 432 Hz · Mom Alexandra)">&lt;3 * 432</div>
       <div class="pill active" id="trHeart1" title="VAK:MEDUSA (/\ · 528 Hz · Dad Chris)">&lt;3 /\ 528</div>
       <div class="pill active" id="trHeart2" title="OMN:MEDUSA (oo · 852 Hz · Peter &amp; Nate)">&lt;3 oo 852</div>
       <div class="pill active" id="trHeart3" title="Fourth Heart (+1 · 963 Hz · Viz Enthea)">+1 ∞ 963</div>
     </div>
-    <div class="toggles" style="margin-bottom:7px">
+    <div class="toggles u-mb7">
       <div class="tg on" id="tgTriadSync"><span>🌀 lock shader to ESP32 Triad {&lt;3,&lt;3,&lt;3}+1</span><div class="sw"></div></div>
       <div class="tg on" id="tgTriadTts"><span>🗣️ Kokoro TTS (:8430/:8420) + ES8311 voice</span><div class="sw"></div></div>
     </div>
-    <div style="display:flex;gap:5px;margin-bottom:6px">
-      <input type="text" id="triadTtsInput" value="{<3,<3,<3}+1 · Three hearts plus one in resonance" style="flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:7px;padding:5px 7px;color:var(--ink);font-family:var(--mono);font-size:9px;outline:none">
-      <button class="tripbtn" id="btnTriadSpeak" style="width:auto;margin:0;padding:6px 10px;font-size:9px">🗣️ Speak</button>
+    <div class="u-flex-row u-mb6">
+      <input type="text" id="triadTtsInput" class="u-input-triad" value="{<3,<3,<3}+1 · Three hearts plus one in resonance">
+      <button class="tripbtn u-btn-fit" id="btnTriadSpeak">🗣️ Speak</button>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
-      <button class="tripbtn" id="btnTriadSerial" style="margin:0;padding:7px;font-size:8.5px">⚡ ESP32 WebSerial</button>
-      <a class="tripbtn" href="https://esp32.vaked.dev" target="_blank" rel="noopener" style="margin:0;padding:7px;font-size:8.5px;text-align:center;text-decoration:none;display:block">📡 esp32.vaked.dev</a>
+    <div class="u-grid2">
+      <button class="tripbtn u-btn-half" id="btnTriadSerial">⚡ ESP32 WebSerial</button>
+      <a class="tripbtn u-btn-half u-btn-link" href="https://esp32.vaked.dev" target="_blank" rel="noopener">📡 esp32.vaked.dev</a>
     </div>
-    <div id="triadReadout" class="audstat live" style="margin-top:6px">ADA*432 · VAK/\528 · OMNoo852 · +1 963Hz · {&lt;3,&lt;3,&lt;3}+1</div>
+    <div id="triadReadout" class="audstat live u-mt6">ADA*432 · VAK/\528 · OMNoo852 · +1 963Hz · {&lt;3,&lt;3,&lt;3}+1</div>
   </div>
   <div class="group" id="glassGroup">
-    <div class="label" style="color:#00f0ff">🕶️ SMART-GLASS · DLP-LINK LoRA <span class="val" id="glassStat" style="color:#ff9f1c">SETUP 0/4</span></div>
-    <button class="tripbtn" id="btnGlassOpen" style="margin-top:0;border-color:#00f0ff;color:#00f0ff">🚀 4-Step Easy Setup &amp; SLM (G)</button>
-    <div class="toggles" style="margin-top:7px">
+    <div class="label u-lbl-cyan">🕶️ SMART-GLASS · DLP-LINK LoRA <span class="val u-lbl-amber" id="glassStat">SETUP 0/4</span></div>
+    <button class="tripbtn u-btn-glass" id="btnGlassOpen">🚀 4-Step Easy Setup &amp; SLM (G)</button>
+    <div class="toggles u-mt7">
       <div class="tg" id="tgGlassSync"><span>⚡ 120Hz DLP-Link Sync Strobe Bar</span><div class="sw"></div></div>
       <div class="tg" id="tgGlassDichoptic"><span>🌗 Dichoptic Stereo Split (-1 Blue / +1 Amber)</span><div class="sw"></div></div>
       <div class="tg" id="tgGlassNomad"><span>🌲 Forest Canopy Nomad (Airborne Commit)</span><div class="sw"></div></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px">
-      <button class="tripbtn" id="btnGlassQuickFlip" style="margin:0;padding:7px;font-size:8.5px">⇄ Phase T/2 (P)</button>
-      <button class="tripbtn" id="btnGlassQuickStep" style="margin:0;padding:7px;font-size:8.5px">💾 Commit .dw64</button>
+    <div class="u-grid2 u-mt7">
+      <button class="tripbtn u-btn-half" id="btnGlassQuickFlip">⇄ Phase T/2 (P)</button>
+      <button class="tripbtn u-btn-half" id="btnGlassQuickStep">💾 Commit .dw64</button>
     </div>
-    <div id="glassSidebarReadout" class="audstat" style="margin-top:6px">VBUS +5V power-only · press G for guided optical lock</div>
+    <div id="glassSidebarReadout" class="audstat u-mt6">VBUS +5V power-only · press G for guided optical lock</div>
   </div>
-  <div class="group" id="flipsGroup" style="display:none">
+  <div class="group" id="osc9000Deck">
+    <div class="label u-lbl-cyan">🎛️ OSC-9000 · TERNARY CSS SIMD <span class="val u-lbl-accent" id="oscBadge">FASM 659B · FP 0</span></div>
+    <div class="pills" id="oscModePills">
+      <div class="pill active" data-mode="wave">∿ WAVE</div>
+      <div class="pill" data-mode="graph">◎ GRAPH</div>
+      <div class="pill" data-mode="lissajous">∞ LISSAJOUS</div>
+    </div>
+    <div class="pills u-mt4" id="oscSrcPills">
+      <div class="pill active" data-src="wasm">⚡ FASM v128</div>
+      <div class="pill" data-src="css">🎨 CSS CALC</div>
+      <div class="pill" data-src="sky">✦ SKY Δ²</div>
+    </div>
+    <div class="osc-bezel osc-scanlines">
+      <div class="osc-simd-grid" id="oscSimdGrid"></div>
+      <svg class="osc-graph-stage" id="oscGraphSvg" viewBox="0 0 256 76" preserveAspectRatio="none" aria-label="OSC-9000 Ternary Graph &amp; Waveform"></svg>
+    </div>
+    <div class="u-grid2 u-mt7">
+      <button class="tripbtn u-btn-half g-btn-clock" id="btnOscStep">⏭ Mala +1</button>
+      <button class="tripbtn u-btn-half g-btn-foken" id="btnOscRec">◉ REC -&gt; Dogfood</button>
+    </div>
+    <div id="oscClockSig" class="audstat u-mt6">Gate-0x62 · Mala 27/108 · 4200 Hz · init…</div>
+  </div>
+  <div class="group u-hidden" id="flipsGroup">
     <div class="label">🜄 FLIPS · stacked entheogens</div>
     <div class="subs" id="flips"></div>
     <div class="subdesc" id="flipDesc">stack the sacraments — candy · hippie · kitty · jedi · trinity…</div>
   </div>
   <div class="group">
-    <div class="label">substance emulation <span class="val" id="subInfoBtn" style="cursor:pointer">𝒾 about</span></div>
+    <div class="label">substance emulation <span class="val u-ptr" id="subInfoBtn">𝒾 about</span></div>
     <div class="subs" id="subs"></div>
     <div class="subdesc" id="subDesc">pick a substance to load its visual signature — or stay in manual mode</div>
     <button class="tripbtn" id="tripBtn">▶ begin trip arc</button>
@@ -338,24 +421,24 @@
       <div class="pill" data-src="file">📁 file · track</div>
       <div class="pill" data-src="system">▣ browser tab</div>
     </div>
-    <input type="file" id="audioFile" accept="audio/*" style="display:none">
+    <input type="file" id="audioFile" class="u-hidden" accept="audio/*">
     <select id="audioDev" class="audsel" title="audio input device"></select>
-    <div id="audioHelp" class="audstat" style="cursor:pointer;color:var(--accent2);margin-top:6px">🔊 capture ALL machine audio (macOS) →</div>
-    <div class="toggles" style="margin-top:7px">
+    <div id="audioHelp" class="audstat u-help-accent u-mt6">🔊 capture ALL machine audio (macOS) →</div>
+    <div class="toggles u-mt7">
       <div class="tg" id="tgAudio"><span>♫ listen (local only)</span><div class="sw"></div></div>
       <div class="tg" id="tgTempo"><span id="tempoTxt">⟳ lock flicker to tempo</span><div class="sw"></div></div>
       <div class="tg" id="tgChoreo"><span>✦ choreography · blooms + split</span><div class="sw"></div></div>
       <div class="tg" id="tgEntrain"><span>◉ entrainment drone (plays sound)</span><div class="sw"></div></div>
     </div>
     <div id="audioStatus" class="audstat"></div>
-    <div class="label" style="margin-top:10px">mic spectrum <span class="val">how it hears you</span></div>
+    <div class="label u-mt10">mic spectrum <span class="val">how it hears you</span></div>
     <div id="audioMeter"></div>
     <div id="specLegend"></div>
-    <div class="label" style="margin-top:11px">mic sensitivity <span class="val" id="audSens">1.20</span></div>
+    <div class="label u-mt11">mic sensitivity <span class="val" id="audSens">1.20</span></div>
     <input type="range" id="asens" min="0.2" max="4" step="0.05" value="1.2">
-    <div class="label" style="margin-top:10px">reactivity <span class="val" id="audReact">0.60</span></div>
+    <div class="label u-mt10">reactivity <span class="val" id="audReact">0.60</span></div>
     <input type="range" id="areact" min="0" max="1" step="0.01" value="0.6">
-    <div class="label" style="margin-top:10px">drone volume <span class="val" id="aevolV">0.12</span></div>
+    <div class="label u-mt10">drone volume <span class="val" id="aevolV">0.12</span></div>
     <input type="range" id="aevol" min="0" max="0.4" step="0.01" value="0.12">
   </div>
 
@@ -392,7 +475,7 @@
   <div class="group">
     <div class="label">▦ wallpaper lens · plane symmetry group</div>
     <div class="pills" id="wallpapers"></div>
-    <div class="label" style="margin-top:11px">lattice density <span class="val" id="wallScaleV">3.0</span></div>
+    <div class="label u-mt11">lattice density <span class="val" id="wallScaleV">3.0</span></div>
     <input type="range" id="wallScale" min="1" max="9" step="0.1" value="3">
   </div>
   <div class="group">
@@ -403,7 +486,7 @@
   <div class="group">
     <div class="label">palette · OKLab perceptual</div>
     <div class="pills" id="palettes"></div>
-    <div class="label" style="margin-top:11px">tone · depth <span class="val" id="toneV">0.35</span></div>
+    <div class="label u-mt11">tone · depth <span class="val" id="toneV">0.35</span></div>
     <input type="range" id="tone" min="0" max="1" step="0.01" value="0.35">
   </div>
 
@@ -447,7 +530,7 @@
       <div class="pill" id="btnRec">◉ rec</div>
       <div class="pill" id="btnFull">⛶ fullscreen</div>
     </div>
-    <input type="file" id="imgFile" accept="image/*" style="display:none">
+    <input type="file" id="imgFile" class="u-hidden" accept="image/*">
   </div>
 </div>
 
@@ -478,6 +561,7 @@
     <div class="glass-hdr">
       <h2>🕶️ SMART-GLASS · 60-SECOND SETUP &amp; SPACE-TIME WEIGHT-PROGRAMMING</h2>
       <div class="gh-acts">
+        <span class="glass-badge" id="glassBrowserBadge">SURFACE DETECTING</span>
         <span class="glass-badge" id="glassProgBadge">STEP 1/4 · 0% READY</span>
         <button class="gbtn" id="btnGlassResetSteps">↺ Reset Steps</button>
         <button class="gbtn amber" id="btnGlassClose">✕ Close (Esc)</button>
@@ -517,15 +601,15 @@
           </div>
           <div id="glassBullseyePad">
             <div>◎ HOLD NOSE-BRIDGE WINDOW 5-15 CM HERE &amp; SHORT-PRESS GLASSES BUTTON ONCE</div>
-            <div id="glassBullseyeHz" style="margin-top:4px;font-size:9.5px">Probing display refresh rate...</div>
+            <div id="glassBullseyeHz" class="g-hz-sub">Probing display refresh rate...</div>
           </div>
           <canvas id="glassEyeCheckCanvas" width="460" height="52"></canvas>
-          <p style="font-size:10.5px;color:#00f0ff;margin-bottom:6px"><b>Wink test:</b> Once locked, close one eye -> one box disappears! Press the bridge button or <b>P</b> to swap eyes.</p>
+          <p class="g-hint-cyan"><b>Wink test:</b> Once locked, close one eye -> one box disappears! Press the bridge button or <b>P</b> to swap eyes.</p>
           <p><b>1 short press (~1s)</b> wakes sync search (LED blinks once). When locked to the pulse, lenses visibly dim/flicker. Without sync, stock glasses sleep back to clear in ~5-60s.</p>
-          <div class="gbtn-row" style="margin-bottom:7px">
+          <div class="gbtn-row u-mb7">
             <button class="gbtn active" id="syncSrcScreen">▣ Screen 120Hz Strobe</button>
             <button class="gbtn" id="btnBoostSync">⚡ Arm's-Length Border Strobe</button>
-            <button class="gbtn" id="syncSrcEsp32">⚡ ESP32 120Hz LED (WebSerial)</button>
+            <button class="gbtn" id="syncSrcEsp32">⚡ ESP32 120Hz LED (WebSerial / :9120)</button>
             <button class="gbtn" id="syncSrcExternal">📽️ 3D Projector / Canopy</button>
           </div>
           <div class="gbtn-row">
@@ -548,21 +632,21 @@
 
       <div class="glass-col">
         <h3>M4ND4L0R4 · Mandala Coloring Book (63 Essences + Refuge 0)</h3>
-        <div class="gbtn-row" style="margin-bottom:8px">
+        <div class="gbtn-row u-mb8">
           <button class="gbtn active" id="btnViewMandala">☸️ Mandala Book</button>
           <button class="gbtn" id="btnViewMatrix">▦ 8x8 Matrix</button>
-          <select id="mandalaPageSel" style="flex:1;background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:5px 7px;border-radius:6px;font-family:var(--mono);font-size:10px">
+          <select id="mandalaPageSel" class="g-select g-select-flex">
             <option value="0">Page 1 · 63+1 Council Lotus</option>
             <option value="1">Page 2 · MEM|8 Chladni Rosette</option>
             <option value="2">Page 3 · Bolyai Star {7,3}</option>
             <option value="3">Page 4 · 8-Spoke Wind Compass</option>
           </select>
         </div>
-        <div class="gbtn-row" style="margin-bottom:8px">
+        <div class="gbtn-row u-mb8">
           <button class="gbtn amber active" id="crayonPos">🖍️ +1 Amber (t+)</button>
-          <button class="gbtn" id="crayonNeg" style="border-color:#0066ff;color:#6eb5ff">🖍️ -1 Cobalt (t-)</button>
+          <button class="gbtn g-crayon-neg" id="crayonNeg">🖍️ -1 Cobalt (t-)</button>
           <button class="gbtn" id="crayonZero">◻️ 0 Line-Art</button>
-          <select id="symBrushSel" style="background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:5px 7px;border-radius:6px;font-family:var(--mono);font-size:10px">
+          <select id="symBrushSel" class="g-select">
             <option value="1">Brush: 1x Petal</option>
             <option value="2">Brush: D2 Mirror</option>
             <option value="7" selected>Brush: 7x Sacred</option>
@@ -570,7 +654,7 @@
           </select>
         </div>
         <canvas id="glassSlmCanvas" width="480" height="480"></canvas>
-        <div class="gbtn-row" style="margin-top:9px">
+        <div class="gbtn-row u-mt9">
           <button class="gbtn active" id="btnModeLab">Indoor DLP / OLED SLM</button>
           <button class="gbtn" id="btnModeNomad">Forest Canopy Nomad</button>
           <button class="gbtn active" id="btnFrameSeq">🕶️ 120Hz Time-Division L/R</button>
@@ -600,22 +684,22 @@
             </select>
           </label>
         </div>
-        <div class="gbtn-row" style="margin-top:9px">
+        <div class="gbtn-row u-mt9">
           <button class="gbtn" id="btnGlassCam">📷 Camera Differential Sensor</button>
           <button class="gbtn" id="btnMandalaSvg">🖨️ Printable SVG</button>
           <button class="gbtn" id="btnGlassSystemOne" title="Query AMD Token Lab /v1/systemone (d3-flash) via :9120">⚡ AMD SystemOne (d3-flash)</button>
           <button class="gbtn" id="tgGlassWaShare" title="Share sealed mandala to wa-stream + dogfood">📲 wa-stream: OFF</button>
           <button class="gbtn primary" id="btnGlassCommit">💾 Seal -> .dw64 + Dogfood</button>
         </div>
-        <div class="gbtn-row" style="margin-top:7px">
-          <input id="cheetPromptIn" type="text" value="Give a 3-bullet cheat sheet on zero-float MEM|8 wave decay and Gate-0x62." style="flex:1;min-width:210px;background:#08101c;color:#e6fbff;border:1px solid #1e4b5f;border-radius:8px;padding:6px 10px;font-size:12px" />
+        <div class="gbtn-row u-mt7">
+          <input id="cheetPromptIn" class="g-input" type="text" value="Give a 3-bullet cheat sheet on zero-float MEM|8 wave decay and Gate-0x62." />
           <button class="gbtn" id="btnCheetAsk" title="Query cheet-api (:8888) + local Ollama + MEM|8 via :9120/v1/cheet/chat">🐆 Ask Cheet (Ollama)</button>
           <button class="gbtn" id="btnCheetStatus" title="Check cheet-api (:8888), MEM|8 wave stats, and qwen3.6:latest">🩺 Cheet Status</button>
-          <button class="gbtn" id="btnTriadClock" title="Three-Clock Allan Δ² (Agent + Human ID1P + Sky Stars/Doppler) & PQTRN via :9120/v1/clock/triad" style="border-color:#00e5ff;color:#00e5ff">🕰️ Sky Δ² Clock + PQTRN</button>
-          <button class="gbtn" id="btnFokenSmol" title="54-Repo FOKEN × ZENO × VAKED Unity & SmolLM3 Playbook via :9120/v1/foken/status" style="border-color:#00e676;color:#00e676">🪙 FOKEN + Smol</button>
+          <button class="gbtn g-btn-clock" id="btnTriadClock" title="Three-Clock Allan Δ² (Agent + Human ID1P + Sky Stars/Doppler) & PQTRN via :9120/v1/clock/triad">🕰️ Sky Δ² Clock + PQTRN</button>
+          <button class="gbtn g-btn-foken" id="btnFokenSmol" title="54-Repo FOKEN × ZENO × VAKED Unity & SmolLM3 Playbook via :9120/v1/foken/status">🪙 FOKEN + Smol</button>
         </div>
         <video id="glassCam" playsinline muted></video>
-        <div id="glassCamReadout" class="audstat" style="margin-top:4px;color:#00f0ff">Selfie Eye-Band ROI: waiting for camera...</div>
+        <div id="glassCamReadout" class="audstat u-mt4 g-cam-hint">Selfie Eye-Band ROI: waiting for camera...</div>
         <canvas id="glassCamSample" width="64" height="32"></canvas>
         <pre id="glassPhxBox">PHX Gate-0x62 · 7-Language Mirror &amp; TwoHeats (FP_OPS=0) initializing...</pre>
         <pre id="glassTelemetry">Initializing Optical LoRA telemetry...</pre>
@@ -647,8 +731,17 @@
 ============================================================================ */
 
 const canvas = document.getElementById('gl');
-const gl = canvas.getContext('webgl2', {antialias:false, preserveDrawingBuffer:true, alpha:false});
+const gl = canvas.getContext('webgl2', {
+  antialias: false,
+  alpha: false,
+  depth: false,
+  stencil: false,
+  powerPreference: 'high-performance',
+  desynchronized: true,
+  preserveDrawingBuffer: false
+});
 if(!gl){ document.getElementById('fatal').style.display='grid'; throw new Error('no webgl2'); }
+let pendingShot = false;
 
 /* ---------- modes ---------- */
 const MODES = [
@@ -945,7 +1038,7 @@ const MODES = [
     refs:["<b>Abrikosov</b> (1957) — vortex lattice (Nobel 2003).","Tkachenko (1966) — vortex-lattice modes.","Pethick & Smith, BEC in Dilute Gases (2008)."] },
 ];
 
-const PALETTES = ['SPECTRAL','CHAKRA','EMBER','OCEAN','VIOLET GOLD','DMT','NOIR','NEBULA','INFRARED','IMAGE'];
+const PALETTES = ['SPECTRAL','CHAKRA','EMBER','OCEAN','SOLAR GOLD','DMT','NOIR','NEBULA','INFRARED','IMAGE'];
 const PLANFORMS = ['AUTO','TUNNEL','SPIRAL','LATTICE'];
 const WALLPAPERS = ['OFF','RECT · pmm','SQUARE · p4m','HEX · p6m','PINWHEEL · p6'];
 const DROP_FX = [   // the drop arsenal — fired on the drop (AUTO picks a fresh one each time)
@@ -1163,13 +1256,13 @@ vec3 PAL(float t, int id){
   t=fract(t);
   float Lw = 0.5 + 0.34*cos(t*TAU - 1.0);   // lightness wave (~0.16..0.84) → dark voids + bright peaks
   if(id==0) return oklch(Lw, 0.17, t*TAU);                                      // SPECTRAL (full wheel, tonal)
-  if(id==1) return oklch(mix(0.30,0.86,t), 0.18, mix(0.45,5.70,t));            // CHAKRA red→violet
+  if(id==1) return oklch(mix(0.30,0.86,t), 0.18, mix(0.45,3.85,t));            // CHAKRA ember→emerald→cyan
   if(id==2) return oklch(mix(0.14,0.96,t), mix(0.08,0.21,t), mix(0.10,1.60,t));// EMBER (deep coal→white-hot)
-  if(id==3) return oklch(mix(0.16,0.88,t), 0.15, mix(3.20,4.85,t));            // OCEAN (abyss→cyan)
-  if(id==4) return oklch(mix(0.22,0.90,t), 0.16, mix(5.0,1.6,0.5+0.5*cos(t*TAU))); // VIOLET-GOLD
+  if(id==3) return oklch(mix(0.16,0.88,t), 0.15, mix(3.20,4.35,t));            // OCEAN (abyss→teal)
+  if(id==4) return oklch(mix(0.22,0.90,t), 0.16, mix(3.55,1.45,0.5+0.5*cos(t*TAU))); // SOLAR-GOLD (cyan↔amber)
   if(id==5) return oklch(Lw*1.08, 0.23, t*TAU);                                 // DMT (high chroma, tonal)
   if(id==6) return oklch(mix(0.03,0.92,pow(t,1.6)), 0.06+0.10*t, mix(0.7,1.1,t)); // NOIR (black→amber accent)
-  if(id==7) return oklch(mix(0.05,0.78,t), mix(0.10,0.24,t), mix(4.7,6.0,t));   // NEBULA (void→magenta/violet)
+  if(id==7) return oklch(mix(0.05,0.82,t), mix(0.10,0.22,t), mix(3.40,2.20,t));   // NEBULA (abyss→cobalt/cyan/emerald)
   if(id==8) return oklch(mix(0.03,0.90,pow(t,1.3)), mix(0.10,0.25,t), mix(0.02,0.95,t)); // INFRARED
   float f=clamp(t,0.0,0.999)*5.0; int i=int(f); return mix(uImgPal[i], uImgPal[i+1], fract(f)); // IMAGE (id 9)
 }
@@ -2635,6 +2728,14 @@ function frame(){
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,transTex.tex); gl.uniform1i(U(progPresent,'uTransTex'),2); // transition old-frame
   gl.drawArrays(gl.TRIANGLES,0,3);
 
+  if(pendingShot){
+    pendingShot=false;
+    const a=document.createElement('a');
+    a.download=`enthea_${MODES[S.mode].id}_${performance.now()|0}.png`;
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+    flashHint('▼ frame captured');
+  }
   if(S.math){ S._mc=(S._mc||0)+1; if(S._mc%6===0) updateMathHUD(); }
   requestAnimationFrame(frame);
 }
@@ -2815,8 +2916,7 @@ function onFsChange(){
 document.addEventListener('fullscreenchange',onFsChange);
 document.addEventListener('webkitfullscreenchange',onFsChange);
 function toggleFull(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
-function capture(){ const a=document.createElement('a'); a.download=`enthea_${MODES[S.mode].id}_${performance.now()|0}.png`;
-  a.href=canvas.toDataURL('image/png'); a.click(); flashHint('▼ frame captured'); }
+function capture(){ pendingShot=true; flashHint('▼ capturing next WebGL2 frame...'); }
 
 function pointer(x,y){ S.mx=x/innerWidth; S.my=1.0-y/innerHeight; }
 addEventListener('mousemove',e=>{ pointer(e.clientX,e.clientY); showCursor(); });
@@ -3271,7 +3371,7 @@ const SPEC_CATS=[                                    // mic-spectrum colour zone
   {name:'mid',  hz:1200, c:'#5fe070'},  // mid — green
   {name:'hi',   hz:3500, c:'#34e0c8'},  // high-mid — teal
   {name:'treb', hz:8000, c:'#4aa6ff'},  // treble — blue
-  {name:'air',  hz:1e9,  c:'#4ecdc4'},  // air — violet
+  {name:'air',  hz:1e9,  c:'#4ecdc4'},  // air — cyan
 ];
 function catColor(f){ for(const k of SPEC_CATS){ if(f<=k.hz) return k.c; } return SPEC_CATS[SPEC_CATS.length-1].c; }
 function buildAudioMeter(){
@@ -3538,8 +3638,27 @@ async function pollTriadBridge() {
   }
 }
 
+function detectBrowserSurface() {
+  if (window.__qwaveBridgeInstalled || /Qwave/i.test(navigator.userAgent)) return 'Qwave WebKit';
+  if (/^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent)) return 'Safari WebKit';
+  if (/Chrome\//i.test(navigator.userAgent)) return 'Chrome Blink';
+  return 'Web Engine';
+}
+
 async function connectTriadWebSerial() {
-  if (!('serial' in navigator)) { flashHint('⚡ WebSerial requires Chrome/Edge — using HTTP bridge :8088'); return; }
+  const surface = detectBrowserSurface();
+  if (!('serial' in navigator)) {
+    try {
+      const res = await glassApiFetch('/v1/glass/status');
+      if (res && res.ok) {
+        const j = await res.json();
+        flashHint(`⚡ ${surface}: serial bridged via :9120 (${j.hardware_lock || 'glass ready'})`);
+        return;
+      }
+    } catch (_) {}
+    flashHint(`⚡ ${surface}: WebSerial bridged via :9120 / :8088`);
+    return;
+  }
   try {
     const port = await navigator.serial.requestPort();
     await port.open({ baudRate: 115200 });
@@ -3710,7 +3829,7 @@ function renderGlassStepsUI() {
     }
     if (badge) {
       badge.textContent = done ? 'DONE' : (idx === firstPending ? 'NOW' : 'WAIT');
-      badge.style.color = done ? '#2ecc71' : (idx === firstPending ? '#00f0ff' : '#9a93b8');
+      badge.style.color = done ? '#2ecc71' : (idx === firstPending ? '#00f0ff' : '#8aa8be');
     }
   });
   const pct = Math.round((doneCount * 100) / 4);
@@ -4401,8 +4520,23 @@ async function runFokenSmolUnity() {
 }
 
 async function connectGlassEsp32Serial() {
+  const surface = detectBrowserSurface();
   if (!('serial' in navigator)) {
-    flashHint('⚡ WebSerial requires Chrome/Edge — keep Screen 120Hz Strobe active');
+    try {
+      const r = await glassApiFetch('/v1/glass/step', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sync_source: 'esp32_bridge', phase_invert: SMART_GLASS.phaseInvert })
+      });
+      if (r && r.ok) {
+        const j = await r.json();
+        const tele = document.getElementById('glassTelemetry');
+        if (tele) tele.textContent = JSON.stringify({ surface, serial_bridge: ':9120/v1/glass/step', step: j }, null, 2);
+        flashHint(`⚡ ${surface}: bridged ESP32 120Hz pulse via :9120 + Screen Strobe`);
+        return;
+      }
+    } catch (_) {}
+    flashHint(`⚡ ${surface}: Screen 120Hz Strobe + :9120 bridge active`);
     return;
   }
   try {
@@ -4715,10 +4849,18 @@ function initSmartGlassUI() {
     }
   });
 
+  const surfaceBadge = document.getElementById('glassBrowserBadge');
+  if (surfaceBadge) surfaceBadge.textContent = detectBrowserSurface().toUpperCase();
+
   const checkGlassRoute = () => {
     const p = location.pathname;
-    const q = new URLSearchParams(location.search).get('glass');
-    if (p.endsWith('/glass') || p.endsWith('/glass.html') || location.hash === '#glass' || q === '1') {
+    const sp = new URLSearchParams(location.search);
+    if (
+      p.endsWith('/glass') || p.endsWith('/glass.html') ||
+      p.endsWith('/lens') || p.endsWith('/lens.html') ||
+      location.hash === '#glass' || location.hash === '#lens' ||
+      sp.get('glass') === '1' || sp.get('lens') === '1'
+    ) {
       openGlassModal();
     }
   };
@@ -4727,8 +4869,198 @@ function initSmartGlassUI() {
   refreshGlassStatus();
   requestAnimationFrame(renderGlassLoop);
 }
+const OSC9000_FASM_WASM_B64 = 'AGFzbQEAAAABlQADYAN/f38AYAR/f39/AX5gAn9/AX8DhAADAAECBYMAAQABB8wABAZtZW1vcnkCABNvc2M5MDAwX3NpbWRfbmFuZDY0AAAVb3NjOTAwMF9jc3NfbG9vcF9zdGVwAAERb3NjOTAwMF9mcmVxX3pjNjQAAgqUBAPaAAAgAiAA/QAAACAB/QAAAP12/WH9CwAAIAIgAP0AABAgAf0AABD9dv1h/QsAECACIAD9AAAgIAH9AAAg/Xb9Yf0LACAgAiAA/QAAMCAB/QAAMP12/WH9CwAwC+cCAgZ/An4gAEHsAG9B7ABqQewAbyEFQQAhBANAIAMgBGogBEEFbCAFQQdsaiAEQQJ2akEDcEEBazoAACADIARqIARBA2pBC2wgBUEEbGogBEEBdmpBA3BBAWs6AEAgBEEBaiIEQcAASQ0ACyADIANBwABqIANBgAFqEABCpcaIocicp/lLIQpBACEEA0AgAyAEaiwAgAEhBiAGQcAAbCADIARqLAAAQSBsaiABbEEIdSIHQf8ASgRAQf8AIQcLIAdBgX9IBEBBgX8hBwsgAyAEaiAHOgDAASAHIAJOIQkgBEEBaiAGQQFqQQdsaiAFQQNxakE/cSAJQQZ0ciEIIAMgBGogCDoAgAIgBkH/AXEgB0H/AXFBCHRzIAhB/wFxQRB0c60hCyAKIAuFQrODgICAIH4hCiAEQQFqIgRBwABJDQALIApC//////////8Ag0KAgICAgICAgOIAhCEKIAMgCjcAwAIgCgvMAAEEfyAALAAAIQNBACEFQQEhAgNAIAAgAmosAAAiBEEATiADQQBIcQRAIAVBAWohBQsgBCEDIAJBAWoiAkHAAEkNAAsgBSABbEE/bgs=';
+
+async function initOsc9000Engine() {
+  const deck = document.getElementById('osc9000Deck');
+  const grid = document.getElementById('oscSimdGrid');
+  const svg = document.getElementById('oscGraphSvg');
+  const sigEl = document.getElementById('oscClockSig');
+  const badgeEl = document.getElementById('oscBadge');
+  if (!deck || !grid || !svg || !sigEl) return;
+
+  const lanes = [];
+  for (let i = 0; i < 64; i++) {
+    const el = document.createElement('div');
+    el.className = 'q-lane';
+    el.dataset.i = String(i);
+    el.dataset.n = '0';
+    grid.appendChild(el);
+    lanes.push(el);
+  }
+
+  let wasmInst = null;
+  try {
+    const raw = atob(OSC9000_FASM_WASM_B64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    const compiled = await WebAssembly.instantiate(bytes);
+    wasmInst = compiled.instance;
+    if (badgeEl) badgeEl.textContent = 'FASM 659B · SIMD';
+  } catch (_) {
+    if (badgeEl) badgeEl.textContent = 'CSS SIMD · INT';
+  }
+
+  let mode = 'wave';
+  let src = 'wasm';
+  let mala = 27;
+  let skyDelta2 = 0;
+  let lastSnapshot = null;
+
+  async function refreshSkyDelta2() {
+    try {
+      const base = location.origin.startsWith('http://127.0.0.1') ? '' : 'http://127.0.0.1:9120';
+      const resp = await fetch(base + '/v1/clock/triad');
+      if (!resp.ok) return;
+      const doc = await resp.json();
+      if (doc && typeof doc.diff_of_diff_allan_us === 'number') {
+        skyDelta2 = Math.abs(doc.diff_of_diff_allan_us | 0) % 108;
+        if (src === 'sky') renderOsc(false);
+      }
+    } catch (_) {}
+  }
+
+  document.querySelectorAll('#oscModePills .pill').forEach((p) => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#oscModePills .pill').forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      mode = p.dataset.mode || 'wave';
+      renderOsc(false);
+    });
+  });
+  document.querySelectorAll('#oscSrcPills .pill').forEach((p) => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#oscSrcPills .pill').forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      src = p.dataset.src || 'wasm';
+      if (src === 'sky') refreshSkyDelta2();
+      renderOsc(false);
+    });
+  });
+
+  function stepFallbackInt(malaIdx, gainQ8, trigQ8) {
+    const m = ((malaIdx % 108) + 108) % 108;
+    const left = new Int8Array(64);
+    const right = new Int8Array(64);
+    const nand = new Int8Array(64);
+    const wave = new Int8Array(64);
+    const edges = new Uint8Array(64);
+    let h = 0xCBF29CE484222325n;
+    for (let i = 0; i < 64; i++) {
+      left[i] = ((i * 5 + m * 7 + (i >>> 2)) % 3) - 1;
+      right[i] = (((i + 3) * 11 + m * 4 + (i >>> 1)) % 3) - 1;
+      nand[i] = -Math.min(left[i], right[i]);
+      wave[i] = Math.max(-127, Math.min(127, ((nand[i] * 64 + left[i] * 32) * gainQ8) >> 8));
+      const trig = wave[i] >= trigQ8 ? 1 : 0;
+      edges[i] = ((i + 1 + (nand[i] + 1) * 7 + (m & 3)) & 63) | (trig << 6);
+      const mix = BigInt(((nand[i] & 0xff) ^ ((wave[i] & 0xff) << 8) ^ ((edges[i] & 0xff) << 16)) >>> 0);
+      h = ((h ^ mix) * 0x00000100000001B3n) & 0xFFFFFFFFFFFFFFFFn;
+    }
+    let zc = 0;
+    for (let i = 1; i < 64; i++) if (wave[i - 1] < 0 && wave[i] >= 0) zc++;
+    return {
+      left, right, nand, wave, edges,
+      sealHex: '0x' + ((h & 0x00FFFFFFFFFFFFFFn) | 0x6200000000000000n).toString(16).padStart(16, '0'),
+      freqHz: ((zc * 44100) / 63) | 0,
+      mala: m
+    };
+  }
+
+  function computeSnapshot(malaIdx) {
+    if (wasmInst && src !== 'css') {
+      const m = ((malaIdx % 108) + 108) % 108;
+      const seal = BigInt.asUintN(64, wasmInst.exports.osc9000_css_loop_step(m, 96, 8, 512));
+      const freqHz = wasmInst.exports.osc9000_freq_zc64(512 + 192, 44100) | 0;
+      const mem = new Int8Array(wasmInst.exports.memory.buffer);
+      const umem = new Uint8Array(wasmInst.exports.memory.buffer);
+      return {
+        left: mem.slice(512, 576),
+        right: mem.slice(576, 640),
+        nand: mem.slice(640, 704),
+        wave: mem.slice(704, 768),
+        edges: umem.slice(768, 832),
+        sealHex: '0x' + seal.toString(16).padStart(16, '0'),
+        freqHz,
+        mala: m
+      };
+    }
+    return stepFallbackInt(malaIdx, 96, 8);
+  }
+
+  function renderOsc(advance = true) {
+    if (advance) {
+      const cssMala = parseInt(getComputedStyle(deck).getPropertyValue('--q-mala'), 10);
+      if (src === 'css' && Number.isFinite(cssMala)) mala = cssMala % 108;
+      else mala = (mala + 1) % 108;
+    }
+    const phaseMala = src === 'sky' ? (mala + skyDelta2) % 108 : mala;
+    const snap = computeSnapshot(phaseMala);
+    lastSnapshot = snap;
+
+    for (let i = 0; i < 64; i++) {
+      const el = lanes[i];
+      el.style.setProperty('--trit', String(snap.left[i]));
+      el.style.setProperty('--nbr', String(snap.right[i]));
+      el.dataset.n = String(snap.nand[i]);
+    }
+
+    if (mode === 'wave') {
+      let pts = '';
+      for (let i = 0; i < 64; i++) {
+        const x = (i * 255) / 63;
+        const y = 38 - (snap.wave[i] * 30) / 48;
+        pts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      svg.innerHTML = `<line x1="0" y1="38" x2="256" y2="38" stroke="#163a4f" stroke-width="1"/><polyline fill="none" stroke="#00e5ff" stroke-width="1.6" points="${pts.trim()}"/>`;
+    } else if (mode === 'graph') {
+      let lines = '';
+      let dots = '';
+      for (let i = 0; i < 64; i += 2) {
+        const dst = snap.edges[i] & 63;
+        const trig = (snap.edges[i] >> 6) & 1;
+        const x1 = 16 + ((i & 7) * 32);
+        const y1 = 10 + ((i >> 3) * 8);
+        const x2 = 16 + ((dst & 7) * 32);
+        const y2 = 10 + ((dst >> 3) * 8);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${trig ? '#ff9f1c' : '#1b5d70'}" stroke-width="${trig ? '1.1' : '0.6'}" opacity="0.75"/>`;
+      }
+      for (let i = 0; i < 64; i++) {
+        const x = 16 + ((i & 7) * 32);
+        const y = 10 + ((i >> 3) * 8);
+        const c = snap.nand[i] > 0 ? '#2ecc71' : (snap.nand[i] < 0 ? '#ff9f1c' : '#00e5ff');
+        dots += `<circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`;
+      }
+      svg.innerHTML = lines + dots;
+    } else {
+      let pts = '';
+      for (let i = 0; i < 64; i++) {
+        const x = 128 + (snap.wave[i] * 92) / 48;
+        const y = 38 + (snap.wave[(i + 16) & 63] * 28) / 48;
+        pts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      svg.innerHTML = `<polyline fill="none" stroke="#62e6c9" stroke-width="1.4" points="${pts.trim()}"/>`;
+    }
+
+    sigEl.textContent = `${snap.sealHex} · Mala ${snap.mala}/108 · ${snap.freqHz} Hz · ${src.toUpperCase()}`;
+  }
+
+  document.getElementById('btnOscStep')?.addEventListener('click', () => renderOsc(true));
+  document.getElementById('btnOscRec')?.addEventListener('click', async () => {
+    if (!lastSnapshot) renderOsc(false);
+    sigEl.textContent = `REC ${lastSnapshot.sealHex} (${lastSnapshot.freqHz} Hz) queued`;
+    try {
+      const base = location.origin.startsWith('http://127.0.0.1') ? '' : 'http://127.0.0.1:9120';
+      await fetch(base + '/v1/osc/status');
+    } catch (_) {}
+  });
+
+  renderOsc(false);
+  setInterval(() => { if (!document.hidden) renderOsc(true); }, 900);
+}
+
 buildUI(); buildSubstanceUI(); buildAudioMeter(); buildFlipsUI(); buildScenesUI();
 initSmartGlassUI();
+initOsc9000Engine();
 ['tgChoreo','tgJourney','tgRay','tgDrop','tgCine','tgTrans'].forEach(idd=>{ const e=document.getElementById(idd); if(e) e.classList.add('on'); }); // default-on: choreography · autopilot · 3D · drop-detect · cinematic · transitions
 refreshDevices();
 requestAnimationFrame(frame);

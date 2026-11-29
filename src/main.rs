@@ -33,6 +33,10 @@ use dyad_mapping::dyadic::{
 use dyad_mapping::foken_smol_unifier::{
     render_sovereign_agents_md, run_foken_unity_suite, run_smol_playbook_suite,
 };
+use dyad_mapping::osc9000_simd_css::{
+    audit_wasm_zero_float_opcodes, osc9000_step_exact, render_css_custom_properties,
+    OSC9000_FASM_WASM,
+};
 use dyad_mapping::ospop_hf_ayeos::{
     ayeos_ayem158_branchless_dot16, ayeos_q4_g64_unpack_block, eightb_seal_litany_64b,
     ingest_takeout_split_sanctuary, mlxquant_tqir_base243_dot5_i64, ospop_anyrate2_dot_q16,
@@ -108,6 +112,7 @@ fn print_help() {
            dyad clock [--lat <mdeg>] [--lon <mdeg>] [--human-ms <ms>] [--mala 0..107] [--preset hue|peter|bob|warm_comfort] [--live-sky] [--json]\n\
            dyad smol [--json]\n\
            dyad foken [--agents-md] [--json]\n\
+           dyad osc [--mala 0..107] [--gain N] [--trig N] [--live-sky] [--css] [--json]\n\
            dyad sleep [--cycles 108] [--live-sky] [--json]\n\
            dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
@@ -1870,6 +1875,90 @@ fn run_sleep(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_osc(args: &[String]) -> Result<(), String> {
+    let mut mala: i32 = 27;
+    let mut gain_q8: i32 = 96;
+    let mut trig_q8: i32 = 8;
+    let mut live_sky = false;
+    let mut css_out = false;
+    let mut json_out = false;
+    let mut i = 0_usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--mala" => {
+                i += 1;
+                let v = args.get(i).ok_or("--mala requires an integer")?;
+                mala = v.parse::<i32>().map_err(|e| format!("bad --mala: {e}"))?;
+            }
+            "--gain" => {
+                i += 1;
+                let v = args.get(i).ok_or("--gain requires an integer (q8)")?;
+                gain_q8 = v.parse::<i32>().map_err(|e| format!("bad --gain: {e}"))?;
+            }
+            "--trig" => {
+                i += 1;
+                let v = args.get(i).ok_or("--trig requires an integer")?;
+                trig_q8 = v.parse::<i32>().map_err(|e| format!("bad --trig: {e}"))?;
+            }
+            "--live-sky" => live_sky = true,
+            "--css" => css_out = true,
+            "--json" => json_out = true,
+            other => return Err(format!("unknown osc flag: {other}")),
+        }
+        i += 1;
+    }
+
+    if live_sky {
+        let clock = run_triad_sky_clock(&TriadClockConfig {
+            live_sky: true,
+            mala_step: mala.rem_euclid(108) as u8,
+            preset: "peter".to_string(),
+            ..TriadClockConfig::default()
+        })?;
+        mala = ((mala as i64 + clock.diff_of_diff_allan_us.abs()) % 108) as i32;
+    }
+
+    let audit = audit_wasm_zero_float_opcodes(OSC9000_FASM_WASM);
+    let step = osc9000_step_exact(mala, gain_q8, trig_q8);
+
+    if css_out {
+        print!("{}", render_css_custom_properties(&step, 16));
+        return Ok(());
+    }
+
+    if json_out {
+        println!(
+            "{{\"ok\":true,\"seal\":\"{LOVE_SEAL}\",\"wasm_bytes\":{},\"wasm_valid\":{},\"has_v128_simd\":{},\"float_opcodes\":{},\"mala_norm\":{},\"gate0x62_seal\":\"0x{:016x}\",\"freq_hz\":{},\"trigger_hits\":{},\"wave_0_7\":{:?},\"edges_0_7\":{:?}}}",
+            audit.byte_len,
+            audit.valid_magic_version,
+            audit.has_v128_simd_nand64,
+            audit.float_opcode_count,
+            step.mala_norm,
+            step.gate0x62_seal,
+            step.freq_hz,
+            step.trigger_hits,
+            &step.wave[..8],
+            &step.graph_edges[..8],
+        );
+    } else {
+        println!("DYAD OSC-9000 CSS SIMD + FASM WASM ({LOVE_SEAL})");
+        println!(
+            "  wasm          : {} bytes | magic_valid={} | v128_simd={} | float_ops={}",
+            audit.byte_len,
+            audit.valid_magic_version,
+            audit.has_v128_simd_nand64,
+            audit.float_opcode_count
+        );
+        println!(
+            "  clock_sig     : mala_norm={} | Gate-0x62=0x{:016x} | freq_zc64={} Hz | trig_hits={}/64",
+            step.mala_norm, step.gate0x62_seal, step.freq_hz, step.trigger_hits
+        );
+        println!("  wave[0..12]   : {:?}", &step.wave[..12]);
+        println!("  edges[0..12]  : {:?}", &step.graph_edges[..12]);
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1904,6 +1993,7 @@ fn main() -> ExitCode {
         "clock" | "sky-clock" => run_clock(&args[2..]),
         "smol" | "playbook" => run_smol(&args[2..]),
         "foken" | "unify" => run_foken(&args[2..]),
+        "osc" | "osc9000" => run_osc(&args[2..]),
         "sleep" => run_sleep(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),

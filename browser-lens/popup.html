@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Sovereign Lens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hdr">
+      <div>
+        <h1>SOVEREIGN LENS</h1>
+        <p class="sub" id="engineBadge">8b-is · ID1P + Gate-0x62</p>
+      </div>
+      <span class="pill" id="bridgeStatus">:9120 CHK</span>
+    </header>
+
+    <section class="card">
+      <div class="row-top">
+        <span class="k">PHX 7-LENS MIRROR</span>
+        <span class="v" id="sealOut">0x62…</span>
+      </div>
+      <div class="lens-grid" id="lensGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="btn-grid">
+        <button id="btnReader" class="btn">Reader Lens</button>
+        <button id="btnVeto" class="btn">Zero-Purple</button>
+        <button id="btnHud" class="btn">Page HUD</button>
+        <button id="btnDistill" class="btn ok">MEM|8 Seal</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="slider-row">
+        <label for="rngFont">Font <b id="lblFont">16px</b></label>
+        <input id="rngFont" type="range" min="12" max="28" step="1" value="16" />
+      </div>
+      <div class="slider-row">
+        <label for="rngLine">Line <b id="lblLine">155%</b></label>
+        <input id="rngLine" type="range" min="110" max="210" step="5" value="155" />
+      </div>
+      <div class="meta-line" id="id1pOut">ID1P 494431500100109b656e0450af0081d0</div>
+    </section>
+
+    <section class="card osc-card" id="oscCard">
+      <div class="row-top">
+        <span class="k">OSC-9000 · TERNARY CSS SIMD</span>
+        <button id="btnOscMala" class="btn mini-btn" type="button">Mala +1</button>
+      </div>
+      <div class="osc-simd-grid" id="oscGrid"></div>
+      <svg class="osc-svg" id="oscSvg" viewBox="0 0 256 54" preserveAspectRatio="none" aria-label="OSC-9000 Ternary Graph"></svg>
+      <div class="meta-line" id="oscMeta">0x62e1a368469bca7f · 4200 Hz · init…</div>
+    </section>
+
+    <footer class="foot">
+      <button id="btnOpenLens" class="btn primary">Open 120Hz Smart-Lens (:9120/lens)</button>
+      <div class="status" id="statusMsg">Ready · Alt+Shift+L toggles on-page HUD</div>
+    </footer>
+  </main>
+  <script src="lens-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -936,4 +936,50 @@ func TestTriadSkyClockAndPqtrnAuditEndpoints(t *testing.T) {
 		t.Fatalf("GET /v1/smol/compass failed: %v %v", smResp, err)
 	}
 	_ = smResp.Body.Close()
+
+	for _, p := range []string{"/lens", "/lens.html"} {
+		lr, err := http.Get(srv.URL + p)
+		if err != nil || lr.StatusCode != http.StatusOK {
+			t.Fatalf("GET %s failed: %v %v", p, lr, err)
+		}
+		if got := lr.Header.Get("X-ID1-Pref"); got != "494431500100109b656e0450af0081d0" {
+			t.Fatalf("expected X-ID1-Pref on %s, got %q", p, got)
+		}
+		_ = lr.Body.Close()
+	}
+
+	lmResp, err := http.Get(srv.URL + "/v1/lens/manifest")
+	if err != nil {
+		t.Fatalf("GET /v1/lens/manifest: %v", err)
+	}
+	var lmDoc map[string]any
+	_ = json.NewDecoder(lmResp.Body).Decode(&lmDoc)
+	_ = lmResp.Body.Close()
+	if lmResp.StatusCode != http.StatusOK || lmDoc["ok"] != true || lmDoc["qwave_native"] != true || lmDoc["safari_bundle_id"] != "is.8b.Sovereign-Lens" {
+		t.Fatalf("unexpected /v1/lens/manifest: %d %+v", lmResp.StatusCode, lmDoc)
+	}
+
+	wResp, err := http.Get(srv.URL + "/v1/lens/osc9000.wasm")
+	if err != nil {
+		t.Fatalf("GET /v1/lens/osc9000.wasm: %v", err)
+	}
+	wBytes, _ := io.ReadAll(wResp.Body)
+	_ = wResp.Body.Close()
+	if wResp.StatusCode != http.StatusOK || len(wBytes) != 659 || !strings.HasPrefix(string(wBytes), "\x00asm") {
+		t.Fatalf("unexpected osc9000.wasm: status=%d len=%d ct=%s", wResp.StatusCode, len(wBytes), wResp.Header.Get("Content-Type"))
+	}
+	if corp := wResp.Header.Get("Cross-Origin-Resource-Policy"); corp != "cross-origin" {
+		t.Fatalf("expected CORP=cross-origin on osc9000.wasm, got %q", corp)
+	}
+
+	oscResp, err := http.Get(srv.URL + "/v1/osc/status")
+	if err != nil {
+		t.Fatalf("GET /v1/osc/status: %v", err)
+	}
+	var oscDoc map[string]any
+	_ = json.NewDecoder(oscResp.Body).Decode(&oscDoc)
+	_ = oscResp.Body.Close()
+	if oscResp.StatusCode != http.StatusOK || oscDoc["ok"] != true || oscDoc["float_opcodes"] != float64(0) {
+		t.Fatalf("unexpected /v1/osc/status: %d %+v", oscResp.StatusCode, oscDoc)
+	}
 }

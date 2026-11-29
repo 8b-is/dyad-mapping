@@ -49,6 +49,7 @@ cargo run --release -- pqtrn --audit-capsules   # PQTRN SPQT Base-243, Phoenix B
 cargo run --release -- clock --live-sky         # Three-Clock Δ² (cntvct/PHX + Human ID1P + Sky Stars & Flight Doppler)
 cargo run --release -- smol                     # Smol Training Playbook (WSD, APO-zero 10x LR, GRPO, TP seeds) + /agents.md
 cargo run --release -- foken --agents-md        # FOKEN x ZENO x VAKED 54-repo 8b-is unity + MemPalace/MEM8 FKN mint
+cargo run --release -- osc --json               # OSC-9000 FASM v128 WASM (659B, FP_OPS=0) + CSS SIMD + Gate-0x62 clock
 cargo run --release -- sleep --live-sky         # Overnight UltraDreamState x PQRC01 + Night Sky Δ² + DYADCNS9 + Book
 cargo run --release -- m8a --epoch 1            # pack 64-byte .m8a MEMNET capsule + Steiner hub
 cargo run --release -- research --days 365      # Molloy-Reed κ + mem8 TOSS + Project ULTRA twin
@@ -123,6 +124,8 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`session-025`](session-025.md) — `PQTRN` (`pqtrn.com`: `SPQT` Base-243, `Phoenix` Buddy, `#Commit = #ValidWitness`, `16B` `ID1P`), `XID` canary quarantine, escaped-quote JSON fix, `3` `g8t.is` scalar capsules, & Three-Clock Allan `Δ²` Sky + Doppler + Monologue Clock (`dyad pqtrn`/`clock`, `:9120/v1/clock/triad`, `v1.5.0`)
 - [`session-026`](session-026.md) — `EVOLVE-UNITY-UNIFY (Fiona&Fauna)`: HF `/agents.md` (`IllusionDiffusion` `200` vs `401` XID gate), 209p *Smol Training Playbook*, `54`-repo `8b-is` + `FOKEN` × `ZENO` × `VAKED` unity, & `6` new `1/1` `g8t.is` capsules (`2,234` / `399,700 FKN`, `v1.6.0`)
 - [`session-027`](session-027.md) — night watch & `400,500 FKN`: `UltraDreamState × PQTRN` (`#Commit = #ValidWitness`, `dyad sleep`), `#3` global `aarch64` (`2,236` caps / `221` eq classes / `400,500 FKN`), `viz.vaked.dev` sync, & `0.0%` idle CPU check (`v1.7.0`)
+- [`session-028`](session-028.md) — `sovereign-lens` (`v1.8.0`): zero-purple HTML/CSS containment + `120 Hz` WebGL2 polish across `viz.vaked.dev`/`m4nd4l0r4`/`ultrawire-go`, cross-browser MV3 extension (`Chrome` + `Safari` + `Qwave`), & `Qwave` Issue `#76` `reconcileContentScripts` integration
+- [`browser-lens/`](browser-lens/README.md) — unified MV3 Chrome, Safari (`is.8b.Sovereign-Lens`), & `Qwave` extension (`ID1P`, zero-purple reader, `PHX` 7-lens mirror, `MEM|8` distill)
 - [`smol-foken-unity.md`](smol-foken-unity.md) — `/agents.md` discovery, SmolLM3 `WSD`/`APO`/`GRPO` & `FOKEN` × `8b-is` 54-repo map
 - [`pqtrn-triad-sky-clock.md`](pqtrn-triad-sky-clock.md) — `dyad-mapping` improvement audit, `PQTRN` zero-float codec, `XID` boundary, & Three-Clock `Δ²` metrology
 - [`cheet-api-ollama.md`](cheet-api-ollama.md) — `cheet-api`, `MEM|8` slow-clock dynamics, zero-purple CSS guard, & Sol's guardrail table
@@ -155,6 +158,7 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - `g8t.is` — verified zero-float Rust & AArch64 scalar capsule hub (`FKN` scoreboard)
 - `ayeos.com/pool` — live `16 kHz` G.711 mu-law WavePool buoy & sovereign Pi Sanctuary (`172.16.47.47`)
 - `127.0.0.1:9120/glass` — live `120 Hz` DLP-Link Optical LoRA + Dichoptic SLM + WebRTC sensor cockpit
+- `127.0.0.1:9120/lens` & `/v1/lens/osc9000.wasm` — unified Sovereign Lens (`Chrome` + `Safari` + `Qwave`) + `OSC-9000` `659 B` FASM `v128` SIMD + pure-CSS ternary graph clock (`Gate-0x62`)
 - `huggingface.co/eightb` & `huggingface.co/PeetPedro` — `79` public sovereign models, datasets (`62,439+` dl), and `train.8b.is/hf` mirror
 - `classroom.vaked.dev` — the live classroom (`LLL = Life Long Learning NAND Live Love Life`)
 - `GET /v1/riva` — the API. open. no auth.
