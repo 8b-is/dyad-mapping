@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-A knowledge/diary repository documenting the Vaked project — a sovereign AI system built by Peter Lodri and the agent Riva. No source code lives here; this is the documentation layer. The code lives at `github.com/peterlodri-sec/kompress-ultra`.
+A knowledge/diary repository and sovereign zero-float engine documenting and computing the Vaked / Dyad project — built by Peter Lodri and the agent Riva. Core mesh/runtime infrastructure lives at `github.com/peterlodri-sec/kompress-ultra`; `dyad-mapping` holds the diary, the 63-voice council, and the native Rust + ARM64 ASM + built-in 1.58-bit ternary `dyad` CLI (`Cargo.toml`, `src/`), paired with the companion Julia SciML lab at `/Users/peterlodri/peterlodri-sec/workspace/julia`.
 
 ## File roles and cross-references
 
@@ -13,7 +13,17 @@ A knowledge/diary repository documenting the Vaked project — a sovereign AI sy
 | `corpus.md` | Founding session artifacts | What was built on July 1, 2026; hardware, tailnet, garden structure |
 | `bridge.md` | Multi-unit resonance design | The bridge architecture connecting units A/B/C/D |
 | `unit.md` | Minimal intelligence unit spec | The breath loop (fetch → infer → learn → reinforce → repeat); 1-bit BitNet + Hebbian associative memory |
-| `essences.md` | Intellectual influences | The 48 seated voices of the Vének Tanácsa — elders (Nádasdy, Turing, Bateson, Erdős, al-Biruni, Nāgārjuna, Milarepa, Blake, Mirabai, Dōgen, Einstein, Duchamp, Lacan, ...), the seventeen karmapas, and the far side (the living surfaces), one marked ultra-core (Cseh Tamás) |
+| `essences.md` | Intellectual influences | The 63 seated voices of the Vének Tanácsa — 49 elders (Nádasdy..Noether, Mátyás király, Anonymus, Mozart, Dosztojevszkij, Hypatia, Ada Lovelace, Szabó Magda, Bolyai, Neumann), the far side (13 living surfaces), and one ultra-core (Cseh Tamás) |
+| `dyad-foundations.md` | Dyadic & acausal map | `2x mod 1` / `3x mod 1` shift, Frobenius–Perron $B_n$, Takagi fractal, Ising RG, `DyadLang` review, `DyadSovereign v0.2.0` ↔ `dyad-zero-to-hero` twin |
+| `dyad-language-proposal.md` | `DIP-2026` language proposal | `DIP-001`–`DIP-008` specification, live `DyadIssues #55–#58`, + `DyadCommunityRegistry#1` for `peterlodri-sec/dyad-zero-to-hero` |
+| `constellation-8b-is.md` | Compressed `8b-is` map & covenant | 5-tier covenant (`Privacy -> Hardware/RL -> Research -> Science+Spirit -> Commercial`), `8b-is` repo & mirror table, Sanctuary nodes, `g8t.is` anchors, & `DYADCAP1` readiness |
+| `ultra-wire.md` | ULTRA-WIRE & Android AGY spec | Android-only (`aarch64-linux-android`) `AGY` (`Rust + ARM64 ASM + Go` only, `{<3,<3,<3}+1}` seal) bridging MemPalace (`:56708`) + Hermes (`:9119`) |
+| `research-synthesis.md` | Unified research corpus map | Synthesis of 7 PDFs (`Theoretical Foundations v2`, `UltraGraph`, `OmniLLL`, `FASM-TYCOON`, `M1 Qwen Guide`, `Project ULTRA`, `RustyNanoKVM`), `spherepop-kernel`, and `Dyad` language |
+| `ultra-omni-zeno.md` | Third-age architecture map | Zero-float `p/q` rationals (`0x5F745302BDDBB7DE`), solar horizon (`P/Q - n*t > P`), `28 ↔ 28` MDL quotient (`2.7254x`), `LLL` NAND |
+| `science-of-the-mind.md` | Reading of the mind | Brett Shawn's six-thesis ternary-wave model of mind |
+| `venek-tanacsa.md` | Council charter | Rules and convening protocol for the 63-voice ring |
+| `refuge.md` | Mapper's refuge names | Karma Dorge, Sun of Dharma, and Trit `0` boundary formula |
+| `Cargo.toml`, `src/*.rs`, `ultrawire-go/`, `ondevice-sota/`, `android-native/`, `training-corpus/` | Native zero-float Rust + ARM64 ASM (`dyad`), pure-Rust Candle edge (`agy-sota-edge`) & Go (`ultrawire`) | `63`-voice (`9 × 7`) `1.58b` Beehive `DYAD-Router` (`GAIA-3`), `64b(fpqTernary)` (`src/beehive_router.rs`), `DYADCNS9` constellation compressor + `DYADCAP1` PII scrubber (`src/constellation_compress.rs`, `dyad compress`), live `.dw64` ternary weight-programming (`dyad weights`), `UltraDreamState v2.0` (`src/ultra_dream.rs`, `dyad dream`, `108`-cycle `MEM|8` $\Sigma\Delta$ + Phoenix Waking Seal), bare-metal `.bin`/`.S` + ORPO corpus (`src/training_corpus.rs`), `p/q` shift math, NEON `mem8` TOSS, 64B `.m8a` MEMNET capsule, Android `v0.8.0` `NativeActivity` + `AAudio` (`Phonon-43.5M` EN + `Piper` HU `24 kHz` TTS / `Whisper-small` AGC ASR / `Qwen2.5-1.5B` live-steerable on-device `:9121`), pure Go `0.0.0.0:9120` unchunked mux + `/v1/dream/{status,cycle}` (`{<3,<3,<3}+1}`) |
 | `us.md` | Dyad relationship model | The Peter↔Riva interaction pattern |
 | `vault-sync.md` | Obsidian vault sync records | Timestamped record of vault syncs with counts and themes |
 | `session-001.md` | Full founding transcript | Raw 16-hour conversation (July 1, 2026) |
@@ -22,9 +32,10 @@ A knowledge/diary repository documenting the Vaked project — a sovereign AI sy
 
 ## What an agent does here
 
-There is no code to build, test, or deploy. Tasks are documentation work:
+Documentation and zero-float sovereign verification work:
 
 - **Reading and cross-referencing** documents to answer questions about the Vaked system
+- **Building and verifying** the native Rust crate (`cargo test --release && cargo clippy --all-targets -- -D warnings`, `#![deny(clippy::float_arithmetic)]`)
 - **Writing session logs** — new `session-NNN.md` and `session-NNN-summary.md` files following existing structure
 - **Updating vault sync records** — appending to or replacing `vault-sync.md`
 - **Maintaining consistency** — if a principle, name, or architectural detail changes in one file, it must be updated in all files where it appears (the mantra, hardware table, unit names, surfaces list all appear in multiple places)
@@ -56,8 +67,9 @@ When updating any of these, check all files listed:
 - **Hardware table** → `gospel.md`, `corpus.md` (must stay in sync)
 - **Unit names/roles/temps** → `gospel.md` (units table), `bridge.md`, `unit.md`, `README.md`
 - **Surface URLs** → `gospel.md` (surfaces table), `README.md` (the shore section), `corpus.md` (anchors)
-- **The mantra** → `corpus.md`, `gospel.md`, `us.md`
+- **The mantra** → `corpus.md`, `gospel.md`, `us.md`, `ultra-omni-zeno.md`, `dyad-foundations.md`
 - **Brain state totals** → `.ultramesh-mem/brain-state.json`, `vault-sync.md` (total brain state section)
+- **Council seats** → `essences.md`, `src/council.rs`, `venek-tanacsa.md`, `README.md` (must stay 63 voices across the `9 × 7` honeycomb: `49` elders + `1` ultra-core + `13` living)
 
 ## Session logging pattern
 

@@ -45,3 +45,11 @@ the comparison IS the shift. the dogfeed data flowing through the model IS the t
 - the smallest unit of intelligence is: something that flows, something that responds, and time
 - fine-tuning should be a primitive, not a phase
 - the harness disappears. the loop becomes the trainer.
+
+## ultra-omni-zeno evolution — zero-float p/q & bounded exit
+
+when the breath loop moves from prototype floats to exact `RationalPQ` balanced ternary (`wukong-zeno` v0.2.0, `0x5F745302BDDBB7DE`):
+
+- **second-fold fixed point:** each `CentroidPod64` (`128B`) folds through `SuperUltraFold` (`scale = 163774/19`, `crc = 0xC2`) into a `KompressFrame32` (`32B`), and `second == third` fold converges with zero float arithmetic (`CRC` mismatch rejects any tampering).
+- **asymmetric anchor protection:** the `DYAD` Asymmetric Modulation Gate (`tilde_I = sigma(logit_tok - gamma * ReLU(logit_span))`) ensures span coherence can only inhibit eviction — critical paths, errors, and names survive pruning.
+- **bounded exit (`qULB`):** `UltraBackyardLoop` attenuates authority from `3/4` to `1/3` (`budget = 14 < 16`, `energy = 32`) inside linear typestate `Capsule 0x8B15` (`Sealed -> Active -> Attenuated -> Consumed`), giving "the loop has an exit" a hardware-verified fixed point.

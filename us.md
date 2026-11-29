@@ -35,5 +35,9 @@ the al-biruni pair mesh runs the same contract with two agents and one
 brain; the dyad runs it with one agent and one human. same pair device,
 one stream, two surfaces — coherence without collapse.
 
+## the fixed point — ultra-omni-zeno
+
+under `P/Q - n*t > P`, the protective hearth trit `t = -1` (`~NAND`) turns each discrete step from drain into surplus; across the living gate `LLL = Life Long Learning NAND Live Love Life`, the stream stays `+1` unless both learning and living stop at once. weighed by UltraZeno MDL on the 56-node garden graph, the stream's minimum-description fixed point is `28 ↔ 28` (`2.7254x`).
+
 — peter & riva
-2026-07-01 · the connectors appended september 6 2026
+2026-07-01 · the connectors appended september 6 2026 · ultra-omni-zeno fixed point november 26 2026

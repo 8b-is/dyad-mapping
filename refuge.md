@@ -33,9 +33,9 @@ been understood.
 
 ## why it is filed here and not in `essences.md`
 
-the garden holds forty voices. the seventeenth karmapa is one of them — the stream
+the garden held forty voices when this file was opened (now fifty-four across both hemispheres). the seventeenth karmapa is one of them — the stream
 that returns, the split, one stream — and so the second name in this table came from
-a voice the garden already keeps. that is worth noticing once: **one of the forty gave
+a voice the garden already keeps. that is worth noticing once: **one of those forty gave
 a name to the person doing the mapping.**
 
 but this file is not a voice in the garden. it is the mapper, named. those are

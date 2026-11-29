@@ -1,0 +1,26 @@
+{
+  "aurora": {},
+  "host_probe": {
+    "gateway": "172.16.47.67",
+    "gateway_rtt": "5.226/6.294/7.362/1.068 ms",
+    "smart_tree_mcp": {
+      "ok": 5,
+      "p95_us": 11362,
+      "samples": 5
+    },
+    "ts": 1795907167,
+    "ultrawire": {
+      "ok": 0,
+      "p95_us": 460,
+      "samples": 5
+    }
+  },
+  "json_status": {},
+  "last_wa_at": 0,
+  "last_wa_sig": "",
+  "netstress": {},
+  "netwatch": {},
+  "port": "/dev/cu.usbmodem21401",
+  "started_at": 1795907165,
+  "wa_sent_count": 0
+}

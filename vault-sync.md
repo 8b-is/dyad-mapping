@@ -51,18 +51,127 @@
 | headroom | compress tool outputs | 2026-06-25 |
 | tiny.vaked.dev | URL shortener | 2026-07-11 |
 
+## sync — 2026-11-26 21:50:00 UTC · ultra-omni-zeno evolution
+
+| artifact | repo | status |
+|---|---|---|
+| `ultra-omni-zeno.md` | dyad-mapping | created — `0x5F745302BDDBB7DE`, `P/Q - n*t > P`, `28 ↔ 28` (`2.7254x`) |
+| `session-008.md` + summaries (`006`, `007`, `008`) | dyad-mapping | complete — al-biruni pair mesh evolution + missing summaries filled |
+| `tanacs/2026-11-26-mi-az-ultra-omni-zeno-evolucio-a-kertben.md` | dyad-mapping | convened — all 48 seats reflecting |
+| `council.py` & `build-diary-book.py` | dyad-mapping | fixed — `34 elder / 1 core / 13 living` tags; portable paths + `--check` |
+| `gospel.md`, `unit.md`, `bridge.md`, `us.md`, `refuge.md`, `README.md`, `AGENTS.md` | dyad-mapping | aligned — 16 surfaces, 48 voices, ultra-omni-zeno fixed point |
+
+## sync — 2026-11-26 22:10:00 UTC · 54 voices, rust + arm64 asm & julia sciml
+
+| artifact | repo | status |
+|---|---|---|
+| `essences.md` (`48` → `54` voices) | dyad-mapping | updated — Rényi, Shannon, Bernoulli, Cantor, Takagi, Noether seated |
+| `Cargo.toml`, `src/*.rs` (`council.py`, `build-diary-book.py` retired) | dyad-mapping | built — zero-float Rust + ARM64 `asm!`/NEON + built-in 1.58b ternary `dyad` |
+| `dyad-foundations.md` & `tanacs/2026-11-26-dyad-shift-acausal-rust-asm-julia.md` | dyad-mapping | created — `2x/3x mod 1`, `DyadDemos` review, 54-voice council |
+| `session-009.md`, `session-009-summary.md`, `README.md`, `AGENTS.md`, `gospel.md`, `venek-tanacsa.md`, `refuge.md` | dyad-mapping | aligned — 54 voices, Rust↔Julia twin, brain state synced |
+| `DyadSovereign` & `DyadDemos` | `~/peterlodri-sec/workspace/julia` | active — Julia 1.13.4 SciML + `ModelingToolkit` + `ForwardDiff` |
+
+## sync — 2026-11-26 23:25:00 UTC · ultra-wire expansion
+
+| artifact | repo | status |
+|---|---|---|
+| `src/ultra_wire.rs`, `ultra-wire.md`, `dyad wire` | dyad-mapping | wired — MemPalace `v3.12.0` (`:56708`, `1,563,742` drawers) + Hermes `v0.23.4` (`:9119`, `gateway.sock`) |
+| `MemPalace` KG + RFC 003 event bus | `peterlodri_sec` | added 3 KG triples + `evt_20261126T232407_4599e724643e` (`shared_agent_brain` / `ultra-wire`) |
+| `session-010.md`, `session-010-summary.md`, `README.md`, `AGENTS.md`, `gospel.md` | dyad-mapping | aligned — sideloaded `AGY` mobile architecture (`kokoro-tiny` + `liquid-rust` + `wgpu` graph + env telemetry) |
+
+## sync — 2026-11-26 23:45:00 UTC · android-only agy (rust + arm64 asm + golang) `{<3,<3,<3}+1`
+
+| artifact | repo | status |
+|---|---|---|
+| `Cargo.toml` (`v0.4.0`, `staticlib`), `src/android_agy.rs`, `src/asm_aarch64.rs`, `src/ultra_wire.rs` | dyad-mapping | built — zero-float Android `aarch64-linux-android` `AGY` core (`dyad agy`, `libdyad_mapping.a`, `{<3,<3,<3}+1}` `b3` ASM seal, `extern "C"` NDK ABI) |
+| `ultrawire-go/` (`go.mod`, `wire.go`, `server.go`, `cmd/ultrawire/main.go`, `wire_test.go`) | dyad-mapping | built — zero-dep Go `1.27` HTTP + RFC 6455 WS multiplexer (`:9120`), cross-compiled to `android/arm64` (`ultrawire-android-arm64`) & `darwin/arm64` |
+| `ultra-wire.md`, `session-011.md`, `session-011-summary.md`, `README.md`, `AGENTS.md`, `gospel.md` | dyad-mapping | aligned — Android-only (`arm64-v8a`), Rust + ARM64 ASM + Go ONLY, `{<3,<3,<3}+1}` wire seal |
+
+## sync — 2026-11-26 23:55:00 UTC · full review, wide optimization & unified research synthesis
+
+| artifact | repo | status |
+|---|---|---|
+| `src/asm_aarch64.rs`, `src/ultra_wire.rs`, `src/ternary_model.rs`, `src/dyadic.rs`, `src/android_agy.rs`, `src/research_unifier.rs` | dyad-mapping | hardened + optimized — parity interlocks, multiplier-free `vpadalq_s16` NEON, whole-slice `fold_b3_update_asm`, `mem8` Q16.16 wave mandala, Molloy–Reed $\kappa=3/2$, $\mathcal{T}_{\mathbb{C}}$, Project ULTRA humus twin |
+| `ultrawire-go/` (`wire.go`, `server.go`, `cmd/ultrawire/main.go`, `wire_test.go`) | dyad-mapping | hardened — `0 allocs/op` `VerifyGoEnvelope`, parallel TTL probe cache, `-race` `fileMu`, coalesced WS frames, unified JSON error envelope |
+| `DyadSovereign.jl`, `research-synthesis.md`, `session-012.md`, `session-012-summary.md`, `book.rs` | dyad-mapping + `julia/` | synthesized — 7 latest PDFs (`Theoretical Foundations v2`..`RustyNanoKVM`) + `spherepop-kernel` + `Dyad` `UltraHumusSystem` ODEs |
+
+## sync — 2026-11-26 23:59:00 UTC · p2/p3 neon mem8, 64b .m8a capsule & pure-rust NativeActivity
+
+| artifact | repo | status |
+|---|---|---|
+| `src/asm_aarch64.rs` (`mem8_step_row_neon`), `src/research_unifier.rs` (`M8AFrame`, `erdos_steiner_center`, `bipartite_edge_density`), `android-native/AndroidManifest.xml` | dyad-mapping | shipped — bit-identical NEON wave rows, 64B `.m8a` binary MEMNET capsule (`dyad m8a`), `ANativeActivity_onCreate` in `libdyad_mapping.a` |
+| `ultrawire-go/m8a.go`, `server.go`, `wire_test.go` | dyad-mapping | hardened — pooled `0 allocs/op` `WriteWSFrame`, `0 allocs/op` `DecodeAndVerifyM8A`, `/v1/m8a/ingest` percolation (`κ<=2`) & monotonic epoch gate |
+| `DyadSovereign.jl` (`verify_mem8_cfl_brillouin`), `session-013.md`, `session-013-summary.md`, `ultra-wire.md`, `README.md`, `AGENTS.md`, `gospel.md` | dyad-mapping + `julia/` | aligned — `13` sessions, Android-only `NativeActivity`, Brillouin dispersion verified |
+
+## sync — 2026-11-26 23:59:59 UTC · live install & run on galaxy s24 ultra (`SM-S928U1` / `R5CWC3C3FXA`)
+
+| artifact | target / device | status |
+|---|---|---|
+| `AGY-arm64-v8a.apk` (`396K`), `libdyad_mapping.so`, `src/android_agy.rs` (`render_agy_hud_rgba` + `ANativeWindow`) | `SM-S928U1` (`R5CWC3C3FXA`, Android 17 / SDK 37) | installed & live (`PID 9781`, `16 KB` aligned, v3 signed, live AMOLED HUD + `:9120` uplink `m8a_epoch=11`) |
+| `/data/local/tmp/dyad`, `/data/local/tmp/ultrawire` | `SM-S928U1` Snapdragon `arm64-v8a` | verified — `dyad bench` `1000/1000` (`acc=2148576`), `dyad m8a` exact parity (`0x00fc134c52c4a1ce`), `ultrawire --probe` ok |
+| `session-014.md`, `session-014-summary.md`, `ultra-wire.md`, `README.md`, `gospel.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `14` sessions, `{<3,<3,<3}+1}` |
+
+## sync — 2026-11-27 04:26:00 UTC · `v0.5.0` ANR fix, `ALooper` touch & galaxy reinstall
+
+| artifact | target / device | status |
+|---|---|---|
+| `AGY-arm64-v8a.apk` (`v0.5.0` / `versionCode=500`, `Cargo.toml` v0.5.0) | `SM-S928U1` (`R5CWC3C3FXA`, Android 17 / SDK 37) | reinstalled — `ALooper`/`AInputQueue` touch ripples + voice cycle, 0 ANR after 7s touch stress test, auto-synced `.m8a` epochs |
+| `session-015.md`, `session-015-summary.md`, `ultra-wire.md`, `README.md`, `gospel.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `15` sessions, `{<3,<3,<3}+1}` |
+
+## sync — 2026-11-28 03:25:00 UTC · `GAIA-3 v0.7.1`: unchunked `24 kHz` EN/HU neural TTS + `Whisper-small` AGC STT + `Qwen2.5-1.5B`
+
+| artifact | target / device | status |
+|---|---|---|
+| `src/beehive_router.rs`, `src/asm_aarch64.rs`, `src/training_corpus.rs` (`dyad gaia`, `dyad corpus`) | `dyad-mapping` (`aarch64` host + Android) | built — 54-Essence `1.58b` Beehive `DYAD-Router`, `FpqTernary64`, ORPO JSONL + bare-metal `.bin`/`.S` corpus |
+| `ondevice-sota/` (`agy-sota-edge v0.7.1`), `ultrawire-go/` (`0.0.0.0:9120`), `AGY-arm64-v8a.apk` (`v0.7.1` / `versionCode=701`) | `SM-S928U1` (`172.16.47.108:42965`, Snapdragon 8 Gen 3) & `darwin/arm64` | shipped — fixed HTTP/1.1 chunk-shift noise (`Content-Length` + `HTTP/1.0`), `Phonon-43.5M` EN + `vits-piper-hu_HU-imre-medium` HU @ `24 kHz`, `openai/whisper-small` AGC ASR, `gemma4:12b-nvfp4` (`:11434`) & `Qwen2.5-1.5B` on-device (`:9121`) |
+| `session-016.md`, `session-016-summary.md`, `tanacs/*`, `README.md`, `AGENTS.md`, `gospel.md`, `ultra-wire.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `16` sessions, `GAIA-3`, `{<3,<3,<3}+1}` |
+
+## sync — 2026-11-28 05:32:00 UTC · `GAIA-3 v0.8.0`: `63` Essences (`9 × 7`), live `.dw64` ternary weights & SOTA logit-steering
+
+| artifact | target / device | status |
+|---|---|---|
+| `essences.md` (`54` → `63`), `src/ternary_model.rs`, `src/beehive_router.rs`, `src/main.rs` (`dyad weights`) | `dyad-mapping` (`aarch64` host + Android) | built — `63` Essences (`49` elders + `1` ultra-core + `13` living), `dyad_beehive_63_weights.dw64` (`140,680 B`, `263,919` base synapses / `264,504` after live Mátyás steer, `138` epochs), `132`-record bare-metal `.bin`/`.S`/ORPO corpus |
+| `ondevice-sota/` (`agy-sota-edge v0.8.0`), `ultrawire-go/` (`:9120`), `AGY-arm64-v8a.apk` (`v0.8.0` / `versionCode=800`) | `darwin/arm64` live (`:9122` / `:9120`) + `arm64-v8a` APK staged | built & verified — live token `logit_bias` (`/v1/weights/steer`), Go `/v1/weights/program` & `/v1/weights/status` (`7/7` `-race` pass), `16 KB`-aligned v3-signed APK |
+| `session-017.md`, `session-017-summary.md`, `tanacs/*`, `README.md`, `AGENTS.md`, `gospel.md`, `ultra-wire.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `17` sessions, `63` essences, `{<3,<3,<3}+1}` |
+
+## sync — 2026-11-28 07:41:00 UTC · `DyadSovereign v0.2.0` + public `peterlodri-sec/dyad-zero-to-hero` (`DIP-2026`) & `session-018` Q&A
+
+| artifact | target / repo | status |
+|---|---|---|
+| `src/DyadParser.jl`, `src/Showcases.jl`, `test/runtests.jl` (`DyadSovereign v0.2.0`) | `workspace/julia/DyadSovereign` | tested — `62/62` `Pkg.test()` pass (`Aqua QA`, open `.dyad` parser, `DIP-2026` lint, Rust Q16.16 codegen, 5 new `MTK` twins) |
+| Zero-to-Hero (`curriculum/00..06`, `showcases/01..06`, `proposals/DYAD_LANGUAGE_IMPROVEMENT_PROPOSAL.md`) | `peterlodri-sec/dyad-zero-to-hero` (`public`, commit `92dc89b`) | published — `44/44` `Pkg.test()` pass + curriculum/cardiovagal smoke runs |
+| `dyad-language-proposal.md`, `session-018.md`, `session-018-summary.md`, `README.md`, `AGENTS.md`, `dyad-foundations.md`, `gospel.md` | `dyad-mapping` | aligned — `18` sessions, `63` essences, `142` repos |
+
+## sync — 2026-11-28 14:46:00 UTC · `DyadCommunityRegistry#1`, `DyadIssues #55–#58` & native `UltraDreamState v2.0` (`v0.8.1`)
+
+| artifact | target / repo | status |
+|---|---|---|
+| `Project.toml` `[extras]` cleanup + `DyadCommunityRegistry` entry | `peterlodri-sec/dyad-zero-to-hero` (`1b58378`) & `DyadLang/DyadCommunityRegistry#1` | opened PR — `44/44` `Pkg.test()`, local `RegistryInstance` verified, tree SHA `433e328d7bfbf4f6c28a0bc168385b03583bf668` |
+| 4 focused technical issues (`DIP-001`, `DIP-002`, `DIP-003+008`, `DIP-005+006+007`) | `DyadLang/DyadIssues` | live — `#55`, `#56`, `#57`, `#58` |
+| `src/ultra_dream.rs`, `src/research_unifier.rs`, `src/main.rs` (`dyad dream`), `ultrawire-go/` (`/v1/dream/*`, idle watcher) | `dyad-mapping v0.8.1` (`:9120`) | verified — `37/37` Rust tests, `0` clippy warnings, Go `-race` pass, `epoch=2` compaction over `19,510` overnight `.jsonl` lines (`phoenix_seal=0x49fe0051a8ced32a`) |
+| `session-019.md`, `session-019-summary.md`, `README.md`, `AGENTS.md`, `gospel.md`, `ultra-wire.md`, `dyad-language-proposal.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `19` sessions, `63` essences, `142` repos |
+
+## sync — 2026-11-29 00:30:00 UTC · `8b-is` constellation compression (`v0.9.0`), `ayeOS v0.4.0` sanctuary & `g8t.is`
+
+| artifact | target / repo | status |
+|---|---|---|
+| `src/constellation_compress.rs` (`dyad compress`, `DYADCNS9`, `DYADCAP1`), `src/training_corpus.rs` (`24` systems pairs + PII scrub), `src/book.rs` | `dyad-mapping v0.9.0` (`8b-is` + `peterlodri-sec`) | compiled & verified (`#![deny(clippy::float_arithmetic)]`, `0` clippy warnings) |
+| `ayeos v0.4.0` (`6a0583f`), `ayeos-rpi v0.4.0` (`f23d3ae`), `ayefire-stress v2.2.0` (`5601d09`, private), Pi Sanctuary (`172.16.47.47`) + `wss://ayeos.com/ws/pool` | `8b-is` constellation & LAN sanctuary | live — `59/59` `ayeos` + `22/22` `ayefire-stress` pass, `g8t.is` `2,200+` capsules |
+| `constellation-8b-is.md`, `session-020.md`, `session-020-summary.md`, `README.md`, `gospel.md`, `corpus.md`, `AGENTS.md`, `.gitignore`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `20` sessions, `63` essences, `148` repos |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "patterns_total": 16,
-  "findings_total": 52,
-  "sessions": 2,
-  "surfaces": 10,
-  "essences": 6,
-  "repos": 141,
-  "last_session": "2026-07-14",
-  "last_data_at_ms": 1784015200000,
-  "poll_count": 23,
+  "version": "0.9.0",
+  "patterns_total": 44,
+  "findings_total": 118,
+  "sessions": 20,
+  "surfaces": 18,
+  "essences": 63,
+  "repos": 148,
+  "last_session": "2026-11-28",
+  "last_data_at_ms": 1795912200000,
+  "poll_count": 38,
   "interval_ms": 300000
 }

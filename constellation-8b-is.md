@@ -1,0 +1,88 @@
+# constellation 8b-is — compressed sovereign map and capsule covenant
+
+one fold. zero floats. everything anchored.
+
+`constellation-8b-is.md` compresses the active `8b-is` repositories, `peterlodri-sec` mirrors, `g8t.is` verified scalar capsules, LAN hardware sanctuary, and the `DYADCAP1` 3-pillar Gemini extract readiness contract into a single canonical shape wired through [`src/constellation_compress.rs`](src/constellation_compress.rs) (`dyad compress`, writing `training-corpus/dyad_constellation_8bis.dc64`).
+
+---
+
+## the 5-tier sovereign value covenant
+
+enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_leaks)`:
+
+| tier | priority | non-negotiable invariant |
+|------|----------|--------------------------|
+| `1` | privacy & sanctuary | Flyxion Definition 1 PII redaction, zero external leakage, `0o600` local sockets, Encrypt-then-MAC + replay guards |
+| `2` | own hardware + local ternary rl | consumer M1, Pi 4/5, Android `arm64-v8a`, ESP32; `#![deny(clippy::float_arithmetic)]`; `1.58b -> 64b(fpqTernary)` |
+| `3` | open research | reproducible `g8t.is` capsules, Julia `DyadSovereign` twins, `DIP-2026` (`DyadIssues #55..#58`, `DyadCommunityRegistry#1`) |
+| `4` | science + spirituality | `63` Essences (`9 x 7` honeycomb), `UltraDreamState v2.0` (`108`-cycle puja compaction), Refuge Trit `0` boundary |
+| `5` | sustainable commercialization | sovereign gov/enterprise breach resilience, `NIST 800-53` / `SOC 2` / `ISO 27001` / `ISO 42001` audits (`ayeos-gov-audit`), never violating tiers 1..4 |
+
+---
+
+## the 8b-is constellation
+
+| repo | primary org | mirror | visibility | role |
+|------|-------------|--------|------------|------|
+| `dyad-mapping` | `8b-is` | `peterlodri-sec/dyad-mapping` | public | diary, 63-voice GAIA-3 beehive, `UltraDreamState v2.0`, `DYADCNS9` compressor (`v0.9.0`) |
+| `kompress-ultra` | `peterlodri-sec` | `8b-is/kompress-ultra` | public | core mesh/brain runtime, memnet & zero-float compression |
+| `ayeos` | `8b-is` | `peterlodri-sec/ayeos` | public | `v0.4.0` sovereign zero-float OS, ProxyDHCP Pi netboot, WavePool, gov/enterprise assurance |
+| `ayeos-rpi` | `8b-is` | `peterlodri-sec/ayeos-rpi` | public | `v0.4.0` clean-room Pi bare-metal `kernel8` + 32-bit PL011 UART + WXN MMU + `ayeorb-worker` |
+| `ayefire-stress` | `8b-is` | `peterlodri-sec/ayefire-stress` | private | `v2.2.0` bare-metal packet/RFC2544 stress & defense verification (`22/22` release tests) |
+| `aristotele` | `8b-is` | `peterlodri-sec/aristotele` | public | ternary `1.58b` TQ1 & clamp7 Q16 verification kernels |
+| `omnispherepop` | `8b-is` | `peterlodri-sec/omnispherepop` | public | FWHT8 butterfly & DWMIP trit projection geometric kernels |
+| `OmniLLL-Liberate-Literate-Love` | `8b-is` | `peterlodri-sec/OmniLLL-Liberate-Literate-Love` | public | Tequila BitLinear Q15 ternary & Life Long Learning gate |
+| `kolibry` | `8b-is` | `peterlodri-sec/kolibry` | public | SRAM-budgeted tiered MoE gate (Q16) |
+| `MLX-QUANT` | `8b-is` | `peterlodri-sec/MLX-QUANT` | public | Apple Silicon local-first quantized & ternary runtime |
+| `smart-vault` | `8b-is` | `peterlodri-sec/smart-vault` | public | RRF BM25+vector fusion (Q16) & Obsidian vault index |
+| `llm-belie-fs` | `8b-is` | `peterlodri-sec/llm-belie-fs` | public | balanced-ternary belief consensus filesystem |
+| `nuresh` | `8b-is` | `peterlodri-sec/nuresh` | public | SWAR newline scanning & shell infrastructure |
+| `FLUG-OS` | `8b-is` | `peterlodri-sec/FLUG-OS` | public | ESP32-S3 AMOLED & WROOM32 netwatch / FNV32 scanner |
+| `wigle-triad` | `8b-is` | `peterlodri-sec/wigle-triad` | public | RF/Wi-Fi situational awareness & triadic logging |
+| `dyad-zero-to-hero` | `peterlodri-sec` | `DyadLang/DyadCommunityRegistry#1` | public | 7-lesson Julia Dyad curriculum, 6 showcases & `DIP-001..008` |
+| `gemini-diary` | `8b-is` | `peterlodri-sec/gemini-diary` | public | sovereign field diary (`FieldEntry` + `FunctionCapsule` C64 budgets) |
+
+---
+
+## the lan hardware & live pool sanctuary
+
+| node | hardware | address | live role |
+|------|----------|---------|-----------|
+| `m1-max-64gb` | Apple M1 Max (`64 GB`, macOS arm64) | `MacBookPro` (`172.16.47.126`) | Riva + MemPalace (`:56708`) + Smart-Tree (`:28428`) + `ultrawire` (`:9120`) + M1 loop |
+| `ayefire-gw` | AyeFire Bare-Metal Router | `172.16.47.67` | `AYETLM01` hardware telemetry + LAN firewall gateway |
+| `rpi-sanctuary-47` | Raspberry Pi 5 Model B Rev 1.0 (`BCM2712`, `8 GB`) | `172.16.47.47` (`eth0`) | AyeOS `v0.4.0` Sanctuary + `ayeorb-worker` (`:18815`) + Pi 4 ProxyDHCP (`:4011`/`:67`), RFC 2347 TFTP (`:69`), HTTP (`:8432`) |
+| `sm-s928u1` | Samsung Galaxy S24 Ultra (`Snapdragon 8 Gen 3`) | `adb reverse -> 127.0.0.1:9121` | pure-Rust `NativeActivity` HUD (`v0.8.0`) + Phonon/Piper `AAudio` + `Qwen2.5-1.5B` + `Whisper-small` |
+| `esp32-s3-amoled` | ESP32-S3-Touch-AMOLED-1.8 (`FLUG-OS`) | `/dev/cu.usbmodem21401` | on-device network monitor, protocol watcher & tiny audio sentinel |
+| `ayeos-wavepool` | WavePool Buoy (`Kelp-02` / `Cove-03`) | `wss://ayeos.com/ws/pool` | live `16 kHz` G.711 mu-law (`0x01`) hot-tub voice & splash presence |
+
+---
+
+## g8t.is zero-float scalar anchors
+
+| capsule | domain | capsule id | signature |
+|---------|--------|------------|-----------|
+| `aristotele_maple_tq1_dot_i32` | `aristotele` | `df2239d37931f33ae8dfb56871a738e9` | `(u8,i32,i32,i32,i32,i32)->i32` |
+| `aristotele_swiglu_clamp7_q16` | `aristotele` | `219950acd33ac956c682021d2f82e771` | `(i64,i64)->i64` |
+| `ospop_fwht8_butterfly_i64` | `omnispherepop` | `37e4963a6ea72ac6a5ea88f4cc151008` | `(i64,i64,i64,i64)->i64` |
+| `ospop_dwmip_trit_project_q15` | `omnispherepop` | `23496ddf794a71c79e9701b0b436d637` | `(i64,i64,i64)->i64` |
+| `omnilll_tequila_bitlinear_q15` | `omnilll` | `905cb19f3a9057ae9e9fb972c969e0d7` | `(i64,i64,i64)->i64` |
+| `smart_vault_rrf_fuse_q16` | `smart-vault` | `e00239151c1d0dab4f7eb2901798206e` | `(u32,u32)->u32` |
+| `nuresh_swar_newline_count_u64` | `nuresh` | `5fca7370b6054819d44b8793a8402489` | `(u64)->u32` |
+| `flugos_netwatch_ie_fnv32` | `flugos` | `48ba245fe334545ee51c7805b8256d72` | `(u64)->u32` |
+| `believes_trit_consensus_u64` | `llm-belie-fs` | `bd6dc110b20218308b66661abf58530f` | `(u64,u64)->i32` |
+| `kolibry_tiered_moe_gate_q16` | `kolibry` | `fd31c7c01fa73078e905a23101685d5b` | `(i64,i64,u32)->i64` |
+| `dyad_q16_ties_even_shift` | `dyad` | `52eaaf5f46a1c3e7e249369c227dcd82` | `(i64)->i64` |
+| `ayeos_g8t_snap_v2_seal` | `ayeos` | `ba6de339368b1ff85e45c34f891a74f0` | `(i64,i64)->u64` |
+| `dyad_covenant_rank_gate` | `dyad-mapping` | `f599c727c277d15b476dbe938485565c` | `(u64,u64)->i64` |
+| `dyad_rne_shr16_i64` | `dyad-mapping` | `522073ce555901514d63528c8bca1fe6` | `(i64)->i64` |
+| `dyad_solar_surplus_i64` | `dyad-mapping` | `20f7e42e359477271e8bf5c4456d834e` | `(i64,i64,i64,i64)->i64` |
+
+---
+
+## `DYADCAP1` readiness for `peter.lodri@gmail.com` gemini extract
+
+before ingesting the `peter.lodri@gmail.com` Gemini Takeout archive (`69f6da39-d4b8-4fa2-a652-6cb180c3fb33`), `dyad-mapping v0.9.0` provides native zero-float gates in [`src/constellation_compress.rs`](src/constellation_compress.rs) matching `training-pipeline/scripts/build_takeout_dyad_diary_finetune.py`:
+
+1. `scrub_flyxion_pii` enforces Flyxion Definition 1 (preserving sovereign handles and redacting third-party emails to `<REDACTED_EMAIL>`).
+2. `classify_trit_int` assigns deterministic `{-1, 0, +1}` balanced-ternary states.
+3. `pack_dyadcap1_preview` packs each record into a 64-byte `DYADCAP1` capsule sealed by `FpqTernary64` and `fold_b3_seal_asm`, ready to emit `dyad-mapping` diary chapters, `8b-is/gemini-diary` `FieldEntry` / `FunctionCapsule` Rust structs, `g8t.is` capsules, and clean SFT/ORPO dataset shards after interactive Q&A confirmation.

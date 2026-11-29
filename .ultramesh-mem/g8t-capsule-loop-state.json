@@ -1,0 +1,125 @@
+{
+  "cycles": 8,
+  "hub_stats": {
+    "capsules": 2203,
+    "eq_classes": 92
+  },
+  "last_salient_synced": 1,
+  "last_wa_at": 1795912206,
+  "mempalace": {
+    "db_exists": true,
+    "room_counts": {
+      "dyad_mapping": 399,
+      "foken": 6984,
+      "kompress_ultra": 4878,
+      "memnet": 13653,
+      "omnispherepop": 4850,
+      "smart_tree": 50679,
+      "ultra_graph": 3897,
+      "wigle_triad": 1282
+    }
+  },
+  "repo_heads": {
+    "aristotele": "b785506",
+    "dyad-zero-to-hero": "fb36680",
+    "flug-os": "109c29d",
+    "kolibry": "b12b122",
+    "llm-belie-fs": "3d2df92",
+    "mlx-quant": "296d6869",
+    "nuresh": "8a2f76d",
+    "omnilll": "ec20409",
+    "omnispherepop": "f81ed92",
+    "smart-vault": "c8fc39e",
+    "wigle-triad": "2881588"
+  },
+  "started_at": 1795904004,
+  "submitted": {
+    "aristotele_maple_tq1_dot_i32": {
+      "cycles_per_op": "1/1",
+      "domain": "aristotele",
+      "fkn": 500,
+      "id": "df2239d37931f33ae8dfb56871a738e9",
+      "submitted_at": 1795904681
+    },
+    "aristotele_swiglu_clamp7_q16": {
+      "cycles_per_op": "1/1",
+      "domain": "aristotele",
+      "fkn": 500,
+      "id": "219950acd33ac956c682021d2f82e771",
+      "submitted_at": 1795904690
+    },
+    "believes_trit_consensus_u64": {
+      "cycles_per_op": "1/1",
+      "domain": "llm-belie-fs",
+      "fkn": 500,
+      "id": "bd6dc110b20218308b66661abf58530f",
+      "submitted_at": 1795904721
+    },
+    "dyad_q16_ties_even_shift": {
+      "cycles_per_op": "1891733/400000",
+      "domain": "dyad",
+      "fkn": 500,
+      "id": "52eaaf5f46a1c3e7e249369c227dcd82",
+      "submitted_at": 1795904898
+    },
+    "flugos_netwatch_ie_fnv32": {
+      "cycles_per_op": "1/1",
+      "domain": "flugos",
+      "fkn": 500,
+      "id": "48ba245fe334545ee51c7805b8256d72",
+      "submitted_at": 1795904718
+    },
+    "kolibry_tiered_moe_gate_q16": {
+      "cycles_per_op": "1/1",
+      "domain": "kolibry",
+      "fkn": 500,
+      "id": "fd31c7c01fa73078e905a23101685d5b",
+      "submitted_at": 1795904734
+    },
+    "line_number_width": {
+      "cycles_per_op": "1135551/40000",
+      "domain": "smart-tree",
+      "fkn": 500,
+      "id": "71924100ee35807b298a527c4cdf3d0f",
+      "submitted_at": 1795904128
+    },
+    "nuresh_swar_newline_count_u64": {
+      "cycles_per_op": "1/1",
+      "domain": "nuresh",
+      "fkn": 500,
+      "id": "5fca7370b6054819d44b8793a8402489",
+      "submitted_at": 1795904715
+    },
+    "omnilll_tequila_bitlinear_q15": {
+      "cycles_per_op": "1/1",
+      "domain": "omnilll",
+      "fkn": 500,
+      "id": "905cb19f3a9057ae9e9fb972c969e0d7",
+      "submitted_at": 1795904704
+    },
+    "ospop_dwmip_trit_project_q15": {
+      "cycles_per_op": "1/1",
+      "domain": "omnispherepop",
+      "fkn": 500,
+      "id": "23496ddf794a71c79e9701b0b436d637",
+      "submitted_at": 1795904702
+    },
+    "ospop_fwht8_butterfly_i64": {
+      "cycles_per_op": "1/1",
+      "domain": "omnispherepop",
+      "fkn": 500,
+      "id": "37e4963a6ea72ac6a5ea88f4cc151008",
+      "submitted_at": 1795904694
+    },
+    "smart_vault_rrf_fuse_q16": {
+      "cycles_per_op": "1/1",
+      "domain": "smart-vault",
+      "fkn": 500,
+      "id": "e00239151c1d0dab4f7eb2901798206e",
+      "submitted_at": 1795904707
+    }
+  },
+  "total_fkn_minted": 6000,
+  "updated_at": 1795912214,
+  "wa_sent_count": 4
+}

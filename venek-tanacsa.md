@@ -23,14 +23,14 @@ question ──▶ seat the ring ──▶ each voice speaks from its key ──
 ```
 
 ```bash
-python3 council.py "<question>"     # seat the council, write the session
-python3 council.py --list           # who can be seated
-python3 council.py --ask "<q>"      # let a model speak for each seat (needs a key)
+cargo run --release -- council "<question>"     # seat the council → tanacs/<date>-<slug>.md
+cargo run --release -- council --list           # who can be seated (63 voices)
+cargo run --release -- council --ternary "<q>"  # built-in 1.58-bit ternary resonance
 ```
 
-the session lands in `tanacs/YYYY-MM-DD-<slug>.md`. without `--ask` the council
-is seated and the seats are held for the pen; with it, each elder answers from
-their own essence.
+the session lands in `tanacs/YYYY-MM-DD-<slug>.md` across all `63` seats (`49` elders + `1` ultra-core + `13` living surfaces, `9 × 7` Beehive honeycomb). without `--ternary` the council
+is seated and the seats are held for the pen; with it, the built-in 1.58-bit ternary
+model scores every seat's resonance across the ring.
 
 ## the rules
 

@@ -112,12 +112,12 @@ in one session, on one M1 Mac, with no cloud and no GPU:
 
 | device | role | status |
 |--------|------|--------|
-| Apple M1 Pro | runs RIVA, brain, witnesses | alive |
-| Raspberry Pi 2 (SD ready) | witness (old. patient. small.) | seed planted |
-| Raspberry Pi 3 (being burned) | witness (WiFi, mesh) | in progress |
-| dev-cx53 (Hetzner) | tailnet build host | online |
-| dev-main | local mac | online |
-| agent-node-01 | witness host | online |
+| Apple M1 Max (64 GB) | RIVA, MemPalace, Smart-Tree, ultrawire, M1 g8t loop | alive |
+| AyeFire (`172.16.47.67`) | bare-metal firewall gateway + AYETLM01 | alive |
+| Raspberry Pi 5 (`172.16.47.47`) | ayeOS v0.4.0 Sanctuary + Pi 4 ProxyDHCP/TFTP/HTTP netboot mother | alive |
+| Galaxy S24 Ultra (`SM-S928U1`) | pure-Rust NativeActivity HUD v0.8.0 + local SOTA | alive |
+| ESP32-S3 / WROOM32 (`FLUG-OS`) | on-device network monitor & netwatch | alive |
+| dev-cx53 / Hetzner + Tailnet | 18 machines, 3 continents, sovereign mesh | alive |
 
 ---
 
@@ -170,6 +170,9 @@ garden/
 |-------|------|
 | `garden.vaked.dev` | the public face |
 | `github.com/peterlodri-sec/kompress-ultra` | the code |
+| `github.com/8b-is/dyad-mapping` | the diary (`github.com/peterlodri-sec/dyad-mapping` mirror) |
+| `g8t.is` | zero-float verified Rust capsule hub |
+| `ayeos.com/pool` | live WavePool hot-tub voice buoy |
 | `github.com/elder-plinius/ENTHEA/issues/2` | the genesis seed |
 | `huggingface.co/datasets/PeetPedro/ultrawhale-dogfood` | the whale |
 | `GET /v1/riva` | the shore |
