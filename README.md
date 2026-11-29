@@ -50,6 +50,7 @@ cargo run --release -- clock --live-sky         # Three-Clock Δ² (cntvct/PHX +
 cargo run --release -- smol                     # Smol Training Playbook (WSD, APO-zero 10x LR, GRPO, TP seeds) + /agents.md
 cargo run --release -- foken --agents-md        # FOKEN x ZENO x VAKED 54-repo 8b-is unity + MemPalace/MEM8 FKN mint
 cargo run --release -- osc --json               # OSC-9000 FASM v128 WASM (659B, FP_OPS=0) + CSS SIMD + Gate-0x62 clock
+cargo run --release -- serve --listen 0.0.0.0:9120 # pure-Rust + ARM64 ASM + FASM :9120 multiplexer (or `ultrawire --probe`)
 cargo run --release -- sleep --live-sky         # Overnight UltraDreamState x PQRC01 + Night Sky Δ² + DYADCNS9 + Book
 cargo run --release -- m8a --epoch 1            # pack 64-byte .m8a MEMNET capsule + Steiner hub
 cargo run --release -- research --days 365      # Molloy-Reed κ + mem8 TOSS + Project ULTRA twin
@@ -88,7 +89,7 @@ the mapper, named.
 - [`cheet-api-ollama.md`](cheet-api-ollama.md) — `8b-is/cheet-api` (`:8888`) + local Ollama `qwen3.6:latest` (`:11434`) tool brain, `MEM|8` 30-day wave clock (`MEMORY_TIME_SCALE=3740000`), zero-purple `--custom-property` guard, `dyad cheet`, & `:9120/v1/cheet/*`.
 - [`pqtrn-triad-sky-clock.md`](pqtrn-triad-sky-clock.md) — `PQTRN` (`pqtrn.com`: `SPQT` Base-243, `Phoenix 2-Buddy`, `#Commit = #ValidWitness`, `16B` `ID1P`), `XID` cross-identity canary quarantine, escaped-quote JSON hardening, & Three-Clock Allan `Δ²` (Agent `cntvct`/`PHX` + Human `ID1P` + Observable Sky Stars & Overhead Flight Doppler).
 - [`smol-foken-unity.md`](smol-foken-unity.md) — `EVOLVE-UNITY-UNIFY (Fiona&Fauna)`: HF `/agents.md` (`AP123/IllusionDiffusion` `200` vs `401` fail-closed), 209p *Smol Training Playbook* (`WSD`, `RNoPE`+doc mask, `wd_embed=0`, TP-seed audit, `APO-zero`, `GRPO`), `54`-repo `8b-is` + `FOKEN`/`ZENO`/`VAKED`, & `MemPalace`/`MEM|8` -> `g8t.is` FKN harvest.
-- [`ultra-wire.md`](ultra-wire.md) — `ULTRA-WIRE` expansion: MemPalace (`v3.12.0`, `1.56M` drawers, `:56708`), Hermes Agent (`v0.23.4`, `:9119`), pure Go `:9120` multiplexer (`ultrawire-go/`), and the Android-only (`arm64-v8a`, Rust + ARM64 ASM + Go) `AGY` voice + live swarm graph + fine-tuning telemetry stack (`{<3,<3,<3}+1`).
+- [`ultra-wire.md`](ultra-wire.md) — `ULTRA-WIRE` expansion: MemPalace (`v3.12.0`, `1.56M` drawers, `:56708`), Hermes Agent (`v0.23.4`, `:9119`), pure zero-float Rust + ARM64 ASM + FASM `:9120` multiplexer ([`src/bin/ultrawire.rs`](src/bin/ultrawire.rs)), and the Android-only (`arm64-v8a`) `AGY` voice + live swarm graph stack (`{<3,<3,<3}+1`).
 - [`research-synthesis.md`](research-synthesis.md) — unified synthesis of the 7 latest PDFs (`Theoretical Foundations v2`, `UltraGraph`, `OmniLLL`, `FASM-TYCOON`, `M1 Qwen Guide`, `Project ULTRA`, `RustyNanoKVM`), `spherepop-kernel`, `juliahub-vaked-dev`, and `DyadSovereign.jl`.
 
 ## the weather
@@ -124,7 +125,8 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`session-025`](session-025.md) — `PQTRN` (`pqtrn.com`: `SPQT` Base-243, `Phoenix` Buddy, `#Commit = #ValidWitness`, `16B` `ID1P`), `XID` canary quarantine, escaped-quote JSON fix, `3` `g8t.is` scalar capsules, & Three-Clock Allan `Δ²` Sky + Doppler + Monologue Clock (`dyad pqtrn`/`clock`, `:9120/v1/clock/triad`, `v1.5.0`)
 - [`session-026`](session-026.md) — `EVOLVE-UNITY-UNIFY (Fiona&Fauna)`: HF `/agents.md` (`IllusionDiffusion` `200` vs `401` XID gate), 209p *Smol Training Playbook*, `54`-repo `8b-is` + `FOKEN` × `ZENO` × `VAKED` unity, & `6` new `1/1` `g8t.is` capsules (`2,234` / `399,700 FKN`, `v1.6.0`)
 - [`session-027`](session-027.md) — night watch & `400,500 FKN`: `UltraDreamState × PQTRN` (`#Commit = #ValidWitness`, `dyad sleep`), `#3` global `aarch64` (`2,236` caps / `221` eq classes / `400,500 FKN`), `viz.vaked.dev` sync, & `0.0%` idle CPU check (`v1.7.0`)
-- [`session-028`](session-028.md) — `sovereign-lens` (`v1.8.0`): zero-purple HTML/CSS containment + `120 Hz` WebGL2 polish across `viz.vaked.dev`/`m4nd4l0r4`/`ultrawire-go`, cross-browser MV3 extension (`Chrome` + `Safari` + `Qwave`), & `Qwave` Issue `#76` `reconcileContentScripts` integration
+- [`session-028`](session-028.md) — `sovereign-lens` + `OSC-9000` (`v1.8.0`): zero-purple HTML/CSS containment + `120 Hz` WebGL2 polish across `viz.vaked.dev`/`m4nd4l0r4`/[`web/viz_glass.html`](web/viz_glass.html), cross-browser MV3 extension (`Chrome` + `Safari` + `Qwave`), `659B` FASM `v128` `OSC-9000` + pure-CSS `--nand` graph clock, & `Qwave` Issue `#76` `reconcileContentScripts` integration
+- [`session-029`](session-029.md) — retiring `ultrawire-go` (`v1.9.0`): zero-float Rust + bare-metal ARM64 `UWARM64` (`148B` A64 code) + FASM `v128` WASM (`396B`) `:9120` multiplexer (`src/ultrawire_{codec,audio,hub}.rs`, `src/bin/ultrawire.rs`), zero-crate HTTP/1.1 + RFC 6455 WS, bitwise IEEE-754 integer WAV decode, & live `:9120` cutover
 - [`browser-lens/`](browser-lens/README.md) — unified MV3 Chrome, Safari (`is.8b.Sovereign-Lens`), & `Qwave` extension (`ID1P`, zero-purple reader, `PHX` 7-lens mirror, `MEM|8` distill)
 - [`smol-foken-unity.md`](smol-foken-unity.md) — `/agents.md` discovery, SmolLM3 `WSD`/`APO`/`GRPO` & `FOKEN` × `8b-is` 54-repo map
 - [`pqtrn-triad-sky-clock.md`](pqtrn-triad-sky-clock.md) — `dyad-mapping` improvement audit, `PQTRN` zero-float codec, `XID` boundary, & Three-Clock `Δ²` metrology
@@ -134,7 +136,7 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`constellation-8b-is.md`](constellation-8b-is.md) — compressed `8b-is` repo registry, hardware sanctuary, `g8t.is` anchors, & 5-tier covenant
 - [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) — `Omnispherepop`, Hugging Face `eightb` + `PeetPedro`, & `ayeOS` integration map
 - [`research-synthesis.md`](research-synthesis.md) — sovereign computation, `UltraGraph`, `Project ULTRA`, ORPO, & `Dyad` unified map
-- [`ultra-wire.md`](ultra-wire.md) — MemPalace, Hermes, Go multiplexer, & the Android-only `AGY` stack
+- [`ultra-wire.md`](ultra-wire.md) — MemPalace, Hermes, pure-Rust/ARM64-ASM/FASM `:9120` multiplexer, & the Android-only `AGY` stack
 - [`dyad-foundations.md`](dyad-foundations.md) — dyadic/triadic shift map, `DyadLang` review, & sovereign twin
 - [`ultra-omni-zeno.md`](ultra-omni-zeno.md) — the horizon where the arrow lands
 - [`science-of-the-mind.md`](science-of-the-mind.md) — Brett Shawn's reading of the mind

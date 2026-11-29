@@ -1,6 +1,6 @@
 //! ARM64 (`aarch64`) inline assembly and NEON SIMD kernels with safe scalar parity.
 
-/// Sovereign `ULTRA-OMNI-ZENO` seed basis used by both ARM64 `asm!` and Go `ultrawire`.
+/// Sovereign `ULTRA-OMNI-ZENO` seed basis used by ARM64 `asm!`, FASM kernels, and Rust `ultrawire`.
 pub const ZENO_BASIS: u64 = 0x5F74_5302_BDDB_B7DE;
 /// 64-bit mixing prime for byte-by-byte `{<3,<3,<3}+1` balanced-ternary seals.
 pub const FNV_PRIME: u64 = 0x0000_0100_0000_01B3;
@@ -561,6 +561,177 @@ pub fn mem8_step_row_neon(cur: &[i32], prev: &[i32], row: usize, dim: usize, out
     }
 }
 
+/// Bare-metal FASM-assembled AArch64 wire kernel bundle (`asm/ultrawire_arm64.bin`).
+pub const UW_BAREMETAL_ARM64_BIN: &[u8] = include_bytes!("../asm/ultrawire_arm64.bin");
+
+/// Validates the bare-metal AArch64 `UWARM64` binary container, ZENO trailer, `ret`
+/// terminators, and zero FP/SIMD-FP opcodes. Returns `(code_len_bytes, entry_offsets)`.
+pub fn verify_uw_baremetal_arm64_bin(bin: &[u8]) -> Result<(u32, [u32; 4]), &'static str> {
+    if bin.len() < 68 || &bin[0..8] != b"UWARM64\x01" {
+        return Err("invalid UWARM64 header");
+    }
+    let code_len = u32::from_le_bytes([bin[8], bin[9], bin[10], bin[11]]);
+    let entry_count = u32::from_le_bytes([bin[12], bin[13], bin[14], bin[15]]);
+    if entry_count != 4
+        || usize::try_from(code_len).ok() != Some(bin.len() - 64)
+        || !code_len.is_multiple_of(4)
+    {
+        return Err("invalid UWARM64 code length or entry count");
+    }
+    let basis = u64::from_le_bytes([
+        bin[56], bin[57], bin[58], bin[59], bin[60], bin[61], bin[62], bin[63],
+    ]);
+    if basis != ZENO_BASIS {
+        return Err("UWARM64 ZENO_BASIS mismatch");
+    }
+    let mut offsets = [0u32; 4];
+    for (idx, slot) in offsets.iter_mut().enumerate() {
+        let base = 16 + idx * 4;
+        let off = u32::from_le_bytes([bin[base], bin[base + 1], bin[base + 2], bin[base + 3]]);
+        if off < 64 || (off as usize) >= bin.len() || !off.is_multiple_of(4) {
+            return Err("UWARM64 entry offset out of bounds or unaligned");
+        }
+        *slot = off;
+    }
+    for (idx, off) in offsets.iter().enumerate() {
+        let end_off = if idx + 1 < offsets.len() {
+            offsets[idx + 1] as usize
+        } else {
+            bin.len()
+        };
+        if end_off <= (*off as usize) + 4 {
+            return Err("UWARM64 kernel empty");
+        }
+        let ret_word = u32::from_le_bytes([
+            bin[end_off - 4],
+            bin[end_off - 3],
+            bin[end_off - 2],
+            bin[end_off - 1],
+        ]);
+        if ret_word != 0xD65F_03C0 {
+            return Err("UWARM64 kernel missing A64 ret terminator");
+        }
+    }
+    for chunk in bin[64..].as_chunks::<4>().0 {
+        let word = u32::from_le_bytes(*chunk);
+        if (word & 0x0E00_0000) == 0x0E00_0000 {
+            return Err("UWARM64 illegal SIMD/FP opcode detected");
+        }
+    }
+    Ok((code_len, offsets))
+}
+
+/// Scalar RFC 6455 WebSocket 4-byte XOR masking/unmasking.
+#[inline]
+pub fn ws_xor_mask_scalar(payload: &mut [u8], mask_key: [u8; 4]) {
+    for (i, byte) in payload.iter_mut().enumerate() {
+        *byte ^= mask_key[i & 3];
+    }
+}
+
+/// ARM64 inline `asm!` RFC 6455 XOR unmasking (`ldrb`/`and`/`eor`/`strb`/`ror`) matching
+/// `uw_ws_xor_mask_a64` in `asm/ultrawire_arm64.fasm`.
+#[inline]
+pub fn ws_xor_mask_asm(payload: &mut [u8], mask_key: [u8; 4]) {
+    #[cfg(target_arch = "aarch64")]
+    {
+        if payload.is_empty() {
+            return;
+        }
+        let ptr = payload.as_mut_ptr();
+        let len = payload.len();
+        let mask_u32 = u32::from_le_bytes(mask_key);
+        // SAFETY: `ptr` is valid for `len` mutable bytes inside `payload`.
+        unsafe {
+            core::arch::asm!(
+                "cbz {len}, 2f",
+                "1:",
+                "ldrb {cur:w}, [{ptr}]",
+                "and {kb:w}, {mask:w}, #0xff",
+                "eor {cur:w}, {cur:w}, {kb:w}",
+                "strb {cur:w}, [{ptr}], #1",
+                "ror {mask:w}, {mask:w}, #8",
+                "subs {len}, {len}, #1",
+                "b.ne 1b",
+                "2:",
+                ptr = inout(reg) ptr => _,
+                len = inout(reg) len => _,
+                mask = inout(reg) mask_u32 => _,
+                cur = out(reg) _,
+                kb = out(reg) _,
+                options(nostack)
+            );
+        }
+    }
+    #[cfg(not(target_arch = "aarch64"))]
+    {
+        ws_xor_mask_scalar(payload, mask_key);
+    }
+}
+
+/// Scalar integer PCM16 (`s16le`) statistics `(samples, mean_abs, peak)`.
+#[inline]
+pub fn pcm16_abs_peak_scalar(pcm_le: &[u8]) -> (usize, i64, i32) {
+    let samples = pcm_le.len() / 2;
+    if samples == 0 {
+        return (0, 0, 0);
+    }
+    let mut sum_abs = 0i64;
+    let mut peak = 0i32;
+    for chunk in pcm_le[..samples * 2].as_chunks::<2>().0 {
+        let s = i16::from_le_bytes(*chunk);
+        let mag = i32::from(s).abs();
+        if mag > peak {
+            peak = mag;
+        }
+        sum_abs += i64::from(mag);
+    }
+    (samples, sum_abs / (samples as i64), peak)
+}
+
+/// ARM64 inline `asm!` (`ldrsh`/`cmp`/`cneg`/`csel`/`add`) single-pass PCM16 `(samples, mean_abs, peak)`.
+#[inline]
+pub fn pcm16_abs_peak_asm(pcm_le: &[u8]) -> (usize, i64, i32) {
+    let samples = pcm_le.len() / 2;
+    if samples == 0 {
+        return (0, 0, 0);
+    }
+    #[cfg(target_arch = "aarch64")]
+    {
+        let ptr = pcm_le.as_ptr();
+        let cnt = samples;
+        let sum_abs: i64;
+        let peak: i64;
+        // SAFETY: `ptr` reads `samples` initialized 16-bit elements (`samples * 2 <= pcm_le.len()`).
+        unsafe {
+            core::arch::asm!(
+                "mov {sum}, #0",
+                "mov {pk}, #0",
+                "1:",
+                "ldrsh {val}, [{ptr}], #2",
+                "cmp {val}, #0",
+                "cneg {val}, {val}, mi",
+                "cmp {val}, {pk}",
+                "csel {pk}, {val}, {pk}, gt",
+                "add {sum}, {sum}, {val}",
+                "subs {cnt}, {cnt}, #1",
+                "b.ne 1b",
+                ptr = inout(reg) ptr => _,
+                cnt = inout(reg) cnt => _,
+                sum = out(reg) sum_abs,
+                pk = out(reg) peak,
+                val = out(reg) _,
+                options(pure, readonly, nostack)
+            );
+        }
+        (samples, sum_abs / (samples as i64), peak as i32)
+    }
+    #[cfg(not(target_arch = "aarch64"))]
+    {
+        pcm16_abs_peak_scalar(pcm_le)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -722,5 +893,40 @@ mod tests {
         rec[32..40].copy_from_slice(&good_fpq.to_le_bytes());
         let (cnt, dot) = scan_baremetal_fpq64_records_asm(&rec).unwrap();
         assert_eq!((cnt, dot), (1, 6));
+    }
+
+    #[test]
+    fn uwarm64_baremetal_bin_and_wire_asm_match_scalar() {
+        let (code_len, offsets) = verify_uw_baremetal_arm64_bin(UW_BAREMETAL_ARM64_BIN).unwrap();
+        assert_eq!(code_len, 148);
+        assert_eq!(offsets[0], 64);
+
+        let mut seed = ZENO_BASIS ^ 0x5749_5245;
+        for step in 0..1000usize {
+            let len = step % 77;
+            let key = (splitmix(&mut seed) as u32).to_le_bytes();
+            let mut a = vec![0u8; len];
+            for slot in &mut a {
+                *slot = (splitmix(&mut seed) & 0xFF) as u8;
+            }
+            let mut b = a.clone();
+            ws_xor_mask_asm(&mut a, key);
+            ws_xor_mask_scalar(&mut b, key);
+            assert_eq!(a, b);
+            ws_xor_mask_asm(&mut a, key);
+            ws_xor_mask_scalar(&mut b, key);
+            assert_eq!(a, b);
+
+            let pcm_len = ((step % 41) * 2) + (step & 1);
+            let mut pcm = vec![0u8; pcm_len];
+            for slot in &mut pcm {
+                *slot = (splitmix(&mut seed) & 0xFF) as u8;
+            }
+            assert_eq!(pcm16_abs_peak_asm(&pcm), pcm16_abs_peak_scalar(&pcm));
+        }
+
+        let ext = [0x00u8, 0x80, 0xFF, 0x7F, 0x00, 0x00];
+        assert_eq!(pcm16_abs_peak_asm(&ext), pcm16_abs_peak_scalar(&ext));
+        assert_eq!(pcm16_abs_peak_asm(&ext), (3, 21845, 32768));
     }
 }

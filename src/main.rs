@@ -70,6 +70,7 @@ use dyad_mapping::ultra_dream::{
 use dyad_mapping::ultra_wire::{
     format_aaak_wire_frame, pack_beehive_envelope, probe_hermes, probe_mempalace, LOVE_SEAL,
 };
+use dyad_mapping::ultrawire_hub::{RunningServer, UltrawireConfig, UltrawireHub};
 
 const TODAY: &str = "2026-11-28";
 
@@ -113,7 +114,8 @@ fn print_help() {
            dyad smol [--json]\n\
            dyad foken [--agents-md] [--json]\n\
            dyad osc [--mala 0..107] [--gain N] [--trig N] [--live-sky] [--css] [--json]\n\
-           dyad sleep [--cycles 108] [--live-sky] [--json]\n\
+           dyad serve [--listen 0.0.0.0:9120]\n\
+           dyad sleep [--cycles 108] [--live-sky] [--json]\n\\
            dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
            dyad bench",
@@ -465,7 +467,7 @@ fn run_m8a(args: &[String]) -> Result<(), String> {
 fn run_wire(args: &[String]) {
     let hermes = probe_hermes();
     let mp = probe_mempalace();
-    let mut note = "MemPalace+Hermes+ultrawire.go+ANDROID_AGY:{<3,<3,<3}+1";
+    let mut note = "MemPalace+Hermes+ultrawire.rs+ANDROID_AGY:{<3,<3,<3}+1";
     let mut i = 0usize;
     while i < args.len() {
         if args[i] == "--aaak" && i + 1 < args.len() {
@@ -1959,6 +1961,30 @@ fn run_osc(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_serve(args: &[String]) -> Result<(), String> {
+    let mut cfg = UltrawireConfig::default();
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--listen" => {
+                i += 1;
+                cfg.listen_addr = args
+                    .get(i)
+                    .ok_or("--listen requires an address")?
+                    .to_string();
+            }
+            other => return Err(format!("unknown serve flag: {other}")),
+        }
+        i += 1;
+    }
+    let listen = cfg.listen_addr.clone();
+    let hub = UltrawireHub::new(cfg);
+    let srv = RunningServer::bind_and_spawn(hub, &listen)?;
+    println!("dyad serve (rust+arm64-asm+fasm) listening on {} ({LOVE_SEAL})", srv.addr);
+    srv.wait();
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1994,6 +2020,7 @@ fn main() -> ExitCode {
         "smol" | "playbook" => run_smol(&args[2..]),
         "foken" | "unify" => run_foken(&args[2..]),
         "osc" | "osc9000" => run_osc(&args[2..]),
+        "serve" | "ultrawire" => run_serve(&args[2..]),
         "sleep" => run_sleep(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),

@@ -26,3 +26,6 @@ pub mod tokenlab_bridge;
 pub mod training_corpus;
 pub mod ultra_dream;
 pub mod ultra_wire;
+pub mod ultrawire_audio;
+pub mod ultrawire_codec;
+pub mod ultrawire_hub;

@@ -111,7 +111,7 @@ impl AgySwarmGraph {
             ("RIVA_UNIT_B", "hot explorer 1/4", AgyNodeRing::CenterAgy, 9, 690),
             ("MEMPALACE_56708", "1.56M drawers + KG + RFC003", AgyNodeRing::OuterFanOut, 1, 740),
             ("EIGHTB_AGY_FANOUT", "lan dag scheduler", AgyNodeRing::OuterFanOut, 2, 620),
-            ("ULTRAWIRE_GO_9120", "golang multiplexer :9120", AgyNodeRing::OuterFanOut, 4, 710),
+            ("ULTRAWIRE_ASM_9120", "rust+arm64-asm+fasm :9120", AgyNodeRing::OuterFanOut, 4, 710),
             ("KOKORO_TINY_TTS", "male 24khz tts engine", AgyNodeRing::OuterFanOut, 5, 660),
             ("LIQUID_RUST_ASR", "lfm2.5-audio opus mic", AgyNodeRing::OuterFanOut, 7, 650),
             ("NANOKVM_NODE_01", "lan nanokvm arm64 wave", AgyNodeRing::OuterFanOut, 8, 590),

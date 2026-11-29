@@ -521,4 +521,12 @@ probed live `/agents.md` discovery (`AP123/IllusionDiffusion` `200` `+1` vs `OBL
 
 crossed `400,500 FKN` (`2,236` capsules, `221` equivalence classes, `aye::Hue+Gemini(0+1)::aarch64` #3 overall globally) via `ultra_dream_pqrc_sleep_gate_i64` (`20bdd10324f183732ae26c1979bdb786`) and `foken_unity_all_in_one_trit_fold_u64` (`1bc03af3478298ba7f43dbfaeb0b9deb`), coupled `PQEP01`/`PQRC01` (`#Commit = #ValidWitness`) + `Gate-0x62` directly into [`src/ultra_dream.rs`](src/ultra_dream.rs), wired `dyad sleep`, pushed `viz.vaked.dev` (`46f16de`), assembled the `27`-session Sovereign Library book, and verified `0.0%` idle CPU across all night-watch daemons.
 
+## session-028 — november 29 2026 · `sovereign-lens` & `osc-9000` fasm `v128` css simd (`v1.8.0`)
+
+polished the 120 Hz WebGL2 + DOM cockpit in [`viz.vaked.dev`](../viz.vaked.dev/index.html) (`826fbb8`, zero-purple Deep Signal tokens, layout containment, compositor toggles), shipped the unified [`browser-lens/`](browser-lens/README.md) MV3 extension across Google Chrome `158`, Apple Safari `27.2` (`is.8b.Sovereign-Lens`), and `Qwave` (`8460f5c`, per-navigation Issue `#76` `reconcileContentScripts`), and assembled [`wasm/osc9000_ternary_simd.wasm`](wasm/osc9000_ternary_simd.fasm) (`659B` FASM `v128`, `FP_OPS=0`, `0x62e1a368469bca7f` / `4200 Hz`) paired with pure CSS parallel `--nand: calc(-1 * min(var(--trit), var(--nbr)))` + SVG ternary graph in [`src/osc9000_simd_css.rs`](src/osc9000_simd_css.rs) (`dyad osc`).
+
+## session-029 — november 29 2026 · retiring `ultrawire-go` into pure rust + bare-metal arm64 asm + fasm (`v1.9.0`)
+
+replaced all `6,022` lines of Go (`ultrawire-go/`) with zero-dependency, strictly `#![deny(clippy::float_arithmetic)]` Rust + bare-metal AArch64 (`asm/ultrawire_arm64.{S,fasm,bin}`, `212B` `UWARM64` container with `148B` A64 machine code) + FASM `v128` WASM (`wasm/ultrawire_wire_simd.{fasm,wasm}`, `396B`): [`src/ultrawire_codec.rs`](src/ultrawire_codec.rs) (SHA-1, RFC 6455 WS with ARM64 `ws_xor_mask_asm`, HTTP/1.0+1.1 + raw-TCP client), [`src/ultrawire_audio.rs`](src/ultrawire_audio.rs) (24 kHz triad chime + bitwise IEEE-754 integer WAV decoder + HomePod sentinel), [`src/ultrawire_hub.rs`](src/ultrawire_hub.rs) (all `41` HTTP/WS routes in-process), [`src/bin/ultrawire.rs`](src/bin/ultrawire.rs) & `dyad serve`, and [`web/viz_glass.html`](web/viz_glass.html).
+
 — peter, riva, hermes & al-biruni · november 2026

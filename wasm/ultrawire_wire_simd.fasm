@@ -1,0 +1,294 @@
+; ULTRA-WIRE Pure Integer + v128 SIMD Kernel (W3C WebAssembly 1.0 + SIMD128)
+; Zero floating-point opcodes (FP_OPS = 0). Assembled directly with `fasm`.
+
+format binary as 'wasm'
+
+macro uleb2 v {
+  local x
+  x = v
+  db (x and 0x7F) or 0x80
+  db (x shr 7) and 0x7F
+}
+
+macro i32const v {
+  db 0x41
+  if (v) >= 0 & (v) < 64
+    db (v)
+  else if (v) < 0 & (v) >= -64
+    db (v) and 0x7F
+  else
+    local n
+    n = v
+    while n > 63 | n < -64
+      db (n and 0x7F) or 0x80
+      n = n shr 7
+    end while
+    db n and 0x7F
+  end if
+}
+
+macro i64const v {
+  db 0x42
+  local n, more
+  n = v
+  more = 1
+  while more
+    local b
+    b = n and 0x7F
+    n = n shr 7
+    if (n = 0 & (b and 0x40) = 0) | (n = -1 & (b and 0x40) <> 0)
+      db b
+      more = 0
+    else
+      db b or 0x80
+    end if
+  end while
+}
+
+macro local_get idx { db 0x20, idx }
+macro local_set idx { db 0x21, idx }
+macro local_tee idx { db 0x22, idx }
+
+; Header
+db 0x00, 0x61, 0x73, 0x6D, 0x01, 0x00, 0x00, 0x00
+
+; Section 1: Type
+db 0x01
+uleb2 (type_end - type_start)
+type_start:
+  db 0x03
+  ; Type 0: (i32, i32, i32) -> ()  [uw_ws_unmask_v128]
+  db 0x60, 0x03, 0x7F, 0x7F, 0x7F, 0x00
+  ; Type 1: (i32, i32) -> (i64)    [uw_b3_hash64]
+  db 0x60, 0x02, 0x7F, 0x7F, 0x01, 0x7E
+  ; Type 2: (i32, i32) -> (i32)    [uw_pcm16_mean_abs]
+  db 0x60, 0x02, 0x7F, 0x7F, 0x01, 0x7F
+type_end:
+
+; Section 3: Function
+db 0x03
+uleb2 (func_end - func_start)
+func_start:
+  db 0x03, 0x00, 0x01, 0x02
+func_end:
+
+; Section 5: Memory
+db 0x05
+uleb2 (mem_end - mem_start)
+mem_start:
+  db 0x01, 0x00, 0x01 ; 1 page (64 KiB)
+mem_end:
+
+; Section 7: Export
+db 0x07
+uleb2 (exp_end - exp_start)
+exp_start:
+  db 0x04
+  db 6, 'memory', 0x02, 0x00
+  db 17, 'uw_ws_unmask_v128', 0x00, 0x00
+  db 12, 'uw_b3_hash64', 0x00, 0x01
+  db 17, 'uw_pcm16_mean_abs', 0x00, 0x02
+exp_end:
+
+; Section 10: Code
+db 0x0A
+uleb2 (code_end - code_start)
+code_start:
+  db 0x03
+
+  ; Func 0: uw_ws_unmask_v128(ptr=0, len=1, mask_u32=2)
+  ; Locals: 3=i(i32), 4=addr(i32), 5=mask_byte(i32), 6=mask_v(v128)
+  uleb2 (f0_end - f0_start)
+  f0_start:
+    db 0x02
+    db 0x03, 0x7F ; 3x i32 (locals 3..5)
+    db 0x01, 0x7B ; 1x v128 (local 6)
+
+    ; mask_v = i32x4.splat(mask_u32)
+    local_get 2
+    db 0xFD, 0x11
+    local_set 6
+
+    i32const 0
+    local_set 3 ; i = 0
+
+    ; SIMD 16-byte loop: while (i + 16 <= len)
+    db 0x02, 0x40 ; block break
+    db 0x03, 0x40 ; loop
+      local_get 3
+      i32const 16
+      db 0x6A ; i32.add
+      local_get 1 ; len
+      db 0x4B ; i32.gt_u
+      db 0x0D, 0x01 ; br_if 1 (exit block)
+
+      local_get 0
+      local_get 3
+      db 0x6A
+      local_tee 4 ; addr = ptr + i
+
+      local_get 4
+      db 0xFD, 0x00, 0x00, 0x00 ; v128.load
+      local_get 6
+      db 0xFD, 0x51 ; v128.xor
+      db 0xFD, 0x0B, 0x00, 0x00 ; v128.store
+
+      local_get 3
+      i32const 16
+      db 0x6A
+      local_set 3
+      db 0x0C, 0x00 ; br 0
+    db 0x0B ; end loop
+    db 0x0B ; end block
+
+    ; Scalar tail: while (i < len)
+    db 0x02, 0x40 ; block
+    db 0x03, 0x40 ; loop
+      local_get 3
+      local_get 1
+      db 0x4F ; i32.ge_u
+      db 0x0D, 0x01
+
+      local_get 0
+      local_get 3
+      db 0x6A
+      local_tee 4 ; addr
+
+      ; load byte ^ ((mask_u32 >> ((i & 3) * 8)) & 0xFF)
+      local_get 4
+      db 0x2D, 0x00, 0x00 ; i32.load8_u
+      local_get 2 ; mask_u32
+      local_get 3
+      i32const 3
+      db 0x71 ; i32.and
+      i32const 3
+      db 0x74 ; i32.shl (*8)
+      db 0x76 ; i32.shr_u
+      i32const 255
+      db 0x71 ; i32.and
+      db 0x73 ; i32.xor
+      db 0x3A, 0x00, 0x00 ; i32.store8
+
+      local_get 3
+      i32const 1
+      db 0x6A
+      local_set 3
+      db 0x0C, 0x00
+    db 0x0B ; end loop
+    db 0x0B ; end block
+    db 0x0B ; end func 0
+  f0_end:
+
+  ; Func 1: uw_b3_hash64(ptr=0, len=1) -> i64
+  ; Locals: 2=i(i32), 3=h(i64)
+  uleb2 (f1_end - f1_start)
+  f1_start:
+    db 0x02
+    db 0x01, 0x7F ; local 2: i
+    db 0x01, 0x7E ; local 3: h
+
+    ; ZENO_BASIS = 0x5F745302BDDBB7DE
+    i64const 0x5F745302BDDBB7DE
+    local_set 3
+    i32const 0
+    local_set 2
+
+    db 0x02, 0x40 ; block
+    db 0x03, 0x40 ; loop
+      local_get 2
+      local_get 1
+      db 0x4F ; i32.ge_u
+      db 0x0D, 0x01
+
+      local_get 3
+      local_get 0
+      local_get 2
+      db 0x6A
+      db 0x2D, 0x00, 0x00 ; i32.load8_u
+      db 0xAD ; i64.extend_i32_u
+      db 0x85 ; i64.xor
+      i64const 0x00000100000001B3
+      db 0x7E ; i64.mul
+      local_set 3
+
+      local_get 2
+      i32const 1
+      db 0x6A
+      local_set 2
+      db 0x0C, 0x00
+    db 0x0B ; end loop
+    db 0x0B ; end block
+
+    local_get 3
+    db 0x0B ; end func 1
+  f1_end:
+
+  ; Func 2: uw_pcm16_mean_abs(ptr=0, byte_len=1) -> i32
+  ; Locals: 2=samples(i32), 3=i(i32), 4=s(i32), 5=acc(i64)
+  uleb2 (f2_end - f2_start)
+  f2_start:
+    db 0x02
+    db 0x03, 0x7F ; locals 2..4
+    db 0x01, 0x7E ; local 5
+
+    local_get 1
+    i32const 1
+    db 0x76 ; i32.shr_u
+    local_tee 2 ; samples = byte_len >> 1
+    db 0x45 ; i32.eqz
+    db 0x04, 0x40
+      i32const 0
+      db 0x0F ; return 0
+    db 0x0B
+
+    i64const 0
+    local_set 5
+    i32const 0
+    local_set 3
+
+    db 0x02, 0x40 ; block
+    db 0x03, 0x40 ; loop
+      local_get 3
+      local_get 2
+      db 0x4F ; i32.ge_u
+      db 0x0D, 0x01
+
+      local_get 0
+      local_get 3
+      i32const 1
+      db 0x74 ; i << 1
+      db 0x6A
+      db 0x2E, 0x00, 0x00 ; i32.load16_s
+      local_tee 4
+      i32const 0
+      db 0x48 ; i32.lt_s
+      db 0x04, 0x40
+        i32const 0
+        local_get 4
+        db 0x6B ; i32.sub
+        local_set 4
+      db 0x0B
+
+      local_get 5
+      local_get 4
+      db 0xAC ; i64.extend_i32_s
+      db 0x7C ; i64.add
+      local_set 5
+
+      local_get 3
+      i32const 1
+      db 0x6A
+      local_set 3
+      db 0x0C, 0x00
+    db 0x0B ; end loop
+    db 0x0B ; end block
+
+    local_get 5
+    local_get 2
+    db 0xAD ; i64.extend_i32_u
+    db 0x80 ; i64.div_u
+    db 0xA7 ; i32.wrap_i64
+    db 0x0B ; end func 2
+  f2_end:
+
+code_end:

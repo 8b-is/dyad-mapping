@@ -1,0 +1,67 @@
+; Bare-metal AArch64 (A64) Wire Kernel Container for dyad-mapping / ultrawire v1.9.0
+; Assembled via flat assembler (`fasm`). Matches `asm/ultrawire_arm64.S` instruction-for-instruction.
+
+format binary as 'bin'
+
+db 'U','W','A','R','M','6','4',0x01 ; [0..8]   magic + version 1
+dd (code_end - code_start)          ; [8..12]  A64 machine code length (bytes)
+dd 4                                ; [12..16] entry count
+dd (fn_fold_b3 - file_start)        ; [16..20] offset 0: uw_fold_b3_update_a64
+dd (fn_ws_mask - file_start)        ; [20..24] offset 1: uw_ws_xor_mask_a64
+dd (fn_pcm16_sum - file_start)      ; [24..28] offset 2: uw_pcm16_abs_sum_a64
+dd (fn_fpq64_chk - file_start)      ; [28..32] offset 3: uw_fpq64_interlock_a64
+dq 0, 0, 0                          ; [32..56] reserved 24 bytes
+dq 0x5F745302BDDBB7DE               ; [56..64] ZENO_BASIS anchor trailer
+
+file_start = 0
+
+code_start:
+; x0 = uw_fold_b3_update_a64(x0=h_init, x1=ptr, x2=len, x3=fnv_prime)
+fn_fold_b3:
+  dd 0xb40000c2 ; cbz   x2, +0x18
+  dd 0x38401424 ; ldrb  w4, [x1], #1
+  dd 0xca040000 ; eor   x0, x0, x4
+  dd 0x9b037c00 ; mul   x0, x0, x3
+  dd 0xf1000442 ; subs  x2, x2, #1
+  dd 0x54ffff81 ; b.ne  -0x10
+  dd 0xd65f03c0 ; ret
+
+; void uw_ws_xor_mask_a64(x0=ptr, x1=len, w2=mask_le_u32)
+fn_ws_mask:
+  dd 0xb4000101 ; cbz   x1, +0x20
+  dd 0x39400003 ; ldrb  w3, [x0]
+  dd 0x12001c44 ; and   w4, w2, #0xff
+  dd 0x4a040063 ; eor   w3, w3, w4
+  dd 0x38001403 ; strb  w3, [x0], #1
+  dd 0x13822042 ; ror   w2, w2, #8
+  dd 0xf1000421 ; subs  x1, x1, #1
+  dd 0x54ffff41 ; b.ne  -0x18
+  dd 0xd65f03c0 ; ret
+
+; x0 = uw_pcm16_abs_sum_a64(x0=pcm_le_ptr, x1=sample_count)
+fn_pcm16_sum:
+  dd 0xd2800003 ; mov   x3, #0
+  dd 0xb40000e1 ; cbz   x1, +0x1c
+  dd 0x78802404 ; ldrsh x4, [x0], #2
+  dd 0xf100009f ; cmp   x4, #0
+  dd 0xda845484 ; cneg  x4, x4, mi
+  dd 0x8b040063 ; add   x3, x3, x4
+  dd 0xf1000421 ; subs  x1, x1, #1
+  dd 0x54ffff61 ; b.ne  -0x14
+  dd 0xaa0303e0 ; mov   x0, x3
+  dd 0xd65f03c0 ; ret
+
+; x0 = uw_fpq64_interlock_a64(x0=word, x1=0x55555, x2=0xFFFFF)
+fn_fpq64_chk:
+  dd 0xd36cfc03 ; lsr   x3, x0, #44
+  dd 0xd341fc64 ; lsr   x4, x3, #1
+  dd 0x8a040063 ; and   x3, x3, x4
+  dd 0x8a010063 ; and   x3, x3, x1
+  dd 0x8a020005 ; and   x5, x0, x2
+  dd 0xf100007f ; cmp   x3, #0
+  dd 0x1a9f17e0 ; cset  w0, eq
+  dd 0xf10000bf ; cmp   x5, #0
+  dd 0x1a9f07e6 ; cset  w6, ne
+  dd 0x0a060000 ; and   w0, w0, w6
+  dd 0xd65f03c0 ; ret
+code_end:
