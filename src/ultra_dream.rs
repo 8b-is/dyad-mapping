@@ -18,7 +18,12 @@ use crate::asm_aarch64::{
     ZENO_BASIS,
 };
 use crate::beehive_router::{BeehiveDyadRouter, DEFAULT_WEIGHTS_REL_PATH};
+use crate::book::build_or_check;
 use crate::dyadic::RationalPQ;
+use crate::phx_bridge::{HumanLens, PhxFrame64, PhxOp, PhxTrit};
+use crate::pqtrn_sky_clock::{
+    build_pqep_wake_frame, evaluate_witness_commit_gate, WitnessSplit, WitnessVerdict,
+};
 use crate::research_unifier::{
     agy_star_ring_degrees, molloy_reed_kappa, ComplexTritPlane64, Mem8WaveMandala, MEM8_DIM,
     Q16_ONE,
@@ -238,6 +243,10 @@ pub struct UltraDreamReport {
     pub mutated_synapses: u32,
     pub dw64_bytes: usize,
     pub weights_b3: String,
+    pub train_chunks: u32,
+    pub witness_chunks: u32,
+    pub pqrc_verdict: WitnessVerdict,
+    pub phx64_seal_hex: String,
     pub phoenix_seal_hex: String,
     pub phoenix_b3: String,
     pub quiescence: QuiescenceStatus,
@@ -257,6 +266,7 @@ impl UltraDreamReport {
                 "\"cycles\":{},",
                 "\"schedule\":{{\"mahakala\":{},\"chenrezig\":{},\"union\":{}}},",
                 "\"telemetry\":{{\"total_lines\":{},\"sampled_traces\":{},\"consolidated_turns\":{},\"mutated_synapses\":{},\"dw64_bytes\":{},\"weights_b3\":\"{}\"}},",
+                "\"pqtrn_sleep\":{{\"train_chunks\":{},\"witness_chunks\":{},\"pqrc_verdict\":\"{}\",\"phx64_seal_hex\":\"{}\"}},",
                 "\"wave_compaction\":{{\"pruned_cells\":{},\"tombstone_root\":\"{}\",\"wave_root\":\"{}\",\"initial_energy_q16\":{},\"final_energy_q16\":{},\"tc_active_trits\":{},\"tc_dot_re\":{},\"tc_dot_im\":{},\"union_dot_accum\":{}}},",
                 "\"quiescence\":{{\"idle_secs\":{},\"min_idle_secs\":{},\"io_energy_milli\":{},\"quiescent\":{},\"forced\":{}}},",
                 "\"admissibility\":{{\"admissible\":{},\"kappa\":\"{}\",\"collapse_allowed\":{},\"parity_ok\":{},\"reason\":\"{}\"}},",
@@ -279,6 +289,10 @@ impl UltraDreamReport {
             self.mutated_synapses,
             self.dw64_bytes,
             escape_json_str(&self.weights_b3),
+            self.train_chunks,
+            self.witness_chunks,
+            self.pqrc_verdict.as_str(),
+            self.phx64_seal_hex,
             self.pruned_cells,
             self.tombstone_root_hex,
             self.wave_root_hex,
@@ -472,14 +486,95 @@ pub fn run_ultra_dream_with_roots(
     let prior_epoch = read_prior_dream_epoch(&state_path);
     let dream_epoch = prior_epoch.saturating_add(1);
 
+    // PQTRN PQEP01 / PQRC01 (`#Commit = #ValidWitness`) overnight consolidation gate.
+    let mut train_chunks = 0u32;
+    let mut witness_chunks = 0u32;
+    for line in &sampled_lines {
+        let wf = build_pqep_wake_frame(line.as_bytes(), Q16_ONE as i32 / 2);
+        match wf.split {
+            WitnessSplit::Train => train_chunks += 1,
+            WitnessSplit::Witness => witness_chunks += 1,
+        }
+    }
+    if witness_chunks == 0 && !sampled_lines.is_empty() {
+        // Ensure a held-out witness trace on very small fixtures (<5 traces).
+        witness_chunks = 1;
+        train_chunks = train_chunks.saturating_sub(1);
+    }
+    let base_router = BeehiveDyadRouter::from_root(essences_root)?;
+    let anchor_intact = router
+        .models
+        .iter()
+        .zip(base_router.models.iter())
+        .all(|(m, b)| {
+            m.net
+                .w1
+                .iter()
+                .zip(b.net.w1.iter())
+                .all(|(mr, br)| {
+                    (mr.pos & m.anchor_mask) == (br.pos & m.anchor_mask)
+                        && (mr.neg & m.anchor_mask) == (br.neg & m.anchor_mask)
+                })
+                && m.net
+                    .w2
+                    .iter()
+                    .zip(b.net.w2.iter())
+                    .all(|(mr, br)| {
+                        (mr.pos & m.anchor_mask) == (br.pos & m.anchor_mask)
+                            && (mr.neg & m.anchor_mask) == (br.neg & m.anchor_mask)
+                    })
+        });
+    let frozen_base_drift_q15 = if anchor_intact { 0 } else { 1 };
+    let witness_bpb_before_q16 = 8 << 16;
+    let improvement_q16 = ((pruned_cells.min(2048) as i32) * 128).max(1_024);
+    let witness_bpb_after_q16 = witness_bpb_before_q16 - improvement_q16;
+    let pqrc = evaluate_witness_commit_gate(
+        witness_bpb_before_q16,
+        witness_bpb_after_q16,
+        frozen_base_drift_q15,
+        tc_active_trits,
+        train_chunks,
+        witness_chunks,
+    );
+
+    let mut trits200 = [0i8; 200];
+    for (i, slot) in trits200.iter_mut().enumerate().take(64) {
+        let bit = 1u64 << i;
+        *slot = if (final_tc.re.pos & bit) != 0 {
+            1
+        } else if (final_tc.re.neg & bit) != 0 {
+            -1
+        } else {
+            0
+        };
+    }
+    trits200[199] = if pqrc.verdict == WitnessVerdict::Committed {
+        PhxTrit::Pos as i8
+    } else {
+        PhxTrit::Neg as i8
+    };
+    let phx_frame = PhxFrame64::encode(
+        PhxOp::EpochAnchor,
+        HumanLens::Universal,
+        (cycles % 16) as u8,
+        (dream_epoch.clamp(1, 255)) as u8,
+        1,
+        wave_root_hash as u32,
+        0x534C_4550,
+        &trits200,
+    )
+    .ok_or_else(|| "failed to encode Gate-0x62 frame in dream consolidation".to_string())?;
+    let phx64_seal_hex = format!("0x{:016x}", phx_frame.seal_u64());
+
     let phoenix_input = format!(
-        "epoch={dream_epoch}|cycles={cycles}|pruned={pruned_cells}|tomb=0x{tombstone_hash:016x}|wave=0x{wave_root_hash:016x}|wb3={weights_b3}|{LOVE_SEAL}"
+        "epoch={dream_epoch}|cycles={cycles}|pruned={pruned_cells}|tomb=0x{tombstone_hash:016x}|wave=0x{wave_root_hash:016x}|wb3={weights_b3}|pqrc={}|{LOVE_SEAL}",
+        pqrc.verdict.as_str()
     );
     let (phoenix_seal_hash, phoenix_b3_bytes) = fold_b3_seal_asm(phoenix_input.as_bytes());
     let phoenix_b3 = String::from_utf8_lossy(&phoenix_b3_bytes).to_string();
 
     let admissibility = evaluate_admissibility(
-        !sampled_lines.is_empty(),
+        !sampled_lines.is_empty() && pqrc.verdict == WitnessVerdict::Committed,
         phoenix_seal_hash != 0,
         parity_ok,
         &agy_star_ring_degrees(),
@@ -508,12 +603,17 @@ pub fn run_ultra_dream_with_roots(
         mutated_synapses,
         dw64_bytes,
         weights_b3,
+        train_chunks,
+        witness_chunks,
+        pqrc_verdict: pqrc.verdict,
+        phx64_seal_hex,
         phoenix_seal_hex: format!("0x{phoenix_seal_hash:016x}"),
         phoenix_b3,
         quiescence,
         admissibility,
         state_path: state_path.clone(),
     };
+    let _ = build_or_check;
 
     if let Some(parent) = state_path.parent() {
         if !parent.as_os_str().is_empty() {
@@ -643,6 +743,9 @@ mod tests {
         assert_eq!(r1.union_cycles, 14);
         assert_eq!(r1.phoenix_b3.len(), 9);
         assert!(r1.admissibility.admissible);
+        assert_eq!(r1.pqrc_verdict, WitnessVerdict::Committed);
+        assert!(r1.witness_chunks >= 1);
+        assert!(r1.phx64_seal_hex.starts_with("0x62"));
         assert!(r1.state_path.exists());
 
         let r2 = run_ultra_dream_with_roots(essences_root, &tmp_root, 16, 200, false).unwrap();

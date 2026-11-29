@@ -105,6 +105,8 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `smol_apo_grpo_reward_q16` | `smol-playbook` | `edbf29b4e6e52c4faa1d1261f79f17c4` | `(i64,i64,u64,u64,u64)->i64` |
 | `foken_zeno_net_utility_ujpy` | `foken` | `b1c4bc4f2e3c54f3db0f1413e4962fc9` | `(i64,i64,i64,u64)->i64` |
 | `mem8_palace_salience_foken_mint` | `mem8` | `0d2ac6647f0ea4294c7a2108c51448dd` | `(u64,u64,u64)->u64` |
+| `ultra_dream_pqrc_sleep_gate_i64` | `ultra-dream` | `20bdd10324f183732ae26c1979bdb786` | `(u64,i64,i64,i64,u64)->i64` |
+| `foken_unity_all_in_one_trit_fold_u64` | `foken` | `1bc03af3478298ba7f43dbfaeb0b9deb` | `(u64,i64,u64)->u64` |
 
 ---
 

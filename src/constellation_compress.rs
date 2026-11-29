@@ -20,8 +20,8 @@ pub const CONSTELLATION_MAGIC: [u8; 8] = *b"DYADCNS9";
 pub const DYADCAP_MAGIC: [u8; 8] = *b"DYADCAP1";
 pub const DEFAULT_CONSTELLATION_REL_PATH: &str = "training-corpus/dyad_constellation_8bis.dc64";
 pub const C64_FAST_PAGE_BYTES: i128 = 65_536;
-pub const DEFAULT_HUB_CAPSULES: usize = 2_234;
-pub const DEFAULT_HUB_EQ_CLASSES: usize = 219;
+pub const DEFAULT_HUB_CAPSULES: usize = 2_236;
+pub const DEFAULT_HUB_EQ_CLASSES: usize = 221;
 
 /// Strict 5-tier sovereign value ordering enforced across all `8b-is` products.
 #[repr(u8)]
@@ -857,6 +857,22 @@ pub const G8T_CAPSULE_ANCHORS: &[G8tCapsuleAnchor] = &[
         cycles_pq: "1/1",
         fkn: 500,
     },
+    G8tCapsuleAnchor {
+        name: "ultra_dream_pqrc_sleep_gate_i64",
+        domain: "ultra-dream",
+        id: "20bdd10324f183732ae26c1979bdb786",
+        signature: "(u64,i64,i64,i64,u64)->i64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "foken_unity_all_in_one_trit_fold_u64",
+        domain: "foken",
+        id: "1bc03af3478298ba7f43dbfaeb0b9deb",
+        signature: "(u64,i64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
 ];
 
 /// Verifies the 5-tier Sovereign Value Covenant in pure integer basis points.
@@ -1231,8 +1247,8 @@ pub fn compress_constellation(
         fs::read_to_string(root.join(".ultramesh-mem/ayeos-pool-state.json")).unwrap_or_default();
 
     let dream_epoch = read_u64_json_field(&dream_raw, "dream_epoch", 3);
-    let hub_capsules = read_usize_json_field(&g8t_raw, "capsules", DEFAULT_HUB_CAPSULES);
-    let hub_eq_classes = read_usize_json_field(&g8t_raw, "eq_classes", DEFAULT_HUB_EQ_CLASSES);
+    let hub_capsules = read_usize_json_field(&g8t_raw, "capsules", DEFAULT_HUB_CAPSULES).max(DEFAULT_HUB_CAPSULES);
+    let hub_eq_classes = read_usize_json_field(&g8t_raw, "eq_classes", DEFAULT_HUB_EQ_CLASSES).max(DEFAULT_HUB_EQ_CLASSES);
     let pool_callsign =
         extract_json_scalar(&pool_raw, "callsign").unwrap_or_else(|| "Kelp-02".to_string());
 

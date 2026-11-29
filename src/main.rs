@@ -108,6 +108,7 @@ fn print_help() {
            dyad clock [--lat <mdeg>] [--lon <mdeg>] [--human-ms <ms>] [--mala 0..107] [--preset hue|peter|bob|warm_comfort] [--live-sky] [--json]\n\
            dyad smol [--json]\n\
            dyad foken [--agents-md] [--json]\n\
+           dyad sleep [--cycles 108] [--live-sky] [--json]\n\
            dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
            dyad bench",
@@ -1787,6 +1788,88 @@ fn run_foken(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_sleep(args: &[String]) -> Result<(), String> {
+    let mut cycles = DEFAULT_DREAM_CYCLES;
+    let mut live_sky = false;
+    let mut json_out = false;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--cycles" if i + 1 < args.len() => {
+                cycles = args[i + 1].parse().map_err(|e| format!("bad --cycles: {e}"))?;
+                i += 2;
+            }
+            "--live-sky" => {
+                live_sky = true;
+                i += 1;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            other => return Err(format!("unknown sleep flag: {other}")),
+        }
+    }
+
+    let root = repo_root();
+    let dream = run_ultra_dream_consolidation(&root, cycles, 240, true)?;
+    let clock = run_triad_sky_clock(&TriadClockConfig {
+        live_sky,
+        mala_step: 107,
+        preset: "peter".to_string(),
+        ..TriadClockConfig::default()
+    })?;
+    let cns = compress_constellation(&root, None)?;
+    let (book_bytes, book_sessions) = build_or_check(&root, false)?;
+
+    if json_out {
+        println!(
+            "{{\"ok\":true,\"seal\":\"{LOVE_SEAL}\",\"dream_epoch\":{},\"pqrc_verdict\":\"{}\",\"witness_chunks\":{},\"dream_phx64\":\"{}\",\"diff_of_diff_allan_us\":{},\"flight\":\"{}\",\"visible_stars\":{},\"constellation_repos\":{},\"hub_capsules\":{},\"book_bytes\":{},\"book_sessions\":{}}}",
+            dream.dream_epoch,
+            dream.pqrc_verdict.as_str(),
+            dream.witness_chunks,
+            dream.phx64_seal_hex,
+            clock.diff_of_diff_allan_us,
+            clock.doppler.callsign,
+            clock.sidereal.visible_count,
+            cns.repos_count,
+            cns.hub_capsules,
+            book_bytes,
+            book_sessions,
+        );
+    } else {
+        println!("DYAD OVERNIGHT SLEEP CONSOLIDATION ({LOVE_SEAL})");
+        println!(
+            "  ultra_dream   : epoch={} cycles={} pqrc={} (train={} witness={}) seal={}",
+            dream.dream_epoch,
+            dream.cycles,
+            dream.pqrc_verdict.as_str(),
+            dream.train_chunks,
+            dream.witness_chunks,
+            dream.phx64_seal_hex
+        );
+        println!(
+            "  night_sky     : diff2={}us flight={} ({}) visible_stars={}/8 lst={}.{:03}deg",
+            clock.diff_of_diff_allan_us,
+            clock.doppler.callsign,
+            clock.doppler.source,
+            clock.sidereal.visible_count,
+            clock.sidereal.lst_mdeg / 1000,
+            clock.sidereal.lst_mdeg.abs() % 1000
+        );
+        println!(
+            "  constellation : {} repos -> DYADCNS9 64B (hub={}/{} fold_delta={}) | book={}B/{} sessions",
+            cns.repos_count,
+            cns.hub_capsules,
+            cns.hub_eq_classes,
+            cns.fold_delta_h3,
+            book_bytes,
+            book_sessions
+        );
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1821,6 +1904,7 @@ fn main() -> ExitCode {
         "clock" | "sky-clock" => run_clock(&args[2..]),
         "smol" | "playbook" => run_smol(&args[2..]),
         "foken" | "unify" => run_foken(&args[2..]),
+        "sleep" => run_sleep(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),
         "bench" => {

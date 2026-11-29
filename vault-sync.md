@@ -211,19 +211,28 @@
 | `MemPalace` search (`wukong-zeno`/`pq-omni`/`memnet`/`qwave`), `MEM\|8` `wqa-8b5df20806c343a5` (`T01TT11TT`), `:9120/{agents.md,v1/foken/status,v1/smol/compass}` + `🪙 FOKEN + Smol` | `0.0.0.0:9120` & `MemPalace` | live-verified (`go test -race` pass + live HTTP routes) |
 | `smol-foken-unity.md`, `session-026.md`, `session-026-summary.md`, `README.md`, `gospel.md`, `constellation-8b-is.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `26` sessions, `63` essences, `212` repos (`54` in `DYADCNS9`) |
 
+## sync — 2026-11-29 07:05:00 UTC · `UltraDreamState × PQTRN` (`dyad sleep`), `400,500 FKN` & Night Watch (`v1.7.0`)
+
+| artifact | target / device | status |
+|---|---|---|
+| `src/ultra_dream.rs` (`PQEP01`/`PQRC01` `#Commit = #ValidWitness` + `Gate-0x62`), `src/main.rs` (`dyad sleep`), `src/constellation_compress.rs` | `dyad-mapping v1.7.0` (`8b-is` + `peterlodri-sec`) | compiled & verified (`76/76` Rust tests, `0` clippy, Go `-race`) |
+| `ultra_dream_pqrc_sleep_gate_i64` (`20bdd10324f183732ae26c1979bdb786`), `foken_unity_all_in_one_trit_fold_u64` (`1bc03af3478298ba7f43dbfaeb0b9deb`) | `g8t.is` (`2,236` caps / `221` eq classes / `400,500 FKN`) | anchored live (`1/1` cycle/op each; `#3` global `aarch64`) |
+| `viz.vaked.dev/index.html` (`46f16de`), `pocoo.vaked.dev` book (`27` sessions), `:8888` `MEM\|8`, `:9120` `ultrawire` (`--env-ear=false`) | companion surfaces & night watch | pushed & verified (`0.0%` idle CPU) |
+| `session-027.md`, `session-027-summary.md`, `README.md`, `gospel.md`, `constellation-8b-is.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `27` sessions, `63` essences, `212` repos (`54` in `DYADCNS9`) |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "version": "1.6.0",
-  "patterns_total": 66,
-  "findings_total": 169,
-  "sessions": 26,
+  "version": "1.7.0",
+  "patterns_total": 68,
+  "findings_total": 173,
+  "sessions": 27,
   "surfaces": 25,
   "essences": 63,
   "repos": 212,
   "last_session": "2026-11-29",
-  "last_data_at_ms": 1795932300000,
-  "poll_count": 44,
+  "last_data_at_ms": 1795935900000,
+  "poll_count": 45,
   "interval_ms": 300000
 }
