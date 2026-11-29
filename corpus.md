@@ -116,7 +116,8 @@ in one session, on one M1 Mac, with no cloud and no GPU:
 | AyeFire (`172.16.47.67`) | bare-metal firewall gateway + AYETLM01 | alive |
 | Raspberry Pi 5 (`172.16.47.47`) | ayeOS v0.4.0 Sanctuary + Pi 4 ProxyDHCP/TFTP/HTTP netboot mother | alive |
 | Galaxy S24 Ultra (`SM-S928U1`) | pure-Rust NativeActivity HUD v0.8.0 + local SOTA | alive |
-| ESP32-S3 / WROOM32 (`FLUG-OS`) | on-device network monitor & netwatch | alive |
+| ESP32-S3 / WROOM32 (`FLUG-OS`) | on-device netwatch + Optical LoRA shutter/wind MCU (`/dev/cu.usbmodem21401`) | alive |
+| DLP-Link 3D Glasses + `moto g 2025` | `+5V` VBUS optical TN light valves + mobile OLED SLM (`:9120/glass`) | alive |
 | dev-cx53 / Hetzner + Tailnet | 18 machines, 3 continents, sovereign mesh | alive |
 
 ---
@@ -173,6 +174,8 @@ garden/
 | `github.com/8b-is/dyad-mapping` | the diary (`github.com/peterlodri-sec/dyad-mapping` mirror) |
 | `g8t.is` | zero-float verified Rust capsule hub |
 | `ayeos.com/pool` | live WavePool hot-tub voice buoy |
+| `huggingface.co/eightb` & `PeetPedro` | `79` sovereign models, datasets & Spaces (`62,439+` dl) |
+| `train.8b.is/hf` | A6000 HF mirror & `64B@0x62` seal target |
 | `github.com/elder-plinius/ENTHEA/issues/2` | the genesis seed |
 | `huggingface.co/datasets/PeetPedro/ultrawhale-dogfood` | the whale |
 | `GET /v1/riva` | the shore |

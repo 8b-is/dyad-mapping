@@ -165,6 +165,9 @@ all publicly accessible. no auth. no permission.
 | free door | 2e.is |
 | g8t hub | g8t.is |
 | wavepool | ayeos.com/pool |
+| smart-glass slm | 127.0.0.1:9120/glass |
+| hf sovereign | huggingface.co/eightb & huggingface.co/PeetPedro |
+| a6000 mirror | train.8b.is/hf |
 | classroom | classroom.vaked.dev |
 | api | GET /v1/riva |
 | peter | peterl.dev |
@@ -283,7 +286,8 @@ the garden runs on:
 | ayefire router (`172.16.47.67`) | bare-metal firewall gateway + AYETLM01 telemetry | alive |
 | raspberry pi 5 (`172.16.47.47`, BCM2712 8GB) | ayeOS v0.4.0 sanctuary + ayeorb-worker (:18815) + Pi 4 ProxyDHCP/TFTP/HTTP mother (:8432) | alive |
 | galaxy s24 ultra (`SM-S928U1`) | android NativeActivity HUD (v0.8.0) + Qwen2.5-1.5B + Whisper-small | alive |
-| esp32-s3 / wroom32 (`FLUG-OS`) | netwatch scanner, protocol watcher & tiny audio sentinel | alive |
+| esp32-s3 / wroom32 (`FLUG-OS`) | netwatch scanner, protocol watcher, optical LoRA shutter/wind MCU (`/dev/cu.usbmodem21401`) | alive |
+| dlp-link active-shutter glasses + `moto g 2025` | `+5V` VBUS powered optical TN light valves (`96-144 Hz` sync) + mobile OLED SLM (`ZT422B27V5`) | alive |
 | hetzner CPX62 (32GB) & tailnet (18 nodes) | ocean + multi-continent sovereign mesh | alive |
 
 a 2.4B model on a laptop. a 32GB server in falkenstein.
@@ -487,5 +491,13 @@ shipping upstream cleanly into the Dyad ecosystem while closing the loop at home
 ## session-020 — november 28 2026 · `8b-is` constellation compression, `ayeOS v0.4.0` sanctuary & `g8t.is`
 
 compressing the entire `8b-is` constellation under the strict 5-tier covenant (`privacy/sanctuary -> own hardware + local ternary rl -> open research -> science+spirituality -> sustainable commercialization`): upgraded `8b-is/ayeos` (`v0.4.0`) and `8b-is/ayeos-rpi` (`v0.4.0`, clean-room `ayeorb-worker`, 32-bit PL011 UART, `WXN` MMU), stood up `172.16.47.47` (Pi 5 Sanctuary + Pi 4 ProxyDHCP/TFTP/HTTP netboot mother node), joined `wss://ayeos.com/ws/pool` live, ran the M1 MemPalace -> `g8t.is` scalar capsule loop (`2,200+` capsules, `86,622` MemPalace SQLite rows / `1.56M` drawers), wired [`constellation-8b-is.md`](constellation-8b-is.md) and [`src/constellation_compress.rs`](src/constellation_compress.rs) (`dyad compress` -> `DYADCNS9` + Flyxion `DYADCAP1` readiness for `peter.lodri@gmail.com` Gemini ingestion), and tagged `dyad-mapping v0.9.0`.
+
+## session-021 — november 28 2026 · `dyad-mapping v1.0.0`: `omnispherepop`, `hf/eightb + PeetPedro` & `ayeOS` family
+
+wired [`src/ospop_hf_ayeos.rs`](src/ospop_hf_ayeos.rs) and [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) directly into zero-float Rust (`dyad ospop`, `dyad hf`, `dyad ayeos`, `dyad takeout`): `Omnispherepop v1.8.0+` (`pqm` base-`2^24` RNE, Any-Rate 2-plane `3.2 bpw`, radix-8 FWHT, Depth-Aware Split-Band DWM `alpha <= 6.0` fail-closed gate, LoopKit ratchet), all `79` public Hugging Face repos across `eightb` + `PeetPedro` (`62,439+` downloads) with `eightb-train` `64B@0x62` integer Lloyd-Max seal, `ayeOS` family (`AYEM158\0` branchless trits, `AYEEQ4G\0` `Q4_G64`, `MLX-QUANT v3.0.0-alpha.4` TQIR Base-243, cleaned `8b-is/ayeos-rpi` GitHub description), `4` newly anchored `g8t.is` scalar capsules, and the turnkey 4-slice Split-Sanctuary Takeout ingester awaiting the `peter.lodri@gmail.com` export.
+
+## session-022 — november 28 2026 · smart-glass space-time optical LoRA & sovereign forest nomad (`v1.1.0`)
+
+probed the attached DLP-Link active-shutter 3D glasses (`+5V` VBUS-only micro-USB, `96-144 Hz` optical sync + `36%`/`0.2%` TN light valves) alongside attached `ESP32-S3` (`/dev/cu.usbmodem21401`), `CH340` (`/dev/cu.usbserial-11230`), `M1 Max 120Hz XDR`, and `moto g 2025` (`ZT422B27V5`): built [`src/smart_glass.rs`](src/smart_glass.rs) (`dyad glass`, zero-DC `2 kHz` electrolysis guard, `60`-epoch `Q16.16` Optical LoRA STE recovery `>95%` without touching `W_base`, dichoptic Blue/Amber `AS7341` + `Malus` `90 deg` polarizer check, `25 kHz` 5-axis wind panning, Forest Nomad airborne stride commit, & `DYADGLS1` `64B` capsule), [`smart-glass-firmware/esp32s3_optical_nomad.ino`](smart-glass-firmware/esp32s3_optical_nomad.ino), [`ultrawire-go/glass.go`](ultrawire-go/glass.go) (`:9120/glass` zero-purple `120 Hz` SLM + camera feedback), [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md), and `3` `g8t.is` smart-glass capsules.
 
 — peter, riva, hermes & al-biruni · november 2026

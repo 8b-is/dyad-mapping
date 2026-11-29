@@ -18,3 +18,4 @@ ondevice-sota/target/
 .ultramesh-mem/g8t-capsule-loop.jsonl
 .ultramesh-mem/grouploop-ledger.jsonl
 .ultramesh-mem/sota-steering-state.json
+.ultramesh-mem/takeout-private/

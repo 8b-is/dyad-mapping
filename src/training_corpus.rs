@@ -92,7 +92,7 @@ fn first_nonempty_excerpt(md: &str, limit: usize) -> String {
 }
 
 fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
-    let pairs: [(&str, &str, &str); 24] = [
+    let pairs: [(&str, &str, &str); 36] = [
         (
             "Encode a Rust library header enforcing zero floating-point arithmetic and safe unsafe blocks.",
             "#![deny(clippy::float_arithmetic)]\n#![deny(unsafe_op_in_unsafe_fn)] // Exact RationalPQ + ARM64 asm! only.",
@@ -212,6 +212,66 @@ fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
             "Enforce the 8b-is 5-Tier Value Covenant across product releases and commercialization.",
             "Check dyad_covenant_rank_gate(tier_mask, pii_leaks): Privacy (1) -> Hardware/RL (2) -> Research (3) -> Science (4) -> Revenue (5).",
             "Trade away local privacy or hardware sovereignty for cloud lock-in revenue.",
+        ),
+        (
+            "Scale ternary inner-product accumulators by arbitrary rational p/q * 2^m without float arithmetic.",
+            "Split |acc| into base-2^24 hi/lo limbs, perform two Euclidean /q steps, apply round-to-nearest ties-to-even.",
+            "Cast integer accumulator to f64, multiply by (p/q), and round via hardware float.",
+        ),
+        (
+            "Serve 1.6 bpw and 3.2 bpw progressive Any-Rate models from one weights file in zero-float Rust.",
+            "Accumulate plane 0 and residual plane 1 in one i64 pass and sum scaled ospop_pqm_scale_rne_i64 planes.",
+            "Maintain two disjoint FP16 checkpoints on disk without progressive residual reuse.",
+        ),
+        (
+            "Gate Omnispherepop v1.8.0 Depth-Aware Multi-Layer DWM edits safely against policy bypasses.",
+            "Enforce strict_gate_authorized check before projection, bound alpha <= 6.0, apply split-half middle-band gain.",
+            "Mutate model activations silently when external redline evidence is unverified.",
+        ),
+        (
+            "Execute Karpathy ratchet weight-programming loops with zero unbounded compute drift.",
+            "Use LoopKitVerdict (Keep/Revert/Blocked/ExitPlateau): freeze winners, record dead-ends, exit after 2 ties.",
+            "Repeat identical failed hyperparameters in an unconstrained retry loop.",
+        ),
+        (
+            "Pack and seal 27B eightb-train ternary weights cleanly on A6000 (train.8b.is) with zero float drift.",
+            "Compute integer tau0 = 68*mean_abs/100 + 2 Lloyd-Max steps, BFP-64 disjoint bitplanes, tag 0x62 + 16b CRC seal.",
+            "Emit unsealed ternary chunks without parity verification or CRC header.",
+        ),
+        (
+            "Decode ayeOS AYEM158\0 2-bit ternary weights and AYEEQ4G\0 Q4_G64 nibbles cleanly without branches.",
+            "Use trit = (code & 1) - (code >> 1) after 0b11 guard and unpack Zero-Shuffle lo_16b/hi_16b planar nibbles.",
+            "Branch inside tight inner inference loops or scatter Q4 bytes with dynamic heap LUTs.",
+        ),
+        (
+            "Evaluate MLX-QUANT v3.0.0-alpha.4 TQIR Base-243 GEMV and WHT-128 Metal kernel weights on Apple Silicon.",
+            "Encode 5 trits per byte (3^5=243 <= 256, 1.60 bpw), unpack by rem%3 - 1 into i64, fuse WHT-128 butterfly.",
+            "Decompress ternary blobs to FP16 scratch buffers before matrix multiplication.",
+        ),
+        (
+            "Convert peter.lodri@gmail.com Gemini Takeout archives without leaking private secrets into public repos.",
+            "Run Split-Sanctuary ingester: scrub emails/API tokens/quarantine keywords into private SFT+ORPO while emitting redacted DYADCAP1 capsules.",
+            "Push raw MyActivity JSON, Keep notes, and Mail mbox bodies directly to public git repositories.",
+        ),
+        (
+            "Reprogram -1 ternary weights to +1 or 0 optically using DLP-Link 3D glasses without liquid-crystal damage.",
+            "Invert shutter trigger window by T/2=4166us relative to optical sync IRQ, drive normally-white TN cells with zero-DC 2kHz AC.",
+            "Apply static DC voltage across the LCD flex ribbon or attempt to drive optical weights over VBUS-only USB.",
+        ),
+        (
+            "Couple dichoptic blue/amber lenses with AS7341 spectral sensors while avoiding polarizer black-out.",
+            "Map Roscolux #80 Blue (445nm) to -1 and #21 Amber (630nm) to +1 gated by 515nm UV clock; rotate OLED away from 90-deg null.",
+            "Ignore Malus cos^2(90)=0 crossed-polarizer orthogonal alignment between OLED emitter and DLP lenses.",
+        ),
+        (
+            "Inject 5-axis physical wind momentum and weight decay into an embodied ternary rig.",
+            "Pan [N,E,S,W] 25kHz PWM fans via integer cos/sin Q8 LUT and map overhead -Z downdraft directly to weight decay.",
+            "Run audible low-frequency PWM fans without closed-loop differential airflow stabilization.",
+        ),
+        (
+            "Operate the Smart-Glass Optical LoRA rig untethered in a Sovereign Forest Nomad canopy setup.",
+            "Pair 850nm/405nm collar beacon + dichoptic filters over dappled 5800K/10000K canopy flicker and commit latent weights on airborne IMU stride.",
+            "Depend on wall-powered HDMI/AC studio equipment when running in the forest.",
         ),
     ];
 
@@ -343,6 +403,8 @@ pub fn build_training_corpus(
         "dyad-foundations.md",
         "dyad-language-proposal.md",
         "constellation-8b-is.md",
+        "omnispherepop-hf-ayeos.md",
+        "smart-glass-optical-lora.md",
         "research-synthesis.md",
         "ultra-wire.md",
         "refuge.md",
@@ -541,7 +603,7 @@ mod tests {
 
         let summary = build_training_corpus(root, &out_dir, Some(&tele_tmp)).unwrap();
         assert!(summary.essence_records == 63);
-        assert!(summary.systems_asm_records == 24);
+        assert!(summary.systems_asm_records == 36);
         assert!(summary.telemetry_records >= 1);
         assert_eq!(
             summary.total_records,

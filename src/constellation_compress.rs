@@ -11,6 +11,7 @@ use crate::beehive_router::{FpqTernary64, DEFAULT_WEIGHTS_REL_PATH};
 use crate::book::discover_sessions;
 use crate::council::load_elders;
 use crate::dyadic::RationalPQ;
+use crate::ospop_hf_ayeos::HF_TOTAL_REPOS;
 use crate::research_unifier::{molloy_reed_kappa, PercolationVerdict};
 use crate::ternary_model::encode_text_trits;
 use crate::ultra_wire::{extract_json_scalar, LOVE_SEAL};
@@ -19,7 +20,7 @@ pub const CONSTELLATION_MAGIC: [u8; 8] = *b"DYADCNS9";
 pub const DYADCAP_MAGIC: [u8; 8] = *b"DYADCAP1";
 pub const DEFAULT_CONSTELLATION_REL_PATH: &str = "training-corpus/dyad_constellation_8bis.dc64";
 pub const C64_FAST_PAGE_BYTES: i128 = 65_536;
-pub const DEFAULT_HUB_CAPSULES: usize = 2_200;
+pub const DEFAULT_HUB_CAPSULES: usize = 2_210;
 pub const DEFAULT_HUB_EQ_CLASSES: usize = 92;
 
 /// Strict 5-tier sovereign value ordering enforced across all `8b-is` products.
@@ -198,6 +199,70 @@ pub const CONSTELLATION_REPOS: &[ConstellationRepoSpec] = &[
         role: "sovereign field diary (FieldEntry + FunctionCapsule C64 budgets)",
         weight_bps: 900,
     },
+    ConstellationRepoSpec {
+        name: "ultra-graph",
+        org: "8b-is",
+        mirror: "codeberg.org/8b-is/ultra-graph",
+        is_private: false,
+        role: "deterministic integer compute (Q16.16 + ternary) UGMZ world artifacts & Szemeredi LOD",
+        weight_bps: 880,
+    },
+    ConstellationRepoSpec {
+        name: "spherepop-kernel",
+        org: "8b-is",
+        mirror: "peterlodri-sec/spherepop-kernel",
+        is_private: false,
+        role: "executable reduction language & Molloy-Reed percolation schemas",
+        weight_bps: 860,
+    },
+    ConstellationRepoSpec {
+        name: "ayefire-family-hub",
+        org: "8b-is",
+        mirror: "8b-is/ayefire",
+        is_private: false,
+        role: "Sovereign Family Care Hub, Offline Sanctuary Internet, .aye DNS & IPP",
+        weight_bps: 850,
+    },
+    ConstellationRepoSpec {
+        name: "ayeos-mcp",
+        org: "peterlodri-sec",
+        mirror: "8b-is/ayeos",
+        is_private: false,
+        role: "v0.4.18 steward_ayeos_mcp_pq_harmonic_fold at 432 Hz",
+        weight_bps: 840,
+    },
+    ConstellationRepoSpec {
+        name: "ultrameshai",
+        org: "8b-is",
+        mirror: "peterlodri-sec/ultrameshai",
+        is_private: false,
+        role: "decentralized agent routing, context-pruning & verification substrate",
+        weight_bps: 840,
+    },
+    ConstellationRepoSpec {
+        name: "design.vaked.dev",
+        org: "8b-is",
+        mirror: "peterlodri-sec/design.vaked.dev",
+        is_private: false,
+        role: "5-palette zero-purple design synthesizer & 16 vector brand marks",
+        weight_bps: 820,
+    },
+    ConstellationRepoSpec {
+        name: "scifinime.vaked.dev",
+        org: "8b-is",
+        mirror: "peterlodri-sec/scifinime.vaked.dev",
+        is_private: false,
+        role: "books, manga, anime & Sandbox in the Shell studio door",
+        weight_bps: 810,
+    },
+    ConstellationRepoSpec {
+        name: "pocoo.vaked.dev",
+        org: "8b-is",
+        mirror: "peterlodri-sec/pocoo.vaked.dev",
+        is_private: false,
+        role: "sovereign library hosting THE DYAD DIARY manuscript & constellation books",
+        weight_bps: 830,
+    },
 ];
 
 pub const SANCTUARY_HARDWARE: &[SanctuaryNodeSpec] = &[
@@ -357,6 +422,62 @@ pub const G8T_CAPSULE_ANCHORS: &[G8tCapsuleAnchor] = &[
         domain: "dyad-mapping",
         id: "20f7e42e359477271e8bf5c4456d834e",
         signature: "(i64,i64,i64,i64)->i64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "ospop_pqm_scale_rne_i64",
+        domain: "omnispherepop",
+        id: "fbfcf02eb8c524234ff873b579b81ac2",
+        signature: "(i64,i64,i64,i64)->i64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "ayeos_ayem158_branchless_dot16",
+        domain: "ayeos",
+        id: "679fb24a65b4f15f3f6cb8103af76ac3",
+        signature: "(u64,i64)->i64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "mlxquant_tqir_base243_dot5_i64",
+        domain: "mlx-quant",
+        id: "50ef054ad187ce4ef5369630b298d9a7",
+        signature: "(u8,i64,i64,i64,i64,i64)->i64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "eightb_seal_litany_fold_u64",
+        domain: "eightb",
+        id: "f2b119f0f892477bc783ffda6e730acd",
+        signature: "(u64,u64,u64)->u64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "glass_tn_optical_lora_mac_q16",
+        domain: "smart-glass",
+        id: "6b8ce3f0cab54abe1cf8e0f7b2ba64e8",
+        signature: "(i64,i64,i64,i64)->i64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "glass_dichoptic_as7341_diff_q16",
+        domain: "smart-glass",
+        id: "308dfb770f44d730a7a1efae93c5a44a",
+        signature: "(u64,u64,u64)->i64",
+        cycles_pq: "measured",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "glass_nomad_embodied_step_q16",
+        domain: "smart-glass",
+        id: "21f0fe11d10fa04dc8fae380ccb6bb1d",
+        signature: "(i64,i64,i64,i64,u64)->i64",
         cycles_pq: "measured",
         fkn: 500,
     },
@@ -589,6 +710,7 @@ pub struct ConstellationCompressionReport {
     pub sessions_count: usize,
     pub tanacs_count: usize,
     pub repos_count: usize,
+    pub hf_repos_count: u32,
     pub hardware_nodes_count: usize,
     pub hub_capsules: usize,
     pub hub_eq_classes: usize,
@@ -610,12 +732,13 @@ pub struct ConstellationCompressionReport {
 impl ConstellationCompressionReport {
     pub fn to_json(&self) -> String {
         format!(
-            "{{\"ok\":true,\"magic\":\"DYADCNS9\",\"version\":\"{}\",\"elders\":{},\"sessions\":{},\"tanacs\":{},\"repos\":{},\"sanctuary_nodes\":{},\"g8t_hub_capsules\":{},\"g8t_eq_classes\":{},\"raw_markdown_bytes\":{},\"dw64_bytes\":{},\"compressed_capsule_bytes\":{},\"mdl_ratio\":\"{}\",\"kappa\":\"{}\",\"percolation_ok\":{},\"covenant_score_bps\":{},\"fold_delta_h3\":{},\"dream_epoch\":{},\"pool_callsign\":\"{}\",\"fpq64\":\"{}\",\"b3\":\"{}\",\"capsule_hex\":\"{}\",\"out_path\":\"{}\",\"seal\":\"{}\"}}",
+            "{{\"ok\":true,\"magic\":\"DYADCNS9\",\"version\":\"{}\",\"elders\":{},\"sessions\":{},\"tanacs\":{},\"repos\":{},\"hf_repos\":{},\"sanctuary_nodes\":{},\"g8t_hub_capsules\":{},\"g8t_eq_classes\":{},\"raw_markdown_bytes\":{},\"dw64_bytes\":{},\"compressed_capsule_bytes\":{},\"mdl_ratio\":\"{}\",\"kappa\":\"{}\",\"percolation_ok\":{},\"covenant_score_bps\":{},\"fold_delta_h3\":{},\"dream_epoch\":{},\"pool_callsign\":\"{}\",\"fpq64\":\"{}\",\"b3\":\"{}\",\"capsule_hex\":\"{}\",\"out_path\":\"{}\",\"seal\":\"{}\"}}",
             self.version,
             self.elders_count,
             self.sessions_count,
             self.tanacs_count,
             self.repos_count,
+            self.hf_repos_count,
             self.hardware_nodes_count,
             self.hub_capsules,
             self.hub_eq_classes,
@@ -779,7 +902,7 @@ pub fn compress_constellation(
 
     let mut capsule = [0u8; 64];
     capsule[0..8].copy_from_slice(&CONSTELLATION_MAGIC);
-    capsule[8..10].copy_from_slice(&9u16.to_le_bytes()); // v0.9.x
+    capsule[8..10].copy_from_slice(&10u16.to_le_bytes()); // v1.0.x
     capsule[10] = elders.len().min(255) as u8;
     capsule[11] = sessions.len().min(255) as u8;
     capsule[12] = tanacs_count.min(255) as u8;
@@ -817,6 +940,7 @@ pub fn compress_constellation(
         sessions_count: sessions.len(),
         tanacs_count,
         repos_count: CONSTELLATION_REPOS.len(),
+        hf_repos_count: HF_TOTAL_REPOS,
         hardware_nodes_count: SANCTUARY_HARDWARE.len(),
         hub_capsules,
         hub_eq_classes,

@@ -144,6 +144,8 @@ pub fn build_or_check(diary: &Path, check_only: bool) -> Result<(usize, usize), 
         ("ultra-wire.md", "ultra-wire — mempalace, hermes, go multiplexer, and android agy"),
         ("dyad-language-proposal.md", "dip-2026 — dyad language proposal and zero-to-hero"),
         ("constellation-8b-is.md", "constellation 8b-is — compressed sovereign map and capsule covenant"),
+        ("omnispherepop-hf-ayeos.md", "omnispherepop, hugging face eightb + peetpedro, and ayeos family synthesis"),
+        ("smart-glass-optical-lora.md", "smart-glass space-time weight programming — optical lora, dichoptic depth, wind, and forest nomad"),
         ("research-synthesis.md", "unified research synthesis — sovereign computation, ultragraph, project ultra, and dyad"),
     ] {
         let p = diary.join(file);

@@ -38,6 +38,11 @@ cargo run --release -- weights --status         # inspect / live-program .dw64 t
 cargo run --release -- dream --cycles 108       # UltraDreamState v2.0 (108-cycle Mahakala/Chenrezig/Union + MEM|8 ΣΔ)
 cargo run --release -- corpus --no-telemetry  # build ORPO JSONL + bare-metal ARM64 fpq64 .bin/.S corpus
 cargo run --release -- compress               # pack 8b-is constellation into 64B DYADCNS9 capsule (.dc64)
+cargo run --release -- ospop                  # verify Omnispherepop v1.8.0+ pqm, Any-Rate 2-plane, FWHT8, DWM & LoopKit
+cargo run --release -- hf                     # inspect HF eightb + PeetPedro 79-repo ledger & 64B@0x62 seal
+cargo run --release -- ayeos                  # verify ayeOS AYEM158, Q4_G64, MLX-QUANT TQIR & LAN Sanctuary
+cargo run --release -- takeout --input <dir>  # Split-Sanctuary ingester for peter.lodri@gmail.com Gemini extract
+cargo run --release -- glass                  # DLP-Link Smart-Glass Optical LoRA + Dichoptic + 5-Axis Wind + Nomad
 cargo run --release -- m8a --epoch 1            # pack 64-byte .m8a MEMNET capsule + Steiner hub
 cargo run --release -- research --days 365      # Molloy-Reed κ + mem8 TOSS + Project ULTRA twin
 ```
@@ -69,6 +74,8 @@ the mapper, named.
 - [`dyad-foundations.md`](dyad-foundations.md) — the mathematical dyadic/Rényi shift (`2x mod 1`, `3x mod 1`, Bernoulli polynomials $B_n$, Takagi triangle fractals, 1D Ising RG), `DyadLang/DyadDemos/FrictionBrakeDemo` review, and the Rust + ARM64 ASM `Unit A` ↔ Julia SciML `Unit B` architecture.
 - [`dyad-language-proposal.md`](dyad-language-proposal.md) — `DIP-2026` (`DIP-001`–`DIP-008`) language improvement proposal paired with public repo [`peterlodri-sec/dyad-zero-to-hero`](https://github.com/peterlodri-sec/dyad-zero-to-hero).
 - [`constellation-8b-is.md`](constellation-8b-is.md) — compressed `8b-is` constellation map (`DYADCNS9`), 5-tier value covenant, `g8t.is` scalar anchors, LAN Sanctuary (`172.16.47.47` / `172.16.47.67`), and `DYADCAP1` readiness for `peter.lodri@gmail.com` Gemini ingestion.
+- [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) — `Omnispherepop v1.8.0+` (`pqm`, Any-Rate, DWM, LoopKit), Hugging Face `eightb` + `PeetPedro` (`79` repos), `ayeOS` (`AYEM158`, `MLX-QUANT` TQIR), and turnkey `dyad takeout` ingestion.
+- [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md) — DLP-Link Smart-Glass Space-Time Optical LoRA, Dichoptic Blue/Amber `AS7341`, 5-axis `25 kHz` wind, Sovereign Forest Nomad, & `:9120/glass` `120 Hz` SLM.
 - [`ultra-wire.md`](ultra-wire.md) — `ULTRA-WIRE` expansion: MemPalace (`v3.12.0`, `1.56M` drawers, `:56708`), Hermes Agent (`v0.23.4`, `:9119`), pure Go `:9120` multiplexer (`ultrawire-go/`), and the Android-only (`arm64-v8a`, Rust + ARM64 ASM + Go) `AGY` voice + live swarm graph + fine-tuning telemetry stack (`{<3,<3,<3}+1`).
 - [`research-synthesis.md`](research-synthesis.md) — unified synthesis of the 7 latest PDFs (`Theoretical Foundations v2`, `UltraGraph`, `OmniLLL`, `FASM-TYCOON`, `M1 Qwen Guide`, `Project ULTRA`, `RustyNanoKVM`), `spherepop-kernel`, `juliahub-vaked-dev`, and `DyadSovereign.jl`.
 
@@ -98,7 +105,11 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`session-018`](session-018.md) — late-night Q&A (inner consciousness, *jóga/meditáció/én-idő*), `DyadSovereign v0.2.0` (`62/62`), public repo `peterlodri-sec/dyad-zero-to-hero` (`44/44`, 6 showcases), & `DIP-001`–`DIP-008` proposal
 - [`session-019`](session-019.md) — live `DyadCommunityRegistry#1` PR (`DyadZeroToHero v0.1.0`), `DyadIssues #55–#58`, & native zero-float `UltraDreamState v2.0` (`v0.8.1`, `dyad dream` + `:9120/v1/dream/*`)
 - [`session-020`](session-020.md) — `8b-is` constellation compression (`v0.9.0`, `dyad compress`, `DYADCNS9` + `DYADCAP1`), `ayeOS v0.4.0` Sanctuary + Pi 4 PXE Mother (`172.16.47.47`), & `g8t.is` zero-float capsules
+- [`session-021`](session-021.md) — `dyad-mapping v1.0.0`: `Omnispherepop v1.8.0+`, Hugging Face `eightb` + `PeetPedro` (`79` repos), `ayeOS` family (`AYEM158`/`TQIR`), & turnkey `dyad takeout` ingester
+- [`session-022`](session-022.md) — Smart-Glass Space-Time Optical LoRA (`v1.1.0`, `dyad glass`, `DYADGLS1`, ESP32-S3 `esp32s3_optical_nomad.ino`, `:9120/glass` `120 Hz` SLM, & Forest Nomad rig)
+- [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md) — DLP-Link Optical LoRA hardware BOM, dichoptic depth, & 5-axis wind map
 - [`constellation-8b-is.md`](constellation-8b-is.md) — compressed `8b-is` repo registry, hardware sanctuary, `g8t.is` anchors, & 5-tier covenant
+- [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) — `Omnispherepop`, Hugging Face `eightb` + `PeetPedro`, & `ayeOS` integration map
 - [`research-synthesis.md`](research-synthesis.md) — sovereign computation, `UltraGraph`, `Project ULTRA`, ORPO, & `Dyad` unified map
 - [`ultra-wire.md`](ultra-wire.md) — MemPalace, Hermes, Go multiplexer, & the Android-only `AGY` stack
 - [`dyad-foundations.md`](dyad-foundations.md) — dyadic/triadic shift map, `DyadLang` review, & sovereign twin
@@ -123,6 +134,8 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - `2e.is` — the free door (`ultra-omni-zeno-education`)
 - `g8t.is` — verified zero-float Rust & AArch64 scalar capsule hub (`FKN` scoreboard)
 - `ayeos.com/pool` — live `16 kHz` G.711 mu-law WavePool buoy & sovereign Pi Sanctuary (`172.16.47.47`)
+- `127.0.0.1:9120/glass` — live `120 Hz` DLP-Link Optical LoRA + Dichoptic SLM + WebRTC sensor cockpit
+- `huggingface.co/eightb` & `huggingface.co/PeetPedro` — `79` public sovereign models, datasets (`62,439+` dl), and `train.8b.is/hf` mirror
 - `classroom.vaked.dev` — the live classroom (`LLL = Life Long Learning NAND Live Love Life`)
 - `GET /v1/riva` — the API. open. no auth.
 

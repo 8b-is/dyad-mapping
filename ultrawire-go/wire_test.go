@@ -659,3 +659,60 @@ func BenchmarkWriteWSFrame(b *testing.B) {
 		}
 	}
 }
+
+func TestSmartGlassEndpoints(t *testing.T) {
+	hub := NewHub("am_michael", t.TempDir()+"/dogfood.jsonl")
+	srv := httptest.NewServer(hub.Handler())
+	defer srv.Close()
+
+	// 1. GET /glass serves zero-purple 120Hz DLP-Link cockpit.
+	pageResp, err := http.Get(srv.URL + "/glass")
+	if err != nil {
+		t.Fatalf("GET /glass: %v", err)
+	}
+	pageBytes, _ := io.ReadAll(pageResp.Body)
+	_ = pageResp.Body.Close()
+	page := string(pageBytes)
+	if pageResp.StatusCode != http.StatusOK || !strings.Contains(page, "DLP-LINK") {
+		t.Fatalf("unexpected /glass page status=%d len=%d", pageResp.StatusCode, len(page))
+	}
+	if strings.Contains(strings.ToLower(page), "#9558b2") {
+		t.Fatal("/glass page must never contain purple #9558b2")
+	}
+
+	// 2. GET /v1/glass/status returns DYADGLS1 status JSON.
+	stResp, err := http.Get(srv.URL + "/v1/glass/status")
+	if err != nil {
+		t.Fatalf("GET /v1/glass/status: %v", err)
+	}
+	var stDoc map[string]any
+	if err := json.NewDecoder(stResp.Body).Decode(&stDoc); err != nil {
+		t.Fatalf("decode glass status: %v", err)
+	}
+	_ = stResp.Body.Close()
+	if stDoc["ok"] != true || stDoc["magic"] != "DYADGLS1" {
+		t.Fatalf("unexpected /v1/glass/status: %+v", stDoc)
+	}
+
+	// 3. POST /v1/glass/step computes dichoptic diff and seals smart_glass envelope.
+	stepResp, err := http.Post(
+		srv.URL+"/v1/glass/step",
+		"application/json",
+		strings.NewReader(`{"target":"al-Biruni","warm_630":4200,"cold_445":1200,"uv_515":960,"azimuth_deg":45,"downdraft_pwm":48}`),
+	)
+	if err != nil {
+		t.Fatalf("POST /v1/glass/step: %v", err)
+	}
+	var stepDoc map[string]any
+	if err := json.NewDecoder(stepResp.Body).Decode(&stepDoc); err != nil {
+		t.Fatalf("decode glass step: %v", err)
+	}
+	_ = stepResp.Body.Close()
+	if stepResp.StatusCode != http.StatusOK || stepDoc["ok"] != true {
+		t.Fatalf("unexpected /v1/glass/step: %d %+v", stepResp.StatusCode, stepDoc)
+	}
+	env, _ := stepDoc["envelope"].(string)
+	if k, _, err := VerifyGoEnvelope(env); err != nil || k != "smart_glass" {
+		t.Fatalf("invalid smart_glass envelope: kind=%q err=%v", k, err)
+	}
+}

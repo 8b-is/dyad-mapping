@@ -303,6 +303,9 @@ func (h *Hub) Handler() http.Handler {
 	mux.HandleFunc("/v1/homepod/status", h.handleHomePodStatus)
 	mux.HandleFunc("/v1/homepod/control", h.handleHomePodControl)
 	mux.HandleFunc("/v1/grouploop/ingest", h.handleGroupLoopIngest)
+	mux.HandleFunc("/glass", h.handleSmartGlassPage)
+	mux.HandleFunc("/v1/glass/status", h.handleGlassStatus)
+	mux.HandleFunc("/v1/glass/step", h.handleGlassStep)
 	mux.HandleFunc("/ws/agy-graph", h.handleWebSocketGraph)
 	return mux
 }

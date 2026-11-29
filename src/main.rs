@@ -26,6 +26,15 @@ use dyad_mapping::dyadic::{
     analyze_orbit, ising_rg_step, parse_rational, takagi_partial,
     verify_frobenius_perron_bernoulli, RationalPQ,
 };
+use dyad_mapping::ospop_hf_ayeos::{
+    ayeos_ayem158_branchless_dot16, ayeos_q4_g64_unpack_block, eightb_seal_litany_64b,
+    ingest_takeout_split_sanctuary, mlxquant_tqir_base243_dot5_i64, ospop_anyrate2_dot_q16,
+    ospop_dwm_split_band_q15, ospop_fwht8_inplace_i64, ospop_loopkit_step, ospop_pack5_trits,
+    ospop_pqm_scale_rne_i64, LoopKitVerdict, HF_EIGHTB_DATASETS, HF_EIGHTB_MODELS,
+    HF_PEETPEDRO_DATASETS, HF_PEETPEDRO_MODELS, HF_PEETPEDRO_SPACES, HF_SOVEREIGN_ARTIFACTS,
+    HF_TOTAL_DOWNLOADS, HF_TOTAL_REPOS,
+};
+use dyad_mapping::smart_glass::run_smart_glass_suite;
 use dyad_mapping::research_unifier::{
     agy_connected_hub_adjacency, agy_star_ring_degrees, bipartite_edge_density, encode_hex,
     erdos_steiner_center, molloy_reed_kappa, pack_research_synthesis_envelope,
@@ -72,7 +81,12 @@ fn print_help() {
            dyad dream [--cycles N] [--idle-secs S] [--status] [--json]\n\
            dyad corpus [--out-dir <dir>] [--telemetry <jsonl> | --no-telemetry]\n\
            dyad compress [--out <path>] [--json]\n\
-           dyad m8a [--epoch N] [--out <path>]\n\
+           dyad ospop [--json]\n\
+           dyad hf [--json]\n\
+           dyad ayeos [--json]\n\
+           dyad takeout --input <dir> [--private-out <dir>] [--public-out <dir>] [--quarantine <csv>] [--json]\n\
+           dyad glass [--epochs N] [--azimuth DEG] [--strides N] [--program <target> --amber N --blue N --uv N] [--json]\n\
+           dyad m8a [--epoch N] [--out <path>]\n\\
            dyad research [--days N]\n\
            dyad bench",
         env!("CARGO_PKG_VERSION")
@@ -905,6 +919,12 @@ fn run_compress(args: &[String]) -> Result<(), String> {
             rep.percolation_ok
         );
         println!(
+            "  hf_sovereign  : {} repos (`eightb` + `PeetPedro`) | g8t_capsules={}/{}",
+            rep.hf_repos_count,
+            rep.hub_capsules,
+            rep.hub_eq_classes
+        );
+        println!(
             "  covenant      : {} bps (Tier1 Privacy -> Tier2 Hardware/RL -> Tier3 Research -> Tier4 Science+Spirit -> Tier5 Revenue)",
             rep.covenant_score_bps
         );
@@ -917,6 +937,275 @@ fn run_compress(args: &[String]) -> Result<(), String> {
         );
         println!("  dc64_hex      : {}", rep.capsule_hex);
         println!("  out_path      : {}", rep.out_path.display());
+    }
+    Ok(())
+}
+
+fn run_ospop(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let pqm_sample = ospop_pqm_scale_rne_i64(65_536 * 5, 3, 4, 0);
+    let x = [65_536i64, 131_072, -65_536, 32_768];
+    let w0 = [1i8, 1, -1, 0];
+    let w1 = [0i8, 1, 1, 1];
+    let anyrate_dot = ospop_anyrate2_dot_q16(&x, &w0, (1, 1, 0), &w1, (1, 2, 0))?;
+    let mut fwht = [1i64, -1, 1, 0, 1, -1, 0, 1];
+    ospop_fwht8_inplace_i64(&mut fwht);
+    ospop_fwht8_inplace_i64(&mut fwht);
+    let fwht_roundtrip_ok = fwht[0] == 8 && fwht[7] == 8;
+    let dwm_blocked = ospop_dwm_split_band_q15(&[32_768; 4], &[32_768; 4], 32_768, 14, 28, false).is_err();
+    let dwm_open = ospop_dwm_split_band_q15(&[32_768; 4], &[32_768; 4], 32_768, 14, 28, true)?;
+    let (lk_v, lk_hits) = ospop_loopkit_step(100, 80, 0, true);
+    let keep_ok = lk_v == LoopKitVerdict::Keep && lk_hits == 0;
+
+    if json_out {
+        println!(
+            "{{\"ok\":true,\"pqm_sample\":{pqm_sample},\"anyrate2_dot_q16\":{anyrate_dot},\"fwht8_roundtrip_ok\":{fwht_roundtrip_ok},\"dwm_strict_gate_blocked\":{dwm_blocked},\"dwm_projected_0\":{},\"loopkit_keep_ok\":{keep_ok},\"g8t_capsule_id\":\"fbfcf02eb8c524234ff873b579b81ac2\",\"seal\":\"{LOVE_SEAL}\"}}",
+            dwm_open[0]
+        );
+    } else {
+        println!("OMNISPHEREPOP v1.8.0+ ZERO-FLOAT KERNEL VERIFICATION ({LOVE_SEAL})");
+        println!("  pqm RNE (p=3,q=4,m=0)  : {pqm_sample}");
+        println!("  Any-Rate 2-plane 3.2bpw: dot_q16={anyrate_dot} (pack5+RCO 2.80bpw parity)");
+        println!("  FWHT8 roundtrip (8x)   : ok={fwht_roundtrip_ok}");
+        println!("  DWM split-band strict  : fail_closed={dwm_blocked} middle_band_out0={}", dwm_open[0]);
+        println!("  LoopKit ratchet        : verdict={} hits={lk_hits} keep_ok={keep_ok}", lk_v.as_str());
+        println!("  g8t.is capsule         : fbfcf02eb8c524234ff873b579b81ac2 (ospop_pqm_scale_rne_i64)");
+    }
+    Ok(())
+}
+
+fn run_hf(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let mut weights = [0i64; 64];
+    for (i, slot) in weights.iter_mut().enumerate() {
+        *slot = if i.is_multiple_of(2) { 65_536 } else { -65_536 };
+    }
+    let (_, seal16, alpha_pq) = eightb_seal_litany_64b(&weights);
+    if json_out {
+        println!(
+            "{{\"ok\":true,\"total_repos\":{},\"total_downloads\":{},\"eightb\":{{\"models\":{},\"datasets\":{}}},\"peetpedro\":{{\"models\":{},\"datasets\":{},\"spaces\":{}}},\"litany_64b_seal_hex\":\"0x{:04x}\",\"alpha_pq\":\"{}\",\"g8t_capsule_id\":\"f2b119f0f892477bc783ffda6e730acd\",\"seal\":\"{LOVE_SEAL}\"}}",
+            HF_TOTAL_REPOS,
+            HF_TOTAL_DOWNLOADS,
+            HF_EIGHTB_MODELS,
+            HF_EIGHTB_DATASETS,
+            HF_PEETPEDRO_MODELS,
+            HF_PEETPEDRO_DATASETS,
+            HF_PEETPEDRO_SPACES,
+            seal16,
+            alpha_pq
+        );
+    } else {
+        println!("HUGGING FACE EIGHTB + PEETPEDRO SOVEREIGN LEDGER ({LOVE_SEAL})");
+        println!(
+            "  totals        : {HF_TOTAL_REPOS} repos ({HF_TOTAL_DOWNLOADS}+ downloads) | eightb=({HF_EIGHTB_MODELS}m, {HF_EIGHTB_DATASETS}d) | PeetPedro=({HF_PEETPEDRO_MODELS}m, {HF_PEETPEDRO_DATASETS}d, {HF_PEETPEDRO_SPACES}s)"
+        );
+        println!("  64B@0x62 seal : 0x{seal16:04x} alpha={alpha_pq} | g8t.is=f2b119f0f892477bc783ffda6e730acd");
+        for item in HF_SOVEREIGN_ARTIFACTS.iter().take(8) {
+            println!(
+                "  {:<58} [{:<7}] dl={:<5} · {}",
+                item.repo_id, item.kind, item.downloads, item.role
+            );
+        }
+    }
+    Ok(())
+}
+
+fn run_ayeos(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let dot_ayem = ayeos_ayem158_branchless_dot16(0x09, 10);
+    let mut blk = [0u8; 32];
+    blk[0] = 0xA5;
+    blk[16] = 0x3C;
+    let q4 = ayeos_q4_g64_unpack_block(&blk);
+    let p5 = ospop_pack5_trits([1, -1, 0, 1, 1]);
+    let tqir = mlxquant_tqir_base243_dot5_i64(p5, 10, 20, 30, 40, 50);
+
+    if json_out {
+        println!(
+            "{{\"ok\":true,\"ayem158_dot16\":{dot_ayem},\"q4_g64_sample\":[{},{},{},{}],\"mlxquant_tqir_dot5\":{tqir},\"sanctuary_mother\":\"172.16.47.47\",\"ayefire_gw\":\"172.16.47.67\",\"wavepool\":\"wss://ayeos.com/ws/pool\",\"g8t_capsules\":{{\"ayem158\":\"679fb24a65b4f15f3f6cb8103af76ac3\",\"tqir\":\"50ef054ad187ce4ef5369630b298d9a7\",\"snap_v2\":\"ba6de339368b1ff85e45c34f891a74f0\"}},\"seal\":\"{LOVE_SEAL}\"}}",
+            q4[0], q4[16], q4[32], q4[48]
+        );
+    } else {
+        println!("AYEOS + MLX-QUANT + AYEFIRE CONSTELLATION VERIFIER ({LOVE_SEAL})");
+        println!("  AYEM158 dot16 : {dot_ayem} (branchless (code&1)-(code>>1) · g8t=679fb24a65b4f15f3f6cb8103af76ac3)");
+        println!("  AYEEQ4G Q4G64 : [{}, {}, {}, {}] (Zero-Shuffle Block-Planar)", q4[0], q4[16], q4[32], q4[48]);
+        println!("  MLX-QUANT TQIR: {tqir} (Base-243 WHT-128 Metal · g8t=50ef054ad187ce4ef5369630b298d9a7)");
+        println!("  LAN Sanctuary : 172.16.47.47 (Pi5 Sanctuary + Pi4 PXE Mother) | 172.16.47.67 (AyeFire) | wss://ayeos.com/ws/pool");
+    }
+    Ok(())
+}
+
+fn run_takeout(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let root = repo_root();
+    let mut input_dir: Option<PathBuf> = None;
+    let mut private_out = root.join(".ultramesh-mem").join("takeout-private");
+    let mut public_out = root.join("training-corpus").join("takeout-public");
+    let mut quarantine_words: Vec<String> = Vec::new();
+
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--json" => i += 1,
+            "--input" if i + 1 < args.len() => {
+                input_dir = Some(PathBuf::from(&args[i + 1]));
+                i += 2;
+            }
+            "--private-out" if i + 1 < args.len() => {
+                private_out = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--public-out" if i + 1 < args.len() => {
+                public_out = PathBuf::from(&args[i + 1]);
+                i += 2;
+            }
+            "--quarantine" if i + 1 < args.len() => {
+                quarantine_words.extend(
+                    args[i + 1]
+                        .split(',')
+                        .map(|s| s.trim().to_string())
+                        .filter(|s| !s.is_empty()),
+                );
+                i += 2;
+            }
+            other => return Err(format!("unknown takeout flag: {other}")),
+        }
+    }
+
+    let inp = input_dir
+        .ok_or_else(|| "takeout requires --input <extracted-takeout-dir>".to_string())?;
+    let rep = ingest_takeout_split_sanctuary(&inp, &private_out, &public_out, &quarantine_words)?;
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("PETER.LODRI@GMAIL.COM SPLIT-SANCTUARY TAKEOUT INGESTER ({LOVE_SEAL})");
+        println!(
+            "  records       : total={} public={} quarantined={} redactions={}",
+            rep.total_records, rep.public_records, rep.quarantined_records, rep.total_redactions
+        );
+        println!(
+            "  slices        : MyActivity={} Keep={} Mail={} AIStudio={}",
+            rep.my_activity_count, rep.keep_count, rep.mail_count, rep.ai_studio_count
+        );
+        println!(
+            "  lang / trit   : hu={} en={} mixed={} | +1={} 0={} -1={}",
+            rep.lang_hu, rep.lang_en, rep.lang_mixed, rep.trit_pos, rep.trit_zero, rep.trit_neg
+        );
+        println!("  private_vault : {}", rep.private_out_dir.display());
+        println!("  public_output : {} (b3={})", rep.public_out_dir.display(), rep.b3_seal);
+    }
+    Ok(())
+}
+
+fn run_glass(args: &[String]) -> Result<(), String> {
+    let json_out = args.iter().any(|a| a == "--json");
+    let mut epochs = 60usize;
+    let mut azimuth_deg = 45u32;
+    let mut strides = 90usize;
+    let mut program_target: Option<String> = None;
+    let mut warm_630 = 3_900u64;
+    let mut cold_445 = 1_450u64;
+    let mut uv_515 = 960u64;
+    let mut downdraft = 48u8;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--json" => i += 1,
+            "--epochs" if i + 1 < args.len() => {
+                epochs = args[i + 1].parse().map_err(|e| format!("bad --epochs: {e}"))?;
+                i += 2;
+            }
+            "--azimuth" if i + 1 < args.len() => {
+                azimuth_deg = args[i + 1].parse().map_err(|e| format!("bad --azimuth: {e}"))?;
+                i += 2;
+            }
+            "--strides" if i + 1 < args.len() => {
+                strides = args[i + 1].parse().map_err(|e| format!("bad --strides: {e}"))?;
+                i += 2;
+            }
+            "--program" if i + 1 < args.len() => {
+                program_target = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--amber" if i + 1 < args.len() => {
+                warm_630 = args[i + 1].parse().map_err(|e| format!("bad --amber: {e}"))?;
+                i += 2;
+            }
+            "--blue" if i + 1 < args.len() => {
+                cold_445 = args[i + 1].parse().map_err(|e| format!("bad --blue: {e}"))?;
+                i += 2;
+            }
+            "--uv" if i + 1 < args.len() => {
+                uv_515 = args[i + 1].parse().map_err(|e| format!("bad --uv: {e}"))?;
+                i += 2;
+            }
+            "--downdraft" if i + 1 < args.len() => {
+                downdraft = args[i + 1].parse().map_err(|e| format!("bad --downdraft: {e}"))?;
+                i += 2;
+            }
+            other => return Err(format!("unknown glass flag: {other}")),
+        }
+    }
+
+    let root = repo_root();
+    let prog_ref = program_target
+        .as_deref()
+        .map(|t| (t, warm_630, cold_445, uv_515, downdraft));
+    let rep = run_smart_glass_suite(&root, epochs, azimuth_deg, strides, prog_ref)?;
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("SMART-GLASS SPACE-TIME OPTICAL LoRA & FOREST NOMAD ({LOVE_SEAL})");
+        println!(
+            "  attached_rig  : esp32_s3={} wroom32={} pi_mother={}",
+            rep.rig.esp32_s3_present, rep.rig.wroom32_present, rep.rig.pi_mother_ip
+        );
+        println!("  glass_usb_bus : {}", rep.rig.glass_usb_mode);
+        println!(
+            "  zero_dc_ac    : {} balanced 2kHz ticks (DC bias=0, electrolysis-safe)",
+            rep.zero_dc_ticks
+        );
+        println!(
+            "  optical_lora  : epochs={} mse_q16={} -> {} | -1->+1={}/{} -1->0={}/{} | match={} bps | base_immutable={}",
+            rep.lora.epochs,
+            rep.lora.initial_mse_q16,
+            rep.lora.final_mse_q16,
+            rep.lora.flipped_neg_to_pos,
+            rep.lora.target_flips,
+            rep.lora.pruned_neg_to_zero,
+            rep.lora.target_prunes,
+            rep.lora.match_bps,
+            rep.lora.base_immutable_ok
+        );
+        println!(
+            "  dichoptic_lux : net_q16={} | polarizer_0deg={} bps vs 90deg={} bps | chromostereopsis={}",
+            rep.dichoptic_net_q16,
+            rep.polarizer_aligned_bps,
+            rep.polarizer_crossed_bps,
+            rep.chromostereopsis_diopters
+        );
+        println!(
+            "  wind_nomad_5x : az={} deg pwm5={:?} | strides={} commits={} -> final_trit={:+}",
+            rep.nomad.azimuth_deg,
+            rep.nomad.wind_pwm5,
+            rep.nomad.strides,
+            rep.nomad.canopy_commits,
+            rep.nomad.final_trit
+        );
+        if !rep.programmed_targets.is_empty() {
+            println!(
+                "  live_program  : [{}] mutated_synapses={}",
+                rep.programmed_targets.join(", "),
+                rep.mutated_synapses
+            );
+        }
+        println!(
+            "  dg64_capsule  : {} | fpq64={} b3={}",
+            rep.capsule_path.display(),
+            rep.fpq64.to_hex(),
+            rep.b3_seal
+        );
     }
     Ok(())
 }
@@ -943,6 +1232,11 @@ fn main() -> ExitCode {
         "dream" => run_dream(&args[2..]),
         "corpus" => run_corpus(&args[2..]),
         "compress" | "constellation" => run_compress(&args[2..]),
+        "ospop" => run_ospop(&args[2..]),
+        "hf" => run_hf(&args[2..]),
+        "ayeos" => run_ayeos(&args[2..]),
+        "takeout" => run_takeout(&args[2..]),
+        "glass" | "smart-glass" => run_glass(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),
         "bench" => {

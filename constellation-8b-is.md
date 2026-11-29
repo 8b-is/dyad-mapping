@@ -76,6 +76,13 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `dyad_covenant_rank_gate` | `dyad-mapping` | `f599c727c277d15b476dbe938485565c` | `(u64,u64)->i64` |
 | `dyad_rne_shr16_i64` | `dyad-mapping` | `522073ce555901514d63528c8bca1fe6` | `(i64)->i64` |
 | `dyad_solar_surplus_i64` | `dyad-mapping` | `20f7e42e359477271e8bf5c4456d834e` | `(i64,i64,i64,i64)->i64` |
+| `ospop_pqm_scale_rne_i64` | `omnispherepop` | `fbfcf02eb8c524234ff873b579b81ac2` | `(i64,i64,i64,i64)->i64` |
+| `ayeos_ayem158_branchless_dot16` | `ayeos` | `679fb24a65b4f15f3f6cb8103af76ac3` | `(u64,i64)->i64` |
+| `mlxquant_tqir_base243_dot5_i64` | `mlx-quant` | `50ef054ad187ce4ef5369630b298d9a7` | `(u8,i64,i64,i64,i64,i64)->i64` |
+| `eightb_seal_litany_fold_u64` | `eightb` | `f2b119f0f892477bc783ffda6e730acd` | `(u64,u64,u64)->u64` |
+| `glass_tn_optical_lora_mac_q16` | `smart-glass` | `6b8ce3f0cab54abe1cf8e0f7b2ba64e8` | `(i64,i64,i64,i64)->i64` |
+| `glass_dichoptic_as7341_diff_q16` | `smart-glass` | `308dfb770f44d730a7a1efae93c5a44a` | `(u64,u64,u64)->i64` |
+| `glass_nomad_embodied_step_q16` | `smart-glass` | `21f0fe11d10fa04dc8fae380ccb6bb1d` | `(i64,i64,i64,i64,u64)->i64` |
 
 ---
 

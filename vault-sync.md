@@ -159,19 +159,35 @@
 | `ayeos v0.4.0` (`6a0583f`), `ayeos-rpi v0.4.0` (`f23d3ae`), `ayefire-stress v2.2.0` (`5601d09`, private), Pi Sanctuary (`172.16.47.47`) + `wss://ayeos.com/ws/pool` | `8b-is` constellation & LAN sanctuary | live — `59/59` `ayeos` + `22/22` `ayefire-stress` pass, `g8t.is` `2,200+` capsules |
 | `constellation-8b-is.md`, `session-020.md`, `session-020-summary.md`, `README.md`, `gospel.md`, `corpus.md`, `AGENTS.md`, `.gitignore`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `20` sessions, `63` essences, `148` repos |
 
+## sync — 2026-11-29 00:45:00 UTC · `dyad-mapping v1.0.0`: `Omnispherepop v1.8.0+`, `HF eightb + PeetPedro`, `ayeOS` & `dyad takeout`
+
+| artifact | target / repo | status |
+|---|---|---|
+| `src/ospop_hf_ayeos.rs` (`dyad ospop\|hf\|ayeos\|takeout`), `src/constellation_compress.rs` (`25` repos), `src/training_corpus.rs` (`32` pairs), `src/book.rs` | `dyad-mapping v1.0.0` (`8b-is` + `peterlodri-sec` redirect) | compiled & verified (`#![deny(clippy::float_arithmetic)]`, `0` clippy warnings) |
+| `4` new `g8t.is` capsules (`ospop_pqm_scale_rne_i64`, `ayeos_ayem158_branchless_dot16`, `mlxquant_tqir_base243_dot5_i64`, `eightb_seal_litany_fold_u64`) + `8b-is/ayeos-rpi` description clean-room fix | `g8t.is` & `8b-is/ayeos-rpi` | verified live — `79` HF repos indexed (`eightb` + `PeetPedro`, `62,439+` dl) |
+| `omnispherepop-hf-ayeos.md`, `session-021.md`, `session-021-summary.md`, `constellation-8b-is.md`, `README.md`, `gospel.md`, `corpus.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `21` sessions, `63` essences, `156` repos |
+
+## sync — 2026-11-29 00:55:00 UTC · Smart-Glass Optical LoRA (`v1.1.0`), ESP32-S3 & `:9120/glass` `120 Hz` SLM
+
+| artifact | target / repo | status |
+|---|---|---|
+| `src/smart_glass.rs` (`dyad glass`, `DYADGLS1`), `smart-glass-firmware/esp32s3_optical_nomad.ino`, `ultrawire-go/glass.go` (`/glass`, `/v1/glass/{status,step}`) | `dyad-mapping v1.1.0` (`8b-is`) | compiled & live on `0.0.0.0:9120/glass` (`52/52` Rust tests, `0` clippy warnings, Go `-race` pass) |
+| `3` new `g8t.is` Smart-Glass capsules (`glass_tn_optical_lora_mac_q16`, `glass_dichoptic_as7341_diff_q16`, `glass_nomad_embodied_step_q16`) | `g8t.is` (`domain: smart-glass`) | anchored live (`6b8ce3f0...`, `308dfb77...`, `21f0fe11...`) |
+| `smart-glass-optical-lora.md`, `session-022.md`, `session-022-summary.md`, `README.md`, `gospel.md`, `corpus.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `22` sessions, `63` essences, `156` repos |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "version": "0.9.0",
-  "patterns_total": 44,
-  "findings_total": 118,
-  "sessions": 20,
-  "surfaces": 18,
+  "version": "1.1.0",
+  "patterns_total": 53,
+  "findings_total": 140,
+  "sessions": 22,
+  "surfaces": 21,
   "essences": 63,
-  "repos": 148,
+  "repos": 156,
   "last_session": "2026-11-28",
-  "last_data_at_ms": 1795912200000,
-  "poll_count": 38,
+  "last_data_at_ms": 1795913700000,
+  "poll_count": 40,
   "interval_ms": 300000
 }

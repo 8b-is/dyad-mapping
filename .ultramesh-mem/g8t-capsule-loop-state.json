@@ -1,10 +1,10 @@
 {
-  "cycles": 8,
+  "cycles": 9,
   "hub_stats": {
-    "capsules": 2203,
-    "eq_classes": 92
+    "capsules": 2210,
+    "eq_classes": 96
   },
-  "last_salient_synced": 1,
+  "last_salient_synced": 0,
   "last_wa_at": 1795912206,
   "mempalace": {
     "db_exists": true,
@@ -120,6 +120,6 @@
     }
   },
   "total_fkn_minted": 6000,
-  "updated_at": 1795912214,
+  "updated_at": 1795913418,
   "wa_sent_count": 4
 }
