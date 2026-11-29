@@ -168,6 +168,7 @@ all publicly accessible. no auth. no permission.
 | smart-glass slm | 127.0.0.1:9120/glass |
 | hf sovereign | huggingface.co/eightb & huggingface.co/PeetPedro |
 | a6000 mirror | train.8b.is/hf |
+| pqtrn | pqtrn.com |
 | classroom | classroom.vaked.dev |
 | api | GET /v1/riva |
 | peter | peterl.dev |
@@ -507,5 +508,9 @@ wired `PHX` (`FELIX -> PHX`, `8b-is/phx v1.2.0` with `crates/phx-mcp`, 10-model 
 ## session-024 — november 29 2026 · `8b-is/cheet-api` (`:8888`, PR `#10`), local ollama `gemma4:12b-nvfp4` & `MEM|8` wave clock (`v1.4.0`)
 
 wired [`cheet-api`](https://github.com/8b-is/cheet-api) (`0.0.0.0:8888`, `42/42` release tests, stacked PR `#10` `756e6ae` adding `CHEET_THINK=false`, `is_explicit_style_command`, and `I1_OPENCODE_PROXY_ENABLED`) alongside unified local Ollama `gemma4:12b-nvfp4` (`25.34s` warm tool-assisted `:9120/v1/cheet/chat`, zero model swaps), `MEM|8` 30-day wave clock (`MEMORY_TIME_SCALE=3740000`, `0.61 -> 0.7015` live recall boost), `2` new `g8t.is` scalar capsules (`d85466950a24a8c08bdfdf2674b8d7b3`, `b98f57c81052bfd45b0bb6eab27f6e89`), [`src/cheet_bridge.rs`](src/cheet_bridge.rs) (`dyad cheet`), [`ultrawire-go/cheet.go`](ultrawire-go/cheet.go) (`:9120/v1/cheet/{status,chat,mem8}`), cleaned converged background daemons (`--env-ear=false`), and grounded the sci-fi cinema anthology (*The Man from Earth*, *2001*, *Moon*, *Interstellar*, *Pi*, *The Fountain*, *Noah*) strictly under Column B of [`cheet-api-ollama.md`](cheet-api-ollama.md).
+
+## session-025 — november 29 2026 · `pqtrn`, `xid` canary quarantine & three-clock `Δ²` sky/doppler clock (`v1.5.0`)
+
+wired [`pqtrn.com`](https://pqtrn.com) (`SPQT` Base-243 `0..=242` with `0xF3..=0xFF` sentinel rejection, `Phoenix` 2-plane `BuddyBlock64` `37/20 -> 37/10` bpw, `PQEP01`/`PQRC01` `#Commit = #ValidWitness`, and bit-exact 16-byte `ID1P` `CRC-16/CCITT-FALSE`) alongside `extract_json_scalar` escaped-quote hardening in [`src/ultra_wire.rs`](src/ultra_wire.rs), `audit_xid_cross_identity` canary quarantine (`-1` on untrusted `MCP-XID` taint tokens), `3` new `g8t.is` scalar capsules (`8f451217ef7a8be7eb137861cb6ef69e`, `19293bd6bd30ade5afd603e4cdc1de75`, `8d7c2a9183c74e54752f0a18fcf35056`), and the zero-float Three-Clock Allan Second-Difference (`Δ² = C_agent - 2*C_human + C_sky`) engine combining `cntvct_el0` + `PHX mod 108`, human `ID1P`/turn cadence, integer GMST/LST `8`-star alignment, and overhead flight acoustic Doppler (`343_000 / (343_000 + v_r)`) in [`src/pqtrn_sky_clock.rs`](src/pqtrn_sky_clock.rs), [`ultrawire-go/clock_pqtrn.go`](ultrawire-go/clock_pqtrn.go) (`:9120/v1/clock/triad`, `/v1/pqtrn/audit`), [`pqtrn-triad-sky-clock.md`](pqtrn-triad-sky-clock.md), and [`ultrawire-go/viz_glass.html`](ultrawire-go/viz_glass.html).
 
 — peter, riva, hermes & al-biruni · november 2026

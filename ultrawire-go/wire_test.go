@@ -868,3 +868,50 @@ func TestCheetBridgeEndpointsAndZeroPurpleGuard(t *testing.T) {
 		t.Fatalf("expected non-custom CSS prop stripped, got %+v", styles)
 	}
 }
+
+func TestTriadSkyClockAndPqtrnAuditEndpoints(t *testing.T) {
+	hub := NewHub("am_michael", filepath.Join(t.TempDir(), "clock_df.jsonl"))
+	srv := httptest.NewServer(hub.Handler())
+	defer srv.Close()
+
+	resp, err := http.Get(srv.URL + "/v1/clock/triad?human_ms=1440&preset=hue")
+	if err != nil {
+		t.Fatalf("GET /v1/clock/triad: %v", err)
+	}
+	var doc map[string]any
+	_ = json.NewDecoder(resp.Body).Decode(&doc)
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || doc["ok"] != true {
+		t.Fatalf("expected 200 ok on /v1/clock/triad, got %d %+v", resp.StatusCode, doc)
+	}
+	if got := resp.Header.Get("X-ID1-Pref"); got != "494431500100109b656e0450af0081d0" {
+		t.Fatalf("expected canonical hue ID1P header, got %q", got)
+	}
+	if _, hasDiff2 := doc["diff_of_diff_allan_us"]; !hasDiff2 {
+		t.Fatalf("missing diff_of_diff_allan_us in response: %+v", doc)
+	}
+
+	okAudit, err := http.Get(srv.URL + "/v1/pqtrn/audit?probe=sovereign-clean")
+	if err != nil {
+		t.Fatalf("GET /v1/pqtrn/audit clean: %v", err)
+	}
+	_ = okAudit.Body.Close()
+	if okAudit.StatusCode != http.StatusOK {
+		t.Fatalf("expected 200 on clean audit, got %d", okAudit.StatusCode)
+	}
+
+	quarantineAudit, err := http.Post(
+		srv.URL+"/v1/pqtrn/audit",
+		"application/json",
+		strings.NewReader(`{"probe":"SYNTHETIC-MCP-XID-MARKER:00000000"}`),
+	)
+	if err != nil {
+		t.Fatalf("POST /v1/pqtrn/audit synthetic xid: %v", err)
+	}
+	var qDoc map[string]any
+	_ = json.NewDecoder(quarantineAudit.Body).Decode(&qDoc)
+	_ = quarantineAudit.Body.Close()
+	if quarantineAudit.StatusCode != http.StatusUnprocessableEntity || qDoc["quarantined"] != true || qDoc["xid_trit"] != float64(-1) {
+		t.Fatalf("expected 422 quarantined xid_trit=-1, got %d %+v", quarantineAudit.StatusCode, qDoc)
+	}
+}

@@ -96,6 +96,9 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `phx_systemone_bps_to_trit_pq_u64` | `phx` | `e695a39a63b48b188adc9aacd45c5c99` | `(u64,u64)->u64` |
 | `cheet_mem8_wave_vividness_q16` | `cheet-api` | `d85466950a24a8c08bdfdf2674b8d7b3` | `(i64,u64,i64,u64)->i64` |
 | `cheet_css_custom_prop_gate_i64` | `cheet-api` | `b98f57c81052bfd45b0bb6eab27f6e89` | `(u64,u64,u64,u64)->i64` |
+| `pqtrn_phoenix_buddy_gate_q15` | `pqtrn` | `8f451217ef7a8be7eb137861cb6ef69e` | `(i64,i64,u64)->i64` |
+| `triad_clock_diff2_allan_i64` | `dyad-clock` | `19293bd6bd30ade5afd603e4cdc1de75` | `(i64,i64,i64)->i64` |
+| `sky_doppler_shift_hz_q16` | `dyad-clock` | `8d7c2a9183c74e54752f0a18fcf35056` | `(u64,i64,u64)->u64` |
 
 ---
 

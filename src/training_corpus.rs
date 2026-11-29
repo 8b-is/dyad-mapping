@@ -92,7 +92,7 @@ fn first_nonempty_excerpt(md: &str, limit: usize) -> String {
 }
 
 fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
-    let pairs: [(&str, &str, &str); 40] = [
+    let pairs: [(&str, &str, &str); 42] = [
         (
             "Encode a Rust library header enforcing zero floating-point arithmetic and safe unsafe blocks.",
             "#![deny(clippy::float_arithmetic)]\n#![deny(unsafe_op_in_unsafe_fn)] // Exact RationalPQ + ARM64 asm! only.",
@@ -293,6 +293,16 @@ fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
             "Accept only --custom-property names <=64 bytes, block url(/expression/javascript:/@import/</{}/; injection tokens, apply CHEET-AUDIT-01..04 CORS/auth checks, and remap purple RGB luminance to ENTHEA #00e5ff.",
             "Allow arbitrary CSS property names, wildcard CORS, or unvalidated inline scripts in page style blocks.",
         ),
+        (
+            "Quantize heavy-tailed ternary residual weights with PQTRN SPQT Base-243 and verify sleep consolidation.",
+            "Pack 5 balanced trits/byte (0..=242), reject 0xF3..=0xFF corrupt sentinels in O(1), upgrade from 1-SPQT (37/20 bpw) to Phoenix 2-Buddy (37/10 bpw) below floor 32600/32768, and enforce #Commit = #ValidWitness with 0 frozen base drift.",
+            "Use lossy float quantization without sentinel checks or commit unverified weight updates directly to frozen base parameters.",
+        ),
+        (
+            "Reconcile agent monologue cadence, human ID1P signature, and sky star/Doppler time without XID leakage.",
+            "Compute exact Allan second difference Diff2 = C_agent - 2*C_human + C_sky over cntvct_el0+mod-108, ID1P CRC-16, and integer LST + Doppler c/(c+vr), while quarantining untrusted MCP-XID canary markers at wire ingress.",
+            "Claim literal metaphysical consciousness or echo untrusted remote MCP cross-identity probe markers across sovereign repositories.",
+        ),
     ];
 
     pairs
@@ -427,6 +437,7 @@ pub fn build_training_corpus(
         "smart-glass-optical-lora.md",
         "phx-internal-monologue.md",
         "cheet-api-ollama.md",
+        "pqtrn-triad-sky-clock.md",
         "research-synthesis.md",
         "ultra-wire.md",
         "refuge.md",
@@ -625,7 +636,7 @@ mod tests {
 
         let summary = build_training_corpus(root, &out_dir, Some(&tele_tmp)).unwrap();
         assert!(summary.essence_records == 63);
-        assert!(summary.systems_asm_records == 40);
+        assert!(summary.systems_asm_records == 42);
         assert!(summary.telemetry_records >= 1);
         assert_eq!(
             summary.total_records,

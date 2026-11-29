@@ -80,14 +80,36 @@ fn tcp_open(port: u16) -> bool {
     TcpStream::connect_timeout(&addr, Duration::from_millis(150)).is_ok()
 }
 
-/// Extracts `"key":"val"` or `"key":123` from flat JSON without pulling in `serde`.
+/// Extracts `"key":"val"` or `"key":123` from flat JSON without pulling in `serde`,
+/// preserving escaped quotes (`\"`) and standard JSON escape sequences.
 pub fn extract_json_scalar(raw: &str, key: &str) -> Option<String> {
     let needle = format!("\"{key}\":");
     let idx = raw.find(&needle)?;
     let rest = raw[idx + needle.len()..].trim_start();
     if let Some(after_q) = rest.strip_prefix('"') {
-        let end = after_q.find('"')?;
-        Some(after_q[..end].to_string())
+        let mut out = String::new();
+        let mut escaped = false;
+        for ch in after_q.chars() {
+            if escaped {
+                match ch {
+                    'n' => out.push('\n'),
+                    'r' => out.push('\r'),
+                    't' => out.push('\t'),
+                    '"' => out.push('"'),
+                    '\\' => out.push('\\'),
+                    '/' => out.push('/'),
+                    other => out.push(other),
+                }
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == '"' {
+                return Some(out);
+            } else {
+                out.push(ch);
+            }
+        }
+        None
     } else {
         let end = rest
             .find([',', '}', ']', '\n', '\r', ' '])
@@ -315,6 +337,15 @@ mod tests {
         assert_eq!(
             extract_json_scalar(sample, "code_version").as_deref(),
             Some("0.23.4")
+        );
+    }
+
+    #[test]
+    fn json_scalar_extractor_unescapes_quotes_and_newlines() {
+        let sample = r#"{"message":"handles the \"relevance\" weight\nline 2"}"#;
+        assert_eq!(
+            extract_json_scalar(sample, "message").as_deref(),
+            Some("handles the \"relevance\" weight\nline 2")
         );
     }
 }

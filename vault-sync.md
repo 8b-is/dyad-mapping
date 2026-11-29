@@ -193,19 +193,28 @@
 | `cheet_mem8_wave_vividness_q16` (`d85466950a24a8c08bdfdf2674b8d7b3`), `cheet_css_custom_prop_gate_i64` (`b98f57c81052bfd45b0bb6eab27f6e89`) | `g8t.is` (`domain: cheet-api`) | anchored live (`1/1` cycle/op each, `500 FKN` Equivalence Crowns) |
 | `src/cheet_bridge.rs` (`dyad cheet`), `ultrawire-go/cheet.go` (`:9120/v1/cheet/*`), `cheet-api-ollama.md`, `session-024` | `dyad-mapping v1.4.0` (`8b-is` + `peterlodri-sec`) | verified live (`61/61` Rust tests, `0` clippy, Go `-race` pass, `25.34s` `/v1/cheet/chat`) |
 
+## sync — 2026-11-29 06:00:00 UTC · `PQTRN`, `XID` canary quarantine & Three-Clock `Δ²` Sky+Doppler+Monologue (`v1.5.0`)
+
+| artifact | target / device | status |
+|---|---|---|
+| `src/ultra_wire.rs` (`extract_json_scalar` escape fix) & `src/pqtrn_sky_clock.rs` (`dyad pqtrn` \| `dyad clock`, `SPQT`, `Phoenix Buddy`, `ID1P`, `XID` guard, `8`-star `LST` + flight Doppler) | `dyad-mapping v1.5.0` (`8b-is` + `peterlodri-sec`) | compiled & verified (`#![deny(clippy::float_arithmetic)]`, `0` clippy warnings) |
+| `pqtrn_phoenix_buddy_gate_q15` (`8f451217ef7a8be7eb137861cb6ef69e`), `triad_clock_diff2_allan_i64` (`19293bd6bd30ade5afd603e4cdc1de75`), `sky_doppler_shift_hz_q16` (`8d7c2a9183c74e54752f0a18fcf35056`) | `g8t.is` (`pqtrn` + `dyad-clock`) | anchored live (`1/1` cycle/op each, `500 FKN` Equivalence Crowns) |
+| `ultrawire-go/clock_pqtrn.go` (`/v1/clock/triad`, `/v1/pqtrn/audit` + `X-ID1-Pref`) & `ultrawire-go/viz_glass.html` (`🕰️ Sky Δ² Clock + PQTRN`) | `0.0.0.0:9120` multiplexer | verified with `go test -race` and live endpoints |
+| `pqtrn-triad-sky-clock.md`, `session-025.md`, `session-025-summary.md`, `README.md`, `gospel.md`, `constellation-8b-is.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `25` sessions, `63` essences, `159` repos |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "version": "1.4.0",
-  "patterns_total": 59,
-  "findings_total": 153,
-  "sessions": 24,
-  "surfaces": 23,
+  "version": "1.5.0",
+  "patterns_total": 62,
+  "findings_total": 161,
+  "sessions": 25,
+  "surfaces": 24,
   "essences": 63,
-  "repos": 158,
+  "repos": 159,
   "last_session": "2026-11-29",
-  "last_data_at_ms": 1795930620000,
-  "poll_count": 42,
+  "last_data_at_ms": 1795932000000,
+  "poll_count": 43,
   "interval_ms": 300000
 }

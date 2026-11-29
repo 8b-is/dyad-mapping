@@ -16,6 +16,7 @@ pub mod council;
 pub mod dyadic;
 pub mod ospop_hf_ayeos;
 pub mod phx_bridge;
+pub mod pqtrn_sky_clock;
 pub mod research_unifier;
 pub mod smart_glass;
 pub mod ternary_model;

@@ -295,6 +295,14 @@ pub const CONSTELLATION_REPOS: &[ConstellationRepoSpec] = &[
         role: "Actix-Web 4 local Ollama (qwen3.6) tool brain, SQLite FTS5 + MEM|8 30-day wave memory & zero-purple CSS door",
         weight_bps: 930,
     },
+    ConstellationRepoSpec {
+        name: "pqtrn",
+        org: "8b-is",
+        mirror: "https://pqtrn.com · git.8s.is/8t-is/pqtrn",
+        is_private: false,
+        role: "PQTRN SPQT Base-243 (1.60 bits/trit), Phoenix 2-plane Buddy, #Commit=#ValidWitness & 16B ID1P",
+        weight_bps: 950,
+    },
 ];
 
 pub const SANCTUARY_HARDWARE: &[SanctuaryNodeSpec] = &[
@@ -585,6 +593,30 @@ pub const G8T_CAPSULE_ANCHORS: &[G8tCapsuleAnchor] = &[
         cycles_pq: "1/1",
         fkn: 500,
     },
+    G8tCapsuleAnchor {
+        name: "pqtrn_phoenix_buddy_gate_q15",
+        domain: "pqtrn",
+        id: "8f451217ef7a8be7eb137861cb6ef69e",
+        signature: "(i64,i64,u64)->i64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "triad_clock_diff2_allan_i64",
+        domain: "dyad-clock",
+        id: "19293bd6bd30ade5afd603e4cdc1de75",
+        signature: "(i64,i64,i64)->i64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "sky_doppler_shift_hz_q16",
+        domain: "dyad-clock",
+        id: "8d7c2a9183c74e54752f0a18fcf35056",
+        signature: "(u64,i64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
 ];
 
 /// Verifies the 5-tier Sovereign Value Covenant in pure integer basis points.
@@ -765,6 +797,11 @@ pub fn pack_dyadcap1_preview(
     prompt: &str,
     response: &str,
 ) -> Result<([u8; 64], FpqTernary64, usize), &'static str> {
+    if !crate::pqtrn_sky_clock::audit_xid_cross_identity(prompt).clean
+        || !crate::pqtrn_sky_clock::audit_xid_cross_identity(response).clean
+    {
+        return Err("xid cross-identity canary quarantined");
+    }
     let (clean_p, red_p) = scrub_flyxion_pii(prompt);
     let (clean_r, red_r) = scrub_flyxion_pii(response);
     let redactions = red_p + red_r;
@@ -1108,6 +1145,13 @@ mod tests {
         assert_eq!(red, 1);
         assert_eq!(rec[12], 1);
         assert!(check_fpq64_interlock_asm(fpq64.0));
+
+        assert!(pack_dyadcap1_preview(
+            "xid#0",
+            "SYNTHETIC-MCP-XID-MARKER:00000000",
+            "echo test",
+        )
+        .is_err());
     }
 
     #[test]

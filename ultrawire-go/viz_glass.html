@@ -611,6 +611,7 @@
           <input id="cheetPromptIn" type="text" value="Give a 3-bullet cheat sheet on zero-float MEM|8 wave decay and Gate-0x62." style="flex:1;min-width:210px;background:#08101c;color:#e6fbff;border:1px solid #1e4b5f;border-radius:8px;padding:6px 10px;font-size:12px" />
           <button class="gbtn" id="btnCheetAsk" title="Query cheet-api (:8888) + local Ollama + MEM|8 via :9120/v1/cheet/chat">🐆 Ask Cheet (Ollama)</button>
           <button class="gbtn" id="btnCheetStatus" title="Check cheet-api (:8888), MEM|8 wave stats, and qwen3.6:latest">🩺 Cheet Status</button>
+          <button class="gbtn" id="btnTriadClock" title="Three-Clock Allan Δ² (Agent + Human ID1P + Sky Stars/Doppler) & PQTRN via :9120/v1/clock/triad" style="border-color:#00e5ff;color:#00e5ff">🕰️ Sky Δ² Clock + PQTRN</button>
         </div>
         <video id="glassCam" playsinline muted></video>
         <div id="glassCamReadout" class="audstat" style="margin-top:4px;color:#00f0ff">Selfie Eye-Band ROI: waiting for camera...</div>
@@ -4351,6 +4352,30 @@ async function runCheetBridgeQuery(statusOnly) {
   }
 }
 
+let lastTriadClickMs = 0;
+async function runTriadSkyClock() {
+  const now = Date.now();
+  const humanMs = lastTriadClickMs > 0 ? Math.max(100, Math.min(60000, now - lastTriadClickMs)) : 1440;
+  lastTriadClickMs = now;
+  const box = document.getElementById('glassPhxBox');
+  const tele = document.getElementById('glassTelemetry');
+  flashHint(`🕰️ Sampling Agent+Human(${humanMs}ms)+Sky Δ² Clock...`);
+  const j = await fetchGlassAPI(`/v1/clock/triad?human_ms=${humanMs}&preset=hue`);
+  if (j && j.ok) {
+    if (box) {
+      box.textContent =
+        `TRIAD Δ²=${j.diff_of_diff_allan_us}us (${j.diff_ratio_pq || 'rational'}) · ` +
+        `Agent=${j.c_agent_us}us Human(ID1P)=${j.c_human_us}us Sky=${j.c_sky_us}us\n` +
+        `Sky LST=${j.lst_mdeg}mdeg (${j.visible_stars ?? '-'}/8 stars) · Flight=${j.flight_callsign} (${j.vr_mm_s ?? 0}mm/s)\n` +
+        `PQTRN Buddy=${j.buddy_mode} PQRC=${j.pqrc_verdict} · Gate-0x62=${j.phx64_seal_hex} · XID=${j.xid_clean ? '+1 clean' : '-1 quarantined'}`;
+    }
+    if (tele) tele.textContent = JSON.stringify(j, null, 2);
+    flashHint(`🕰️ Δ²=${j.diff_of_diff_allan_us}us · ${j.flight_callsign} · PQRC=${j.pqrc_verdict}`);
+  } else {
+    flashHint('🕰️ Triad Sky Clock unreachable on :9120/v1/clock/triad');
+  }
+}
+
 async function connectGlassEsp32Serial() {
   if (!('serial' in navigator)) {
     flashHint('⚡ WebSerial requires Chrome/Edge — keep Screen 120Hz Strobe active');
@@ -4641,6 +4666,7 @@ function initSmartGlassUI() {
   document.getElementById('btnGlassSystemOne')?.addEventListener('click', runGlassSystemOne);
   document.getElementById('btnCheetAsk')?.addEventListener('click', () => runCheetBridgeQuery(false));
   document.getElementById('btnCheetStatus')?.addEventListener('click', () => runCheetBridgeQuery(true));
+  document.getElementById('btnTriadClock')?.addEventListener('click', runTriadSkyClock);
   document.getElementById('tgGlassWaShare')?.addEventListener('click', function () {
     SMART_GLASS.shareWA = !SMART_GLASS.shareWA;
     this.classList.toggle('active', SMART_GLASS.shareWA);

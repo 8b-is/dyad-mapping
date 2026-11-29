@@ -315,6 +315,8 @@ func (h *Hub) Handler() http.Handler {
 	mux.HandleFunc("/v1/cheet/status", h.handleCheetStatus)
 	mux.HandleFunc("/v1/cheet/chat", h.handleCheetChat)
 	mux.HandleFunc("/v1/cheet/mem8", h.handleCheetMem8)
+	mux.HandleFunc("/v1/clock/triad", h.handleClockTriad)
+	mux.HandleFunc("/v1/pqtrn/audit", h.handlePqtrnAudit)
 	mux.HandleFunc("/ws/agy-graph", h.handleWebSocketGraph)
 	return mux
 }

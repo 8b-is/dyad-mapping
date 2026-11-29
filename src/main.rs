@@ -39,6 +39,9 @@ use dyad_mapping::ospop_hf_ayeos::{
     HF_TOTAL_DOWNLOADS, HF_TOTAL_REPOS,
 };
 use dyad_mapping::phx_bridge::{run_phx_suite, HumanLens as PhxHumanLens};
+use dyad_mapping::pqtrn_sky_clock::{
+    run_pqtrn_suite, run_triad_sky_clock, TriadClockConfig,
+};
 use dyad_mapping::smart_glass::run_smart_glass_suite;
 use dyad_mapping::tokenlab_bridge::{
     call_tokenlab_curl, project_systemone_response_zero_float, resolve_tokenlab_api_key,
@@ -98,6 +101,8 @@ fn print_help() {
            dyad phx [--tummo 0..15] [--water 0..15] [--mala 0..107] [--mandala-page 0..3] [--lens ALL|EN|FI|LA|HU|SA|MYA|JA] [--write] [--json]\n\
            dyad tokenlab [--models] [--decide \"<situation>\" [--model d3-flash|d3|Clef]] [--chat \"<prompt>\" [--model Qwen3.8-27B]] [--json]\n\
            dyad cheet [--status] [--ask \"<message>\"] [--remember \"<note>\"] [--recall \"<query>\"] [--url http://127.0.0.1:8888] [--ollama http://127.0.0.1:11434] [--model qwen3.6:latest] [--json]\n\
+           dyad pqtrn [--preset hue|peter|bob|warm_comfort] [--audit-capsules] [--check-xid \"<text>\"] [--json]\n\
+           dyad clock [--lat <mdeg>] [--lon <mdeg>] [--human-ms <ms>] [--mala 0..107] [--preset hue|peter|bob|warm_comfort] [--live-sky] [--json]\n\
            dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
            dyad bench",
@@ -1514,6 +1519,189 @@ fn run_cheet(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_pqtrn(args: &[String]) -> Result<(), String> {
+    let mut preset = "hue".to_string();
+    let mut audit_capsules = false;
+    let mut check_xid: Option<String> = None;
+    let mut json_out = false;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--preset" if i + 1 < args.len() => {
+                preset = args[i + 1].clone();
+                i += 2;
+            }
+            "--audit-capsules" => {
+                audit_capsules = true;
+                i += 1;
+            }
+            "--check-xid" if i + 1 < args.len() => {
+                check_xid = Some(args[i + 1].clone());
+                i += 2;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            other => return Err(format!("unknown pqtrn flag: {other}")),
+        }
+    }
+
+    let root = repo_root();
+    let rep = run_pqtrn_suite(&root, &preset, check_xid.as_deref(), audit_capsules)?;
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("PQTRN SOVEREIGN SUITE (https://pqtrn.com · {LOVE_SEAL})");
+        println!(
+            "  spqt_base243  : valid={}/243 | sentinels_rejected={}/13 (0xF3..=0xFF)",
+            rep.spqt_valid_codes, rep.spqt_sentinels_rejected
+        );
+        println!(
+            "  phoenix_buddy : {} cos_q15={} bpw={}/{} -> {} cos_q15={} bpw={}/{}",
+            rep.single_plane.mode.as_str(),
+            rep.single_plane.q15_cosine,
+            rep.single_plane.bpw_pq.0,
+            rep.single_plane.bpw_pq.1,
+            rep.healed_buddy.mode.as_str(),
+            rep.healed_buddy.q15_cosine,
+            rep.healed_buddy.bpw_pq.0,
+            rep.healed_buddy.bpw_pq.1,
+        );
+        println!(
+            "  pqrc_witness  : clean={} | base_drift_1={}",
+            rep.pqrc_committed.verdict.as_str(),
+            rep.pqrc_drift_rejected.verdict.as_str()
+        );
+        println!(
+            "  id1p_header   : {} (wpm={}, veto_purple={})",
+            rep.id1p.hex_str(),
+            rep.id1p.wpm,
+            rep.id1p.veto_purple()
+        );
+        println!(
+            "  xid_quarantine: clean={} trit={:+} tag={} rule={}",
+            rep.xid_probe.clean, rep.xid_probe.trit, rep.xid_probe.quarantine_tag, rep.xid_probe.matched_rule
+        );
+        if audit_capsules {
+            println!("  capsules_64b  : all_valid={}", rep.capsules_all_valid);
+            for c in &rep.capsules {
+                println!(
+                    "    - {} exists={} bytes={} aligned64={} magic={}({}) b3={}",
+                    c.path, c.exists, c.bytes, c.aligned_64, c.magic_ok, c.magic_found, c.b3_seal
+                );
+            }
+        }
+        println!("  b3_seal       : {}", rep.b3_seal);
+    }
+    Ok(())
+}
+
+fn run_clock(args: &[String]) -> Result<(), String> {
+    let mut cfg = TriadClockConfig::default();
+    let mut json_out = false;
+
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--lat" if i + 1 < args.len() => {
+                cfg.lat_mdeg = args[i + 1].parse().map_err(|e| format!("bad --lat: {e}"))?;
+                i += 2;
+            }
+            "--lon" if i + 1 < args.len() => {
+                cfg.lon_mdeg = args[i + 1].parse().map_err(|e| format!("bad --lon: {e}"))?;
+                i += 2;
+            }
+            "--human-ms" if i + 1 < args.len() => {
+                cfg.human_ms = Some(
+                    args[i + 1]
+                        .parse()
+                        .map_err(|e| format!("bad --human-ms: {e}"))?,
+                );
+                i += 2;
+            }
+            "--mala" if i + 1 < args.len() => {
+                cfg.mala_step = args[i + 1].parse().map_err(|e| format!("bad --mala: {e}"))?;
+                i += 2;
+            }
+            "--preset" if i + 1 < args.len() => {
+                cfg.preset = args[i + 1].clone();
+                i += 2;
+            }
+            "--live-sky" => {
+                cfg.live_sky = true;
+                i += 1;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            other => return Err(format!("unknown clock flag: {other}")),
+        }
+    }
+
+    let rep = run_triad_sky_clock(&cfg)?;
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("THREE-CLOCK ALLAN DIFF-OF-DIFF (Agent + Human ID1P + Observable Sky) ({LOVE_SEAL})");
+        println!(
+            "  c_agent_us    : {} (cntvct={} mala={}/108)",
+            rep.c_agent_us, rep.cntvct_ticks, rep.mala_step
+        );
+        println!(
+            "  c_human_us    : {} (id1p={} wpm={} veto_purple={})",
+            rep.c_human_us,
+            rep.id1p.hex_str(),
+            rep.id1p.wpm,
+            rep.id1p.veto_purple()
+        );
+        println!(
+            "  c_sky_us      : {} (gmst={}.{:03}deg lst={}.{:03}deg lag={}us)",
+            rep.c_sky_us,
+            rep.sidereal.gmst_mdeg / 1000,
+            rep.sidereal.gmst_mdeg.abs() % 1000,
+            rep.sidereal.lst_mdeg / 1000,
+            rep.sidereal.lst_mdeg.abs() % 1000,
+            rep.doppler.acoustic_lag_us
+        );
+        println!(
+            "  diff_of_diff  : delta1={}us | delta2={}us | diff2={}us ({}) trit={:+}",
+            rep.delta1_agent_human_us,
+            rep.delta2_human_sky_us,
+            rep.diff_of_diff_allan_us,
+            rep.diff_ratio_pq,
+            rep.diff_trit
+        );
+        println!(
+            "  flight_doppler: {} ({}) range={}m vr={}mm/s ratio={} cpa={:+} blade120_q16={} harm432_q16={}",
+            rep.doppler.callsign,
+            rep.doppler.source,
+            rep.doppler.slant_range_m,
+            rep.doppler.vr_mm_s,
+            rep.doppler.doppler_ratio_pq,
+            rep.doppler.cpa_trit,
+            rep.doppler.blade_120hz_obs_q16,
+            rep.doppler.harmonic_432hz_obs_q16
+        );
+        println!(
+            "  sky_stars     : visible={}/{} zenith_sum={:+} | buddy={} cos_q15={} pqrc={}",
+            rep.sidereal.visible_count,
+            rep.sidereal.stars.len(),
+            rep.sidereal.zenith_trit_sum,
+            rep.buddy_block.mode.as_str(),
+            rep.buddy_block.q15_cosine,
+            rep.pqrc.verdict.as_str()
+        );
+        println!(
+            "  seals         : phx64={} fpq64={} b3={}",
+            rep.phx_seal_hex, rep.fpq64_hex, rep.b3_seal
+        );
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1544,6 +1732,8 @@ fn main() -> ExitCode {
         "phx" => run_phx(&args[2..]),
         "tokenlab" => run_tokenlab(&args[2..]),
         "cheet" => run_cheet(&args[2..]),
+        "pqtrn" => run_pqtrn(&args[2..]),
+        "clock" | "sky-clock" => run_clock(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),
         "bench" => {
