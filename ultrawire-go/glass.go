@@ -75,13 +75,15 @@ func sendGlassWaStreamDuplex(msg string) bool {
 	return err == nil
 }
 
-func (h *Hub) appendGlassDogfood(target, mandalaPage string, sym int, posHex, negHex, fpq64, b3, env string, warm, cold uint64, az uint32, downdraft uint8, netQ16 int64) uint64 {
+func (h *Hub) appendGlassDogfood(target, mandalaPage string, sym int, posHex, negHex, fpq64, b3, phx64Hex, phx64Seal, env string, warm, cold uint64, az uint32, downdraft uint8, netQ16 int64) uint64 {
 	ts := time.Now().UTC().Format(time.RFC3339Nano)
 	entry := map[string]any{
 		"ts_utc":       ts,
 		"kind":         "smart_glass_dogfood",
 		"seal":         LoveSeal,
 		"mandala_page": mandalaPage,
+		"phx64_seal":   phx64Seal,
+		"phx64_hex":    phx64Hex,
 		"line":         env,
 	}
 	encoded, _ := json.Marshal(entry)
@@ -112,8 +114,8 @@ func (h *Hub) appendGlassDogfood(target, mandalaPage string, sym int, posHex, ne
 			mandalaPage, sym, target, az, downdraft, warm, cold,
 		)
 		completion := fmt.Sprintf(
-			"Seal M4ND4L0R4 %s on %s with pos=%s neg=%s, net_q16=%d, fpq64=%s, b3=%s under zero-DC 2kHz AC carrier and strict +1/-1/0 ternary constraints (%s).",
-			mandalaPage, target, posHex, negHex, netQ16, fpq64, b3, LoveSeal,
+			"Seal M4ND4L0R4 %s on %s with pos=%s neg=%s, net_q16=%d, fpq64=%s, phx64_seal=%s, b3=%s under zero-DC 2kHz AC carrier and strict +1/-1/0 ternary constraints (%s).",
+			mandalaPage, target, posHex, negHex, netQ16, fpq64, phx64Seal, b3, LoveSeal,
 		)
 		sum := sha256.Sum256([]byte(prompt + "\n" + completion))
 		id := fmt.Sprintf("m4nd4l0r4_%x", sum[:8])
@@ -137,6 +139,8 @@ func (h *Hub) appendGlassDogfood(target, mandalaPage string, sym int, posHex, ne
 			"salience_p":          7,
 			"salience_q":          4,
 			"fpq64_hex":           fpq64,
+			"phx64_hex":           phx64Hex,
+			"phx64_seal":          phx64Seal,
 			"b3_seal":             b3,
 			"quality_score":       0.96,
 			"char_len_prompt":     len(prompt),
@@ -300,11 +304,16 @@ func (h *Hub) handleGlassStep(w http.ResponseWriter, r *http.Request) {
 			b3Seal = v
 		}
 	}
-	env := PackGoEnvelope("smart_glass", fmt.Sprintf("target=%s|page=%s|warm=%d|cold=%d|az=%d", target, mandalaPage, req.Warm630, req.Cold445, az))
+	posMask := parseMaskHex64(req.PosMaskHex)
+	negMask := parseMaskHex64(req.NegMaskHex)
+	phxFrame, phxSeal, _ := EncodeMandalaPhxFrame64(posMask, negMask, mandalaPage)
+	phxHex, phxSealHex := FormatPhxFrame64(phxFrame, phxSeal)
+
+	env := PackGoEnvelope("smart_glass", fmt.Sprintf("target=%s|page=%s|warm=%d|cold=%d|az=%d|phx64=%s", target, mandalaPage, req.Warm630, req.Cold445, az, phxSealHex))
 	h.broadcast(env)
 	dfCount := h.appendGlassDogfood(
 		target, mandalaPage, req.Symmetry, req.PosMaskHex, req.NegMaskHex,
-		fpqHex, b3Seal, env, req.Warm630, req.Cold445, az, req.DowndraftPWM, netQ16,
+		fpqHex, b3Seal, phxHex, phxSealHex, env, req.Warm630, req.Cold445, az, req.DowndraftPWM, netQ16,
 	)
 
 	waSent := false
@@ -316,13 +325,15 @@ func (h *Hub) handleGlassStep(w http.ResponseWriter, r *http.Request) {
 		}
 		h.mu.Unlock()
 		if allowWA {
-			msg := fmt.Sprintf("M4ND4L0R4 optical LoRA sealed (%s -> %s): warm=%d cold=%d net_q16=%d az=%d %s",
-				mandalaPage, target, req.Warm630, req.Cold445, netQ16, az, LoveSeal)
+			msg := fmt.Sprintf("M4ND4L0R4 optical LoRA sealed (%s -> %s): warm=%d cold=%d net_q16=%d az=%d phx64=%s %s",
+				mandalaPage, target, req.Warm630, req.Cold445, netQ16, az, phxSealHex, LoveSeal)
 			waSent = sendGlassWaStreamDuplex(msg)
 		}
 	}
 
 	doc["mandala_page"] = mandalaPage
+	doc["phx64_hex"] = phxHex
+	doc["phx64_seal"] = phxSealHex
 	doc["dogfood_count"] = dfCount
 	doc["wa_stream_sent"] = waSent
 	doc["envelope"] = env
