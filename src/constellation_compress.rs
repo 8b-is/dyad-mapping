@@ -279,6 +279,14 @@ pub const CONSTELLATION_REPOS: &[ConstellationRepoSpec] = &[
         role: "ENTHEA zero-purple WebGL2 + 120Hz DLP-Link Smart-Glass & M4ND4L0R4 cockpit",
         weight_bps: 870,
     },
+    ConstellationRepoSpec {
+        name: "phx",
+        org: "8b-is",
+        mirror: "peterlodri-sec/phx",
+        is_private: false,
+        role: "v1.1.0 64B/200-trit balanced-ternary internal-monologue substrate, 8-lane DDC consensus & phx-mcp",
+        weight_bps: 960,
+    },
 ];
 
 pub const SANCTUARY_HARDWARE: &[SanctuaryNodeSpec] = &[
@@ -517,6 +525,38 @@ pub const G8T_CAPSULE_ANCHORS: &[G8tCapsuleAnchor] = &[
         name: "m4nd4l0r4_trit_pack_fpq64",
         domain: "m4nd4l0r4",
         id: "56336a75ae58ae81f9dfaa9ddbff776c",
+        signature: "(u64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "phx_kleene_constitutional_gate_i64",
+        domain: "phx",
+        id: "b0b0438eb73c7509c99e86f1af751129",
+        signature: "(i64,i64,u64,u64)->i64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "phx_two_heats_ratio_pq_u64",
+        domain: "phx",
+        id: "815ee1d1ed07f8c5b34c7fcd7d18733b",
+        signature: "(u64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "phx_seal_word_step_u64",
+        domain: "phx",
+        id: "f32a3de3441ef22ce4bad9ce116df41b",
+        signature: "(u64,u64)->u64",
+        cycles_pq: "1/1",
+        fkn: 500,
+    },
+    G8tCapsuleAnchor {
+        name: "phx_systemone_bps_to_trit_pq_u64",
+        domain: "phx",
+        id: "e695a39a63b48b188adc9aacd45c5c99",
         signature: "(u64,u64)->u64",
         cycles_pq: "1/1",
         fkn: 500,

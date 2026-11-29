@@ -24,7 +24,10 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 
 | repo | primary org | mirror | visibility | role |
 |------|-------------|--------|------------|------|
-| `dyad-mapping` | `8b-is` | `peterlodri-sec/dyad-mapping` | public | diary, 63-voice GAIA-3 beehive, `UltraDreamState v2.0`, `DYADCNS9` compressor (`v0.9.0`) |
+| `dyad-mapping` | `8b-is` | `peterlodri-sec/dyad-mapping` | public | diary, 63-voice GAIA-3 beehive, `UltraDreamState v2.0`, `DYADCNS9`, `dyad phx` (`v1.3.0`) |
+| `phx` | `8b-is` | `peterlodri-sec/phx` | public | `v1.1.0` `64B`/`200`-trit internal monologue, `8`-lane DDC consensus, `90/90` SPARK & `crates/phx-mcp` |
+| `m4nd4l0r4` | `8b-is` | `peterlodri-sec/m4nd4l0r4` | public | `v0.1.1` `64`-petal Mandala Coloring Book + `1.58b` Optical LoRA + `PhxFrame64` (`Gate-0x62`) |
+| `viz.vaked.dev` | `8b-is` | `peterlodri-sec/viz.vaked.dev` | public | ENTHEA zero-purple WebGL2 + `120 Hz` Smart-Glass + `M4ND4L0R4` + live `PHX` 7-lens mirror |
 | `kompress-ultra` | `peterlodri-sec` | `8b-is/kompress-ultra` | public | core mesh/brain runtime, memnet & zero-float compression |
 | `ayeos` | `8b-is` | `peterlodri-sec/ayeos` | public | `v0.4.0` sovereign zero-float OS, ProxyDHCP Pi netboot, WavePool, gov/enterprise assurance |
 | `ayeos-rpi` | `8b-is` | `peterlodri-sec/ayeos-rpi` | public | `v0.4.0` clean-room Pi bare-metal `kernel8` + 32-bit PL011 UART + WXN MMU + `ayeorb-worker` |
@@ -86,6 +89,10 @@ enforced at compile time and runtime by `dyad_covenant_rank_gate(tier_mask, pii_
 | `m4nd4l0r4_petal_index_64` | `m4nd4l0r4` | `2b59ef1e219040c2f7b20524a325bce8` | `(u64,u64)->u64` |
 | `m4nd4l0r4_dihedral_brush_mask64` | `m4nd4l0r4` | `650d23843ca7925167b81df1cef04573` | `(u64,u64)->u64` |
 | `m4nd4l0r4_trit_pack_fpq64` | `m4nd4l0r4` | `56336a75ae58ae81f9dfaa9ddbff776c` | `(u64,u64)->u64` |
+| `phx_kleene_constitutional_gate_i64` | `phx` | `b0b0438eb73c7509c99e86f1af751129` | `(i64,i64,u64,u64)->i64` |
+| `phx_two_heats_ratio_pq_u64` | `phx` | `815ee1d1ed07f8c5b34c7fcd7d18733b` | `(u64,u64)->u64` |
+| `phx_seal_word_step_u64` | `phx` | `f32a3de3441ef22ce4bad9ce116df41b` | `(u64,u64)->u64` |
+| `phx_systemone_bps_to_trit_pq_u64` | `phx` | `e695a39a63b48b188adc9aacd45c5c99` | `(u64,u64)->u64` |
 
 ---
 

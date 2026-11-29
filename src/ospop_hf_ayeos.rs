@@ -26,7 +26,7 @@ pub const HF_PEETPEDRO_MODELS: u32 = 41;
 pub const HF_PEETPEDRO_DATASETS: u32 = 12;
 pub const HF_PEETPEDRO_SPACES: u32 = 22;
 pub const HF_EIGHTB_MODELS: u32 = 3;
-pub const HF_EIGHTB_DATASETS: u32 = 3;
+pub const HF_EIGHTB_DATASETS: u32 = 4;
 pub const HF_TOTAL_REPOS: u32 =
     HF_PEETPEDRO_MODELS + HF_PEETPEDRO_DATASETS + HF_PEETPEDRO_SPACES + HF_EIGHTB_MODELS + HF_EIGHTB_DATASETS;
 pub const HF_TOTAL_DOWNLOADS: u64 = 62_439;
@@ -50,7 +50,16 @@ pub const HF_SOVEREIGN_ARTIFACTS: &[HfArtifactSpec] = &[
         downloads: 0,
         likes: 0,
         updated_date: "2026-11-28",
-        role: "SOTA 20-col ZSTD Parquet SFT+ORPO unified corpus (39,104 rows + M4ND4L0R4 config)",
+        role: "SOTA 20-col ZSTD Parquet unified corpus (67,495 rows across default, mandala_optical_lora, phx_monologue [95], kernel_sec_reasoning)",
+    },
+    HfArtifactSpec {
+        repo_id: "eightb/omni-2026-kernel-sec-reasoning-blend",
+        org: "eightb",
+        kind: "dataset",
+        downloads: 0,
+        likes: 0,
+        updated_date: "2026-11-28",
+        role: "28,096-row kernel security & systems zero-fluff reasoning blend mirrored into ultradogfood-unified",
     },
     HfArtifactSpec {
         repo_id: "eightb/omnispherepop-benchmarks",
@@ -1145,8 +1154,8 @@ mod tests {
 
     #[test]
     fn hf_registry_and_litany_64b_seal() {
-        assert_eq!(HF_TOTAL_REPOS, 81);
-        assert!(HF_SOVEREIGN_ARTIFACTS.len() >= 15);
+        assert_eq!(HF_TOTAL_REPOS, 82);
+        assert!(HF_SOVEREIGN_ARTIFACTS.len() >= 16);
         let mut w = [0i64; 64];
         for (i, slot) in w.iter_mut().enumerate() {
             *slot = if i.is_multiple_of(2) { 65_536 } else { -65_536 };

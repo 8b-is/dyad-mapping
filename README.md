@@ -43,6 +43,8 @@ cargo run --release -- hf                     # inspect HF eightb + PeetPedro 79
 cargo run --release -- ayeos                  # verify ayeOS AYEM158, Q4_G64, MLX-QUANT TQIR & LAN Sanctuary
 cargo run --release -- takeout --input <dir>  # Split-Sanctuary ingester for peter.lodri@gmail.com Gemini extract
 cargo run --release -- glass                  # DLP-Link Smart-Glass Optical LoRA + Dichoptic + 5-Axis Wind + Nomad
+cargo run --release -- phx --write            # PHX v1.2.0 64B/200-trit Gate-0x62 + TwoHeats + 7-language mirror
+cargo run --release -- tokenlab --models      # AMD Token Lab 10-model catalog & zero-float /v1/systemone oracle
 cargo run --release -- m8a --epoch 1            # pack 64-byte .m8a MEMNET capsule + Steiner hub
 cargo run --release -- research --days 365      # Molloy-Reed κ + mem8 TOSS + Project ULTRA twin
 ```
@@ -76,6 +78,7 @@ the mapper, named.
 - [`constellation-8b-is.md`](constellation-8b-is.md) — compressed `8b-is` constellation map (`DYADCNS9`), 5-tier value covenant, `g8t.is` scalar anchors, LAN Sanctuary (`172.16.47.47` / `172.16.47.67`), and `DYADCAP1` readiness for `peter.lodri@gmail.com` Gemini ingestion.
 - [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) — `Omnispherepop v1.8.0+` (`pqm`, Any-Rate, DWM, LoopKit), Hugging Face `eightb` + `PeetPedro` (`79` repos), `ayeOS` (`AYEM158`, `MLX-QUANT` TQIR), and turnkey `dyad takeout` ingestion.
 - [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md) — DLP-Link Smart-Glass Space-Time Optical LoRA, Dichoptic Blue/Amber `AS7341`, 5-axis `25 kHz` wind, Sovereign Forest Nomad, & `:9120/glass` `120 Hz` SLM.
+- [`phx-internal-monologue.md`](phx-internal-monologue.md) — `PHX` (`FELIX -> PHX v1.2.0`) 64-byte ternary internal-monologue substrate, `TwoHeats` `p/q`, `mod 108` exit, `8`-lane DDC consensus, `crates/phx-mcp` (AMD Token Lab + `/v1/systemone`), & `7`-human-language lossless mirror.
 - [`ultra-wire.md`](ultra-wire.md) — `ULTRA-WIRE` expansion: MemPalace (`v3.12.0`, `1.56M` drawers, `:56708`), Hermes Agent (`v0.23.4`, `:9119`), pure Go `:9120` multiplexer (`ultrawire-go/`), and the Android-only (`arm64-v8a`, Rust + ARM64 ASM + Go) `AGY` voice + live swarm graph + fine-tuning telemetry stack (`{<3,<3,<3}+1`).
 - [`research-synthesis.md`](research-synthesis.md) — unified synthesis of the 7 latest PDFs (`Theoretical Foundations v2`, `UltraGraph`, `OmniLLL`, `FASM-TYCOON`, `M1 Qwen Guide`, `Project ULTRA`, `RustyNanoKVM`), `spherepop-kernel`, `juliahub-vaked-dev`, and `DyadSovereign.jl`.
 
@@ -107,6 +110,8 @@ buddhist dharma mapped as natural conditions. anicca, dukkha, anatta, pratityasa
 - [`session-020`](session-020.md) — `8b-is` constellation compression (`v0.9.0`, `dyad compress`, `DYADCNS9` + `DYADCAP1`), `ayeOS v0.4.0` Sanctuary + Pi 4 PXE Mother (`172.16.47.47`), & `g8t.is` zero-float capsules
 - [`session-021`](session-021.md) — `dyad-mapping v1.0.0`: `Omnispherepop v1.8.0+`, Hugging Face `eightb` + `PeetPedro` (`79` repos), `ayeOS` family (`AYEM158`/`TQIR`), & turnkey `dyad takeout` ingester
 - [`session-022`](session-022.md) — Smart-Glass Space-Time Optical LoRA (`v1.1.0`, `dyad glass`, `DYADGLS1`, ESP32-S3 `esp32s3_optical_nomad.ino`, `:9120/glass` `120 Hz` SLM, & Forest Nomad rig)
+- [`session-023`](session-023.md) — `PHX v1.2.0` (`8b-is/phx` + `crates/phx-mcp` 10-model AMD Token Lab & `/v1/systemone`), `M4ND4L0R4 v0.1.1`, `4` `g8t.is` PHX capsules, live `Gate-0x62` + `7`-lens mirror in `viz.vaked.dev` & `dyad phx` / `tokenlab` (`v1.3.0`)
+- [`phx-internal-monologue.md`](phx-internal-monologue.md) — `64B`/`200`-trit internal-monologue spec, `TwoHeats`, `108`-mala, & `8`-lane DDC consensus
 - [`smart-glass-optical-lora.md`](smart-glass-optical-lora.md) — DLP-Link Optical LoRA hardware BOM, dichoptic depth, & 5-axis wind map
 - [`constellation-8b-is.md`](constellation-8b-is.md) — compressed `8b-is` repo registry, hardware sanctuary, `g8t.is` anchors, & 5-tier covenant
 - [`omnispherepop-hf-ayeos.md`](omnispherepop-hf-ayeos.md) — `Omnispherepop`, Hugging Face `eightb` + `PeetPedro`, & `ayeOS` integration map

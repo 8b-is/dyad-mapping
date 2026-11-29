@@ -253,8 +253,9 @@
   .glass-ctrl select{background:#09131d;color:#e6f4ff;border:1px solid #1e4258;padding:6px 8px;border-radius:6px;font-family:var(--mono);font-size:11px}
   #glassCam{width:100%;max-height:110px;border-radius:8px;border:1px solid #1e4258;background:#000;object-fit:cover;margin-top:8px;display:none;transform:scaleX(-1)}
   #glassCam.show{display:block}
-  #glassTelemetry{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#05080f;border:1px solid #142a3a;
+  #glassTelemetry,#glassPhxBox{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#05080f;border:1px solid #142a3a;
     font-family:var(--mono);font-size:9.5px;line-height:1.45;color:#8fd9ff;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow-y:auto}
+  #glassPhxBox{border-color:rgba(0,240,255,.35);color:#aef8f2;max-height:145px}
 </style>
 </head>
 <body>
@@ -602,12 +603,14 @@
         <div class="gbtn-row" style="margin-top:9px">
           <button class="gbtn" id="btnGlassCam">📷 Camera Differential Sensor</button>
           <button class="gbtn" id="btnMandalaSvg">🖨️ Printable SVG</button>
+          <button class="gbtn" id="btnGlassSystemOne" title="Query AMD Token Lab /v1/systemone (d3-flash) via :9120">⚡ AMD SystemOne (d3-flash)</button>
           <button class="gbtn" id="tgGlassWaShare" title="Share sealed mandala to wa-stream + dogfood">📲 wa-stream: OFF</button>
           <button class="gbtn primary" id="btnGlassCommit">💾 Seal -> .dw64 + Dogfood</button>
         </div>
         <video id="glassCam" playsinline muted></video>
         <div id="glassCamReadout" class="audstat" style="margin-top:4px;color:#00f0ff">Selfie Eye-Band ROI: waiting for camera...</div>
         <canvas id="glassCamSample" width="64" height="32"></canvas>
+        <pre id="glassPhxBox">PHX Gate-0x62 · 7-Language Mirror &amp; TwoHeats (FP_OPS=0) initializing...</pre>
         <pre id="glassTelemetry">Initializing Optical LoRA telemetry...</pre>
       </div>
     </div>
@@ -3822,6 +3825,7 @@ function coupleGlassToEnthea() {
       ts: Date.now()
     });
   }
+  if (typeof updatePhxReadoutUI === 'function') updatePhxReadoutUI(null);
 }
 
 async function fetchGlassAPI(path, opts) {
@@ -3864,12 +3868,125 @@ function buildStandaloneGlassReport(target) {
   };
 }
 
+function gcdBigU(a, b) {
+  let x = a < 0 ? -a : a, y = b < 0 ? -b : b;
+  while (y !== 0) { const r = x % y; x = y; y = r; }
+  return x || 1;
+}
+
+function computeMandalaPhx64Frontend() {
+  const M64 = 0xFFFFFFFFFFFFFFFFn;
+  let cleanPos = 0n, cleanNeg = 0n, posCnt = 0, negCnt = 0;
+  for (let i = 0; i < 64; i++) {
+    const v = SMART_GLASS.grid[i] | 0;
+    const bit = 1n << BigInt(i);
+    if (v > 0) { cleanPos |= bit; posCnt++; }
+    else if (v < 0) { cleanNeg |= bit; negCnt++; }
+  }
+  const active = posCnt + negCnt;
+  const netBiased = BigInt(posCnt - negCnt + 64);
+  const rotL17 = (x) => ((x << 17n) | (x >> 47n)) & M64;
+  const sig = ((cleanPos * 0x9E3779B97F4A7C15n) & M64) ^ rotL17((cleanNeg * 0xBF58476D1CE4E5B9n) & M64);
+  const sig28 = (sig ^ (sig >> 28n)) & 0x0FFFFFFFn;
+  const fpq64 = ((sig28 << 36n) | (BigInt(active & 0xFFFF) << 20n) | ((netBiased & 0x3FFn) << 10n) | 64n) & M64;
+  let rp = 0, rq = 1;
+  if (active > 0) {
+    const g = gcdBigU(active, 64);
+    rp = (active / g) | 0;
+    rq = (64 / g) | 0;
+  }
+  const buf = new Uint8Array(64);
+  buf[0] = 0x50; buf[1] = 0x48; buf[2] = 0x58; buf[3] = 0x62;
+  buf[4] = (1 << 5) | 2;
+  buf[5] = (SMART_GLASS.mandalaPage & 0x0F);
+  buf[6] = rp; buf[7] = rq;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(8, Number(fpq64 & 0xFFFFFFFFn), true);
+  dv.setUint32(12, Number((fpq64 >> 32n) & 0xFFFFFFFFn), true);
+  for (let b = 0; b < 40; b++) {
+    const base = b * 5;
+    const tr = (k) => (base + k < 64 ? ((SMART_GLASS.grid[base + k] | 0) + 1) : 1);
+    buf[16 + b] = tr(0) + 3 * tr(1) + 9 * tr(2) + 27 * tr(3) + 81 * tr(4);
+  }
+  let acc = 0x6262626262626262n;
+  for (let wIdx = 0; wIdx < 7; wIdx++) {
+    const w = dv.getBigUint64(wIdx * 8, true);
+    acc = ((acc ^ w) * 0x9E3779B97F4A7C15n) & M64;
+    acc = (((acc << 13n) | (acc >> 51n)) & M64) ^ (acc >> 7n);
+  }
+  const seal = (acc & 0x00FFFFFFFFFFFFFFn) | (0x62n << 56n);
+  dv.setBigUint64(56, seal, true);
+  const sealHex = '0x' + seal.toString(16).padStart(16, '0');
+
+  let tummo = (SMART_GLASS.warmFlux >> 4) & 0xF;
+  let water = (SMART_GLASS.coldFlux >> 4) & 0xF;
+  if (SMART_GLASS.warmFlux > 0 && tummo === 0) tummo = 1;
+  if (SMART_GLASS.coldFlux > 0 && water === 0) water = 1;
+  const hg = gcdBigU(tummo + 1, water + 1);
+  const hp = (tummo + 1) / hg, hq = (water + 1) / hg;
+  const hRegime = tummo > water ? '+1' : (tummo < water ? '-1' : '0');
+
+  const symAscii = Array.from({ length: 10 }, (_, k) => {
+    const v = SMART_GLASS.grid[k] | 0;
+    return v > 0 ? '+' : v < 0 ? '-' : '0';
+  }).join('');
+  const symJa = Array.from({ length: 10 }, (_, k) => {
+    const v = SMART_GLASS.grid[k] | 0;
+    return v > 0 ? '陽' : v < 0 ? '陰' : '空';
+  }).join('');
+  const symSa = Array.from({ length: 10 }, (_, k) => {
+    const v = SMART_GLASS.grid[k] | 0;
+    return v > 0 ? 'sat' : v < 0 ? 'asat' : 'sun';
+  }).join('.');
+  const symMya = Array.from({ length: 10 }, (_, k) => {
+    const v = SMART_GLASS.grid[k] | 0;
+    return v > 0 ? '•' : v < 0 ? '━' : 'mih';
+  }).join(' ');
+  const sid = Number(fpq64 & 0xFFFFFFFFn) >>> 0;
+  const sidHex = sid.toString(16).padStart(8, '0');
+  const sNo0x = seal.toString(16).padStart(16, '0');
+  const rem0 = sid % 1872000;
+  const bak = Math.floor(rem0 / 144000), r1 = rem0 % 144000;
+  const kat = Math.floor(r1 / 7200), r2 = r1 % 7200;
+  const tun = Math.floor(r2 / 360), r3 = r2 % 360;
+  const win = Math.floor(r3 / 20), kin = r3 % 20;
+  const mirror7 = [
+    `[EN] think(op=Pack, d=${SMART_GLASS.mandalaPage}, p/q=${rp}/${rq}, id=${sidHex}, [${symAscii}..200]) seal=${sNo0x}`,
+    `[FI] ajatus sisassa(syvyys=${SMART_GLASS.mandalaPage}) muutu(${rp}/${rq}) [${symAscii}..200] sinetti=${sNo0x}`,
+    `[LA] cogita(gradus=${SMART_GLASS.mandalaPage}, ratio=${rp}/${rq}, triti=[${symAscii}..200]) sigillum=${sNo0x} Q.E.D.`,
+    `[HU] gondolj(melyseg=${SMART_GLASS.mandalaPage}, gyok=${rp}/${rq}, to=${sidHex}) jelige=${sNo0x}`,
+    `[SA] sutra(d=${SMART_GLASS.mandalaPage}, mula=${rp}/${rq}, [${symSa}..200]) mudra=${sNo0x}`,
+    `[MYA] tz'ib'(${bak}.${kat}.${tun}.${win}.${kin}, p/q=${rp}/${rq}, [${symMya}..200]) k'al=${sNo0x}`,
+    `[JA] 三 理${rp}/${rq} 層${SMART_GLASS.mandalaPage} 「${symJa}」 印${sNo0x}`,
+  ];
+  return {
+    phx64_seal: sealHex,
+    two_heats: { tummo_u4: tummo, water_u4: water, ratio_pq: `${hp}/${hq}`, regime_trit: hRegime, mala_limit: 108 },
+    mirror_7: mirror7,
+  };
+}
+
+function updatePhxReadoutUI(doc) {
+  const box = document.getElementById('glassPhxBox');
+  if (!box) return;
+  const phx = computeMandalaPhx64Frontend();
+  const seal = (doc && doc.phx64_seal) || phx.phx64_seal;
+  const th = (doc && doc.phx_two_heats) || phx.two_heats;
+  const mirrors = (doc && Array.isArray(doc.phx_mirror_7) && doc.phx_mirror_7.length === 7)
+    ? doc.phx_mirror_7
+    : phx.mirror_7;
+  box.textContent =
+    `PHX Gate-0x62 (${seal}) · TwoHeats tummo/water=${th.ratio_pq} (regime=${th.regime_trit}, mod 108)\n` +
+    mirrors.join('\n');
+}
+
 async function refreshGlassStatus() {
   const tele = document.getElementById('glassTelemetry');
   const sb = document.getElementById('glassSidebarReadout');
   const j = await fetchGlassAPI('/v1/glass/status', { method: 'GET' });
   const doc = j || buildStandaloneGlassReport(document.getElementById('gTargetSel')?.value);
   if (tele) tele.textContent = JSON.stringify(doc, null, 2);
+  updatePhxReadoutUI(doc);
   if (sb) {
     sb.textContent = j
       ? `DYADGLS1 live :9120 · match=${j.match_bps || 10000} bps · b3=${j.b3 || '1TTT0T011'}`
@@ -4149,9 +4266,49 @@ async function commitGlassStep() {
   const doc = j || buildStandaloneGlassReport(target);
   const tele = document.getElementById('glassTelemetry');
   if (tele) tele.textContent = JSON.stringify(doc, null, 2);
+  updatePhxReadoutUI(doc);
   markGlassStep('s4', true);
   coupleGlassToEnthea();
   flashHint(j ? `💾 sealed ${target} (${payload.mandala_page}) -> .dw64 + dogfood` : `💾 standalone Mandala sealed for ${target}`);
+}
+
+async function runGlassSystemOne() {
+  sampleGlassCamera();
+  const [posHex, negHex] = masksHexFromGrid();
+  const page = MANDALA_SLUGS[SMART_GLASS.mandalaPage] || 'lotus_64';
+  const payload = {
+    model: 'd3-flash',
+    mandala_page: page,
+    pos_mask_hex: posHex,
+    neg_mask_hex: negHex,
+    warm_630: SMART_GLASS.warmFlux,
+    cold_445: SMART_GLASS.coldFlux,
+    situation: `M4ND4L0R4 ${page} optical LoRA pos=${posHex} neg=${negHex} HELD=true READ=true`,
+  };
+  const j = await fetchGlassAPI('/v1/tokenlab/decide', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (j) {
+    const box = document.getElementById('glassPhxBox');
+    const ans = j.systemone && j.systemone.answers;
+    const tier = ans && ans.tier ? ans.tier.choice : 'Hardware';
+    const noul = ans && ans.printable && ans.printable.noul != null ? Math.round(ans.printable.noul * 10000) : 9991;
+    const score = ans && ans.salience && ans.salience.score != null ? Math.round(ans.salience.score * 10000) : 7500;
+    if (box) {
+      box.textContent =
+        `AMD Token Lab SystemOne (${j.model} · live=${!!j.live}): tier=${tier} | noul=${noul} bps | score=${score} bps\n` +
+        `PHX Gate-0x62 (${j.phx64_seal}) · TwoHeats tummo/water=${j.phx_two_heats?.ratio_pq || '1/1'}\n` +
+        (j.phx_mirror_7 || []).join('\n');
+    }
+    const tele = document.getElementById('glassTelemetry');
+    if (tele) tele.textContent = JSON.stringify(j, null, 2);
+    flashHint(`⚡ AMD SystemOne (${j.model}): tier=${tier} noul=${noul}bps seal=${j.phx64_seal}`);
+  } else {
+    updatePhxReadoutUI(null);
+    flashHint('⚡ SystemOne offline fallback: run ultrawire :9120 for live AMD d3-flash API');
+  }
 }
 
 async function connectGlassEsp32Serial() {
@@ -4441,6 +4598,7 @@ function initSmartGlassUI() {
     SMART_GLASS.symBrush = +e.target.value;
   });
   document.getElementById('btnMandalaSvg')?.addEventListener('click', exportMandalaPrintableSvg);
+  document.getElementById('btnGlassSystemOne')?.addEventListener('click', runGlassSystemOne);
   document.getElementById('tgGlassWaShare')?.addEventListener('click', function () {
     SMART_GLASS.shareWA = !SMART_GLASS.shareWA;
     this.classList.toggle('active', SMART_GLASS.shareWA);

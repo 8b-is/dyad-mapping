@@ -33,4 +33,12 @@ func TestEncodeAndVerifyMandalaPhxFrame64(t *testing.T) {
 	if VerifyMandalaPhxFrame64(tampered) {
 		t.Fatalf("tampered frame must fail Gate-0x62 verification")
 	}
+	_, _, hp, hq, hreg := ComputeTwoHeatsPQ(192, 64)
+	if hp != 13 || hq != 5 || hreg != 1 {
+		t.Fatalf("unexpected TwoHeats: %d/%d regime=%d", hp, hq, hreg)
+	}
+	mirrors := RenderPhxFrameAll7Lenses(frame, seal)
+	if len(mirrors) != 7 {
+		t.Fatalf("expected 7 lenses, got %d", len(mirrors))
+	}
 }

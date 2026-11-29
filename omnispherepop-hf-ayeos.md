@@ -24,7 +24,9 @@ weight programming treats neural weights like versioned source code with determi
 
 all Hugging Face artifacts are tracked natively in [`src/ospop_hf_ayeos.rs`](src/ospop_hf_ayeos.rs) (`dyad hf`) and mirrored onto `train.8b.is/hf` via `mirror_peetpedro_hf.py`:
 
-- **`huggingface.co/eightb`** (`3` models + `1` dataset, `245` downloads):
+- **`huggingface.co/eightb`** (`3` models + `4` datasets):
+  - `eightb/ultradogfood-unified` (`2026-11-28`, `commit/bd759b40`): **`67,495` total rows** across 4 SOTA 20-column ZSTD Parquet configs: `default` (`39,104`), `mandala_optical_lora` (`200`), `phx_monologue` (`95` compiler-verified `PHX` + `M4ND4L0R4` + `/v1/systemone` rows), and `kernel_sec_reasoning` (`28,096`).
+  - `eightb/omni-2026-kernel-sec-reasoning-blend` (`2026-11-28`): `28,096`-row kernel security & systems reasoning blend.
   - `eightb/omnispherepop-benchmarks` (`2026-11-28`, MIT, `34` dl): reproducible 1.58b RLVR, MARL, RCO & Any-Rate benchmarks and `.ospop.safetensors` patches.
   - `eightb/nostd-rust-coder-ternary-engram-v1` (`2026-11-27`, `211` dl): BitNet b1.58 `#![no_std]` Rust coder checkpoint.
   - `eightb/smart-tree` (`2026-11-28`) & `eightb/profile` (`2026-11-27`): sovereign org anchors.

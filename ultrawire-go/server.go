@@ -309,6 +309,8 @@ func (h *Hub) Handler() http.Handler {
 	mux.HandleFunc("/glass", h.handleSmartGlassPage)
 	mux.HandleFunc("/v1/glass/status", h.handleGlassStatus)
 	mux.HandleFunc("/v1/glass/step", h.handleGlassStep)
+	mux.HandleFunc("/v1/tokenlab/models", h.handleTokenLabModels)
+	mux.HandleFunc("/v1/tokenlab/decide", h.handleTokenLabDecide)
 	mux.HandleFunc("/ws/agy-graph", h.handleWebSocketGraph)
 	return mux
 }

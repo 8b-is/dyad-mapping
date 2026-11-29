@@ -755,4 +755,28 @@ func TestSmartGlassEndpoints(t *testing.T) {
 	if k, _, err := VerifyGoEnvelope(env); err != nil || k != "smart_glass" {
 		t.Fatalf("invalid smart_glass envelope: kind=%q err=%v", k, err)
 	}
+
+	// 4. Token Lab /v1/tokenlab/models & /v1/tokenlab/decide work deterministically offline (no secret leaked).
+	t.Setenv("AMD_TOKENLAB_API_KEY", "")
+	t.Setenv("HOME", t.TempDir())
+	tlModelsResp, err := http.Get(srv.URL + "/v1/tokenlab/models")
+	if err != nil || tlModelsResp.StatusCode != http.StatusOK {
+		t.Fatalf("GET /v1/tokenlab/models failed: %v %v", tlModelsResp, err)
+	}
+	_ = tlModelsResp.Body.Close()
+
+	decResp, err := http.Post(
+		srv.URL+"/v1/tokenlab/decide",
+		"application/json",
+		strings.NewReader(`{"model":"d3-flash","mandala_page":"lotus_64","pos_mask_hex":"0x0000AAAA555500FE","neg_mask_hex":"0x55550000AAAA0000","warm_630":192,"cold_445":64}`),
+	)
+	if err != nil {
+		t.Fatalf("POST /v1/tokenlab/decide: %v", err)
+	}
+	var decDoc map[string]any
+	_ = json.NewDecoder(decResp.Body).Decode(&decDoc)
+	_ = decResp.Body.Close()
+	if decResp.StatusCode != http.StatusOK || decDoc["phx64_seal"] != "0x62e2fee88a238f5d" {
+		t.Fatalf("unexpected /v1/tokenlab/decide: %d %+v", decResp.StatusCode, decDoc)
+	}
 }

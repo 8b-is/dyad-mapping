@@ -34,7 +34,12 @@ use dyad_mapping::ospop_hf_ayeos::{
     HF_PEETPEDRO_DATASETS, HF_PEETPEDRO_MODELS, HF_PEETPEDRO_SPACES, HF_SOVEREIGN_ARTIFACTS,
     HF_TOTAL_DOWNLOADS, HF_TOTAL_REPOS,
 };
+use dyad_mapping::phx_bridge::{run_phx_suite, HumanLens as PhxHumanLens};
 use dyad_mapping::smart_glass::run_smart_glass_suite;
+use dyad_mapping::tokenlab_bridge::{
+    call_tokenlab_curl, project_systemone_response_zero_float, resolve_tokenlab_api_key,
+    TOKENLAB_MODELS,
+};
 use dyad_mapping::research_unifier::{
     agy_connected_hub_adjacency, agy_star_ring_degrees, bipartite_edge_density, encode_hex,
     erdos_steiner_center, molloy_reed_kappa, pack_research_synthesis_envelope,
@@ -86,7 +91,9 @@ fn print_help() {
            dyad ayeos [--json]\n\
            dyad takeout --input <dir> [--private-out <dir>] [--public-out <dir>] [--quarantine <csv>] [--json]\n\
            dyad glass [--epochs N] [--azimuth DEG] [--strides N] [--program <target> --amber N --blue N --uv N] [--json]\n\
-           dyad m8a [--epoch N] [--out <path>]\n\\
+           dyad phx [--tummo 0..15] [--water 0..15] [--mala 0..107] [--mandala-page 0..3] [--lens ALL|EN|FI|LA|HU|SA|MYA|JA] [--write] [--json]\n\
+           dyad tokenlab [--models] [--decide \"<situation>\" [--model d3-flash|d3|Clef]] [--chat \"<prompt>\" [--model Qwen3.8-27B]] [--json]\n\
+           dyad m8a [--epoch N] [--out <path>]\n\
            dyad research [--days N]\n\
            dyad bench",
         env!("CARGO_PKG_VERSION")
@@ -1210,6 +1217,196 @@ fn run_glass(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn run_phx(args: &[String]) -> Result<(), String> {
+    let mut tummo = 9u8;
+    let mut water = 3u8;
+    let mut mala = 21u8;
+    let mut mandala_page = 0u8;
+    let mut lens: Option<PhxHumanLens> = None;
+    let mut write_cap = false;
+    let mut json_out = false;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--tummo" if i + 1 < args.len() => {
+                tummo = args[i + 1].parse().map_err(|e| format!("bad --tummo: {e}"))?;
+                i += 2;
+            }
+            "--water" if i + 1 < args.len() => {
+                water = args[i + 1].parse().map_err(|e| format!("bad --water: {e}"))?;
+                i += 2;
+            }
+            "--mala" if i + 1 < args.len() => {
+                mala = args[i + 1].parse().map_err(|e| format!("bad --mala: {e}"))?;
+                i += 2;
+            }
+            "--mandala-page" if i + 1 < args.len() => {
+                mandala_page = args[i + 1]
+                    .parse()
+                    .map_err(|e| format!("bad --mandala-page: {e}"))?;
+                i += 2;
+            }
+            "--lens" if i + 1 < args.len() => {
+                let raw = &args[i + 1];
+                if !raw.eq_ignore_ascii_case("ALL") {
+                    lens = Some(
+                        PhxHumanLens::from_code(raw)
+                            .ok_or_else(|| format!("unknown PHX lens: {raw}"))?,
+                    );
+                }
+                i += 2;
+            }
+            "--write" => {
+                write_cap = true;
+                i += 1;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            other => return Err(format!("unknown phx flag: {other}")),
+        }
+    }
+
+    let root = repo_root();
+    let rep = run_phx_suite(&root, tummo, water, mala, mandala_page, lens, write_cap)?;
+    if json_out {
+        println!("{}", rep.to_json());
+    } else {
+        println!("PHX v1.1.0 64-BYTE TERNARY INTERNAL MONOLOGUE BRIDGE ({LOVE_SEAL})");
+        println!(
+            "  genesis_8lane : seal_a={} seal_b={} | dot200={} ratio={}/{}",
+            rep.seal_a_hex,
+            rep.seal_b_hex,
+            rep.genesis_dot200,
+            rep.genesis_ratio.num,
+            rep.genesis_ratio.den
+        );
+        println!(
+            "  m4nd4l0r4_64  : seal={} verified={} fpq64={}",
+            rep.mandala_bridge_seal_hex,
+            rep.mandala_bridge_ok,
+            rep.fpq64.to_hex()
+        );
+        println!(
+            "  two_heats_108 : tummo/water={}/{} regime={:+} | mala={} (exits@108={}) | printable={}",
+            rep.two_heats_pq.0,
+            rep.two_heats_pq.1,
+            rep.two_heats_regime_trit,
+            rep.mala_step,
+            rep.mala_exits_at_108,
+            rep.printable_gate_open
+        );
+        println!(
+            "  sentinels_243 : count={} | unbound_poo_reset={}",
+            rep.sentinels_detected, rep.unbound_poo_cleared
+        );
+        for line in &rep.mirror_7 {
+            println!("  {line}");
+        }
+        if write_cap {
+            println!(
+                "  dp64_capsule  : {} (hash={})",
+                rep.capsule_path.display(),
+                rep.capsule_hash_hex
+            );
+        }
+    }
+    Ok(())
+}
+
+fn run_tokenlab(args: &[String]) -> Result<(), String> {
+    let mut mode = "models";
+    let mut query = "M4ND4L0R4 lotus_64 optical LoRA frame with HELD=true and READ=true".to_string();
+    let mut model = String::new();
+    let mut json_out = false;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--models" | "--status" => {
+                mode = "models";
+                i += 1;
+            }
+            "--decide" if i + 1 < args.len() => {
+                mode = "decide";
+                query = args[i + 1].clone();
+                i += 2;
+            }
+            "--chat" if i + 1 < args.len() => {
+                mode = "chat";
+                query = args[i + 1].clone();
+                i += 2;
+            }
+            "--model" if i + 1 < args.len() => {
+                model = args[i + 1].clone();
+                i += 2;
+            }
+            "--json" => {
+                json_out = true;
+                i += 1;
+            }
+            other => return Err(format!("unknown tokenlab flag: {other}")),
+        }
+    }
+
+    let root = repo_root();
+    if mode == "models" {
+        if json_out {
+            let items: Vec<String> = TOKENLAB_MODELS
+                .iter()
+                .map(|m| {
+                    format!(
+                        "{{\"id\":\"{}\",\"family\":\"{}\",\"endpoint\":\"{}\",\"in_u_pts\":{},\"out_u_pts\":{}}}",
+                        m.id, m.family, m.endpoint, m.input_micro_pts_per_1m, m.output_micro_pts_per_1m
+                    )
+                })
+                .collect();
+            println!("{{\"ok\":true,\"count\":{},\"models\":[{}],\"seal\":\"{LOVE_SEAL}\"}}", TOKENLAB_MODELS.len(), items.join(","));
+        } else {
+            println!("AMD TOKEN LAB 10-MODEL ZERO-FLOAT CATALOG ({LOVE_SEAL})");
+            for m in TOKENLAB_MODELS {
+                println!(
+                    "  {:<24} | {:<14} | {:<20} | in={} u-pts/1M out={} u-pts/1M",
+                    m.id, m.family, m.endpoint, m.input_micro_pts_per_1m, m.output_micro_pts_per_1m
+                );
+            }
+        }
+        return Ok(());
+    }
+
+    let key = resolve_tokenlab_api_key()?;
+    if mode == "chat" {
+        let chosen = if model.is_empty() { "Qwen3.8-27B" } else { model.as_str() };
+        let esc_q = query.replace('\\', "\\\\").replace('"', "\\\"");
+        let body = format!(
+            "{{\"model\":\"{chosen}\",\"messages\":[{{\"role\":\"user\",\"content\":\"{esc_q}\"}}],\"max_tokens\":256,\"temperature\":0.200}}"
+        );
+        let raw = call_tokenlab_curl(&key, "POST", "/chat/completions", Some(&body))?;
+        println!("{raw}");
+        return Ok(());
+    }
+
+    let chosen = if model.is_empty() { "d3-flash" } else { model.as_str() };
+    let esc_q = query.replace('\\', "\\\\").replace('"', "\\\"");
+    let body = format!(
+        "{{\"model\":\"{chosen}\",\"state\":{{\"situation\":\"{esc_q}\"}},\"questions\":{{\"tier\":{{\"type\":\"choice\",\"instructions\":\"Which 8b-is covenant tier owns this artifact?\",\"criteria\":{{\"Privacy\":\"PII and 0600 secrets\",\"Hardware\":\"local ternary RL and optical LoRA\",\"Research\":\"open benchmarks and PHX formal proofs\"}}}},\"printable\":{{\"type\":\"noul\",\"instructions\":\"Does the input maintain HELD && READ constitutional grounding?\"}},\"salience\":{{\"type\":\"score\",\"instructions\":\"Rate zero-float sovereign significance\",\"criteria\":[\"Low\",\"Medium\",\"High\"]}}}}}}"
+    );
+    let raw = call_tokenlab_curl(&key, "POST", "/systemone", Some(&body))?;
+    let mut router = BeehiveDyadRouter::from_root(&root)?;
+    let verdict = project_systemone_response_zero_float(&raw, chosen, &query, &mut router);
+    if json_out {
+        println!("{}", verdict.to_json());
+    } else {
+        println!("AMD TOKEN LAB /v1/systemone ZERO-FLOAT VERDICT ({LOVE_SEAL})");
+        println!("  model         : {} ({})", verdict.model, verdict.raw_id);
+        println!("  choice        : {}", verdict.tier_choice);
+        println!("  noul / score  : {} bps (pq={}) | score={} bps", verdict.noul_bps, verdict.confidence_pq, verdict.score_bps);
+        println!("  two_heats_trit: p/q={}/{} | trit={:+} | phx64_seal={}", verdict.two_heats_pq.0, verdict.two_heats_pq.1, verdict.trit as i8, verdict.phx64_seal_hex);
+        println!("  beehive_seat  : {}", verdict.beehive_top_seat);
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
@@ -1237,6 +1434,8 @@ fn main() -> ExitCode {
         "ayeos" => run_ayeos(&args[2..]),
         "takeout" => run_takeout(&args[2..]),
         "glass" | "smart-glass" => run_glass(&args[2..]),
+        "phx" => run_phx(&args[2..]),
+        "tokenlab" => run_tokenlab(&args[2..]),
         "m8a" => run_m8a(&args[2..]),
         "research" => run_research(&args[2..]),
         "bench" => {

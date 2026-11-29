@@ -142,3 +142,131 @@ func VerifyMandalaPhxFrame64(frame [64]byte) bool {
 func FormatPhxFrame64(frame [64]byte, seal uint64) (string, string) {
 	return hex.EncodeToString(frame[:]), fmt.Sprintf("0x%016x", seal)
 }
+
+func gcdU16(a, b uint16) uint16 {
+	for b != 0 {
+		a, b = b, a%b
+	}
+	if a == 0 {
+		return 1
+	}
+	return a
+}
+
+// ComputeTwoHeatsPQ computes reduced rational p/q = (1 + tummo_u4)/(1 + water_u4) and regime trit.
+func ComputeTwoHeatsPQ(warm630, cold445 uint64) (tummoU4, waterU4 uint8, p, q uint16, regime int8) {
+	tummoU4 = uint8((warm630 >> 4) & 0x0F)
+	waterU4 = uint8((cold445 >> 4) & 0x0F)
+	if warm630 > 0 && tummoU4 == 0 {
+		tummoU4 = 1
+	}
+	if cold445 > 0 && waterU4 == 0 {
+		waterU4 = 1
+	}
+	rawP := uint16(tummoU4) + 1
+	rawQ := uint16(waterU4) + 1
+	g := gcdU16(rawP, rawQ)
+	p = rawP / g
+	q = rawQ / g
+	if tummoU4 > waterU4 {
+		regime = 1
+	} else if tummoU4 < waterU4 {
+		regime = -1
+	}
+	return
+}
+
+func unpackFirst10Trits(frame [64]byte) [10]int8 {
+	var out [10]int8
+	for b := 0; b < 2; b++ {
+		v := frame[16+b]
+		if v >= 243 {
+			continue
+		}
+		for k := 0; k < 5; k++ {
+			out[b*5+k] = int8(v%3) - 1
+			v /= 3
+		}
+	}
+	return out
+}
+
+func previewTritsForLens(t10 [10]int8, code string) string {
+	var b strings.Builder
+	for i, t := range t10 {
+		switch code {
+		case "JA":
+			switch t {
+			case 1:
+				b.WriteString("陽")
+			case -1:
+				b.WriteString("陰")
+			default:
+				b.WriteString("空")
+			}
+		case "SA":
+			if i > 0 {
+				b.WriteByte('.')
+			}
+			switch t {
+			case 1:
+				b.WriteString("sat")
+			case -1:
+				b.WriteString("asat")
+			default:
+				b.WriteString("sun")
+			}
+		case "MYA":
+			if i > 0 {
+				b.WriteByte(' ')
+			}
+			switch t {
+			case 1:
+				b.WriteString("•")
+			case -1:
+				b.WriteString("━")
+			default:
+				b.WriteString("mih")
+			}
+		default:
+			switch t {
+			case 1:
+				b.WriteByte('+')
+			case -1:
+				b.WriteByte('-')
+			default:
+				b.WriteByte('0')
+			}
+		}
+	}
+	return b.String()
+}
+
+// RenderPhxFrameAll7Lenses mirrors a 64B PhxFrame64 losslessly across EN, FI, LA, HU, SA, MYA, and JA.
+func RenderPhxFrameAll7Lenses(frame [64]byte, seal uint64) []string {
+	depth := frame[5] & 0x0F
+	p := frame[6]
+	q := frame[7]
+	subj := binary.LittleEndian.Uint32(frame[8:12])
+	t10 := unpackFirst10Trits(frame)
+
+	rem := uint64(subj) % 1872000
+	baktun := rem / 144000
+	rem %= 144000
+	katun := rem / 7200
+	rem %= 7200
+	tun := rem / 360
+	rem %= 360
+	winal := rem / 20
+	kin := rem % 20
+
+	return []string{
+		fmt.Sprintf("[EN] think(op=Pack, d=%d, p/q=%d/%d, id=%08x, trits=[%s..200]) seal=%016x", depth, p, q, subj, previewTritsForLens(t10, "EN"), seal),
+		fmt.Sprintf("[FI] ajatus sisassa(syvyys=%d) valineella(id=%08x) muutu(%d/%d) [%s..200] sinetti=%016x", depth, subj, p, q, previewTritsForLens(t10, "FI"), seal),
+		fmt.Sprintf("[LA] cogita(gradus=%d, ratio=%d/%d, subiectum=%08x, triti=[%s..200]) sigillum=%016x Q.E.D.", depth, p, q, subj, previewTritsForLens(t10, "LA"), seal),
+		fmt.Sprintf("[HU] gondolj(melyseg=%d, gyok=%d/%d, to=%08x, trit=[%s..200]) jelige=%016x", depth, p, q, subj, previewTritsForLens(t10, "HU"), seal),
+		fmt.Sprintf("[SA] sutra(d=%d, mula=%d/%d, dhatu=%08x, [%s..200]) mudra=%016x", depth, p, q, subj, previewTritsForLens(t10, "SA"), seal),
+		fmt.Sprintf("[MYA] tz'ib'(%d.%d.%d.%d.%d, d=%d, p/q=%d/%d, [%s..200]) k'al=%016x", baktun, katun, tun, winal, kin, depth, p, q, previewTritsForLens(t10, "MYA"), seal),
+		fmt.Sprintf("[JA] 三 理%d/%d 層%d 「%s」 印%016x", p, q, depth, previewTritsForLens(t10, "JA"), seal),
+	}
+}

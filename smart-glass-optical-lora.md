@@ -51,4 +51,5 @@ implemented in zero-float Rust inside [`src/smart_glass.rs`](src/smart_glass.rs)
 - verified in `src/smart_glass.rs`: `60`-epoch Optical LoRA STE adaptation recovers `-1 -> +1` flips and `-1 -> 0` prunes while keeping `W_base` bit-exact immutable (`fold_b3_seal_asm` before == after), packs 64-byte `DYADGLS1` capsule [`training-corpus/dyad_smart_glass_lora.dg64`](training-corpus/dyad_smart_glass_lora.dg64), and anchors `3` scalar capsules on `https://g8t.is`:
   - `glass_tn_optical_lora_mac_q16`: `6b8ce3f0cab54abe1cf8e0f7b2ba64e8` (`165` B `.text`, `45` insns)
   - `glass_dichoptic_as7341_diff_q16`: `308dfb770f44d730a7a1efae93c5a44a` (`150` B `.text`, `46` insns)
-  - `glass_nomad_embodied_step_q16`: `21f0fe11d10fa04dc8fae380ccb6bb1d` (`156` B `.text`, `39` insns)
+  - `m4nd4l0r4_petal_index_64`, `m4nd4l0r4_dihedral_brush_mask64`, `m4nd4l0r4_trit_pack_fpq64` (`m4nd4l0r4 v0.1.1`)
+  - bit-identical `M4ND4L0R4 <-> PhxFrame64` (`Gate-0x62`, canonical seal `0x62e2fee88a238f5d`) bridge across `m4nd4l0r4`, `dyad phx`, `ultrawire-go/phx64.go`, and `https://viz.vaked.dev`!

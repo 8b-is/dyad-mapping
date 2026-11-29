@@ -92,7 +92,7 @@ fn first_nonempty_excerpt(md: &str, limit: usize) -> String {
 }
 
 fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
-    let pairs: [(&str, &str, &str); 36] = [
+    let pairs: [(&str, &str, &str); 38] = [
         (
             "Encode a Rust library header enforcing zero floating-point arithmetic and safe unsafe blocks.",
             "#![deny(clippy::float_arithmetic)]\n#![deny(unsafe_op_in_unsafe_fn)] // Exact RationalPQ + ARM64 asm! only.",
@@ -273,6 +273,16 @@ fn curated_systems_specs() -> Vec<CorpusRecordSpec> {
             "Pair 850nm/405nm collar beacon + dichoptic filters over dappled 5800K/10000K canopy flicker and commit latent weights on airborne IMU stride.",
             "Depend on wall-powered HDMI/AC studio equipment when running in the forest.",
         ),
+        (
+            "Encode and verify a 64-byte PHX v1.1.0 internal-monologue frame with Gate-0x62, TwoHeats, and 108-mala termination.",
+            "Pack 200 balanced trits in 40 Base-243 bytes (0..=242), reserve 243..=255 sentinels, bound mala_step < 108, compute reduced TwoHeats p/q, gate via PRINTABLE = HELD && READ, and verify Gate-0x62 byte[63] == 0x62.",
+            "Use unverified floating-point chain-of-thought prose without bounded loop exit or Gate-0x62 seal.",
+        ),
+        (
+            "Translate M4ND4L0R4 64-petal optical LoRA states losslessly into a 7-language PHX cognitive mirror.",
+            "Map disjoint pos_mask/neg_mask to 64 trits + neutral 121 padding inside PhxFrame64 (seal 0x62e2fee88a238f5d for canonical vector) and mirror simultaneously across EN, FI, LA, HU, SA, MYA, and JA Shodo.",
+            "Discard petal polarity symmetry or emit platform-specific floats across Rust, Go, and WebUI.",
+        ),
     ];
 
     pairs
@@ -405,6 +415,7 @@ pub fn build_training_corpus(
         "constellation-8b-is.md",
         "omnispherepop-hf-ayeos.md",
         "smart-glass-optical-lora.md",
+        "phx-internal-monologue.md",
         "research-synthesis.md",
         "ultra-wire.md",
         "refuge.md",
@@ -603,7 +614,7 @@ mod tests {
 
         let summary = build_training_corpus(root, &out_dir, Some(&tele_tmp)).unwrap();
         assert!(summary.essence_records == 63);
-        assert!(summary.systems_asm_records == 36);
+        assert!(summary.systems_asm_records == 38);
         assert!(summary.telemetry_records >= 1);
         assert_eq!(
             summary.total_records,

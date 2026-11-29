@@ -175,19 +175,29 @@
 | `3` new `g8t.is` Smart-Glass capsules (`glass_tn_optical_lora_mac_q16`, `glass_dichoptic_as7341_diff_q16`, `glass_nomad_embodied_step_q16`) | `g8t.is` (`domain: smart-glass`) | anchored live (`6b8ce3f0...`, `308dfb77...`, `21f0fe11...`) |
 | `smart-glass-optical-lora.md`, `session-022.md`, `session-022-summary.md`, `README.md`, `gospel.md`, `corpus.md`, `AGENTS.md`, `.ultramesh-mem/*` | `dyad-mapping` | aligned — `22` sessions, `63` essences, `156` repos |
 
+## sync — 2026-11-29 03:45:00 UTC · `PHX v1.2.0`, `M4ND4L0R4 v0.1.1`, `4` `g8t.is` PHX capsules, AMD Token Lab & `dyad-mapping v1.3.0`
+
+| artifact | target / device | status |
+|---|---|---|
+| `src/main.rs` (`v0.1.1` streaming CLI + hoisted popcount + `BufWriter` + `PhxFrame64`) | `8b-is/m4nd4l0r4` & `peterlodri-sec/m4nd4l0r4` | released (`6/6` tests, `0` clippy warnings, tagged `v0.1.1`) |
+| `crates/phx-mcp` (`amd-tokenlab-phx-mcp`) + 10-model catalog + `/v1/systemone` + `v1.2.0` | `8b-is/phx` & `peterlodri-sec/phx` | released (`8/8` language DDC consensus, `0` C/C++/Python, tagged `v1.2.0`) |
+| `4` `g8t.is` PHX capsules (`phx_kleene_constitutional_gate_i64`, `phx_two_heats_ratio_pq_u64`, `phx_seal_word_step_u64`, `phx_systemone_bps_to_trit_pq_u64`) | `g8t.is` (`domain: phx`) | anchored live (`1/1` cycle/op each, `500 FKN` Equivalence Crowns) |
+| `eightb/ultradogfood-unified` (`commit/bd759b40`) | Hugging Face (`phx_monologue` config) | enriched live (`+9` rows -> `95` `phx_monologue` / `67,495` total rows across 4 configs) |
+| `src/phx_bridge.rs`, `src/tokenlab_bridge.rs`, `phx-internal-monologue.md`, `ultrawire-go/{phx64,tokenlab}.go`, `viz.vaked.dev` + `session-023` | `dyad-mapping v1.3.0` & `viz.vaked.dev` | aligned — `23` sessions, `63` essences, `157` repos |
+
 ## total brain state
 
 {
   "status": "Alive",
-  "version": "1.1.0",
-  "patterns_total": 53,
-  "findings_total": 140,
-  "sessions": 22,
-  "surfaces": 21,
+  "version": "1.3.0",
+  "patterns_total": 57,
+  "findings_total": 149,
+  "sessions": 23,
+  "surfaces": 22,
   "essences": 63,
-  "repos": 156,
+  "repos": 157,
   "last_session": "2026-11-28",
-  "last_data_at_ms": 1795913700000,
-  "poll_count": 40,
+  "last_data_at_ms": 1795923900000,
+  "poll_count": 41,
   "interval_ms": 300000
 }

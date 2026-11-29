@@ -308,6 +308,8 @@ func (h *Hub) handleGlassStep(w http.ResponseWriter, r *http.Request) {
 	negMask := parseMaskHex64(req.NegMaskHex)
 	phxFrame, phxSeal, _ := EncodeMandalaPhxFrame64(posMask, negMask, mandalaPage)
 	phxHex, phxSealHex := FormatPhxFrame64(phxFrame, phxSeal)
+	tummoU4, waterU4, heatP, heatQ, heatRegime := ComputeTwoHeatsPQ(req.Warm630, req.Cold445)
+	phxMirror7 := RenderPhxFrameAll7Lenses(phxFrame, phxSeal)
 
 	env := PackGoEnvelope("smart_glass", fmt.Sprintf("target=%s|page=%s|warm=%d|cold=%d|az=%d|phx64=%s", target, mandalaPage, req.Warm630, req.Cold445, az, phxSealHex))
 	h.broadcast(env)
@@ -334,6 +336,14 @@ func (h *Hub) handleGlassStep(w http.ResponseWriter, r *http.Request) {
 	doc["mandala_page"] = mandalaPage
 	doc["phx64_hex"] = phxHex
 	doc["phx64_seal"] = phxSealHex
+	doc["phx_two_heats"] = map[string]any{
+		"tummo_u4":    tummoU4,
+		"water_u4":    waterU4,
+		"ratio_pq":    fmt.Sprintf("%d/%d", heatP, heatQ),
+		"regime_trit": heatRegime,
+		"mala_limit":  108,
+	}
+	doc["phx_mirror_7"] = phxMirror7
 	doc["dogfood_count"] = dfCount
 	doc["wa_stream_sent"] = waSent
 	doc["envelope"] = env

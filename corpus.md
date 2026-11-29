@@ -172,6 +172,9 @@ garden/
 | `garden.vaked.dev` | the public face |
 | `github.com/peterlodri-sec/kompress-ultra` | the code |
 | `github.com/8b-is/dyad-mapping` | the diary (`github.com/peterlodri-sec/dyad-mapping` mirror) |
+| `github.com/8b-is/phx` | `PHX v1.1.0` `64B`/`200`-trit internal-monologue compiler & 8-lane DDC consensus |
+| `github.com/8b-is/m4nd4l0r4` | `v0.1.1` `64`-petal Mandala Coloring Book + `1.58b` Optical LoRA |
+| `huggingface.co/datasets/eightb/ultradogfood-unified` | `67,495`-row 4-config SOTA ZSTD Parquet unified corpus (`default`, `mandala_optical_lora`, `phx_monologue` [95], `kernel_sec_reasoning`) |
 | `g8t.is` | zero-float verified Rust capsule hub |
 | `ayeos.com/pool` | live WavePool hot-tub voice buoy |
 | `huggingface.co/eightb` & `PeetPedro` | `79` sovereign models, datasets & Spaces (`62,439+` dl) |
